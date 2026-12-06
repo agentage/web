@@ -24,6 +24,8 @@ export const DOC_NAV: DocNavGroup[] = [
     items: [
       { label: 'Connect a client', slug: 'connect' },
       ...clientNavItems.map(({ label, slug = '' }) => ({ label, slug })),
+      { label: 'Prompt examples', slug: 'prompt-examples' },
     ],
   },
+  { title: 'Resources', items: [{ label: 'Troubleshoot', slug: 'troubleshoot' }] },
 ];
