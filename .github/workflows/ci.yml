@@ -181,7 +181,7 @@ jobs:
   # The one required context: green when every job passed or was skipped.
   ci-required:
     name: ci-required
-    needs: [verify, local, docs-verify]
+    needs: [changes, verify, local, docs-verify]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
