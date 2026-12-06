@@ -1,11 +1,11 @@
 import type * as React from 'react';
 import { Chip, EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
 
-// Variant 2: horizontal flow - actors left, surfaces mid, memory panel right.
+// Horizontal flow - actors left, surfaces mid, memory panel right.
 
 const P = 'mmd2';
 
-export function MemoryMapV2(): React.JSX.Element {
+export function MemoryMap(): React.JSX.Element {
   return (
     <GridWrap>
       <svg
@@ -107,8 +107,11 @@ export function MemoryMapV2(): React.JSX.Element {
         </text>
 
         <path {...EDGE} d="M290 105 H 396" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="306" y="97">
-          chat - read &amp; write notes
+        <text {...LBL} x="306" y="91">
+          chat - read
+          <tspan x="306" dy="11">
+            &amp; write notes
+          </tspan>
         </text>
         <path {...EDGE} d="M290 244 H 396" markerEnd={`url(#${P}-ar)`} />
         <text {...LBL} x="316" y="236">

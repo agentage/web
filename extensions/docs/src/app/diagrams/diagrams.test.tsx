@@ -3,7 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { McpAuthFlow } from './auth-flow.js';
-import { MemoryMapV2 } from './memory-map.js';
+import { MemoryMap } from './memory-map.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -22,7 +22,7 @@ const render = (node: React.ReactNode) => {
 
 describe('the diagrams', () => {
   it('the memory map is one labelled svg with the three entrances', () => {
-    const svg = render(<MemoryMapV2 />).querySelector('svg[role="img"]');
+    const svg = render(<MemoryMap />).querySelector('svg[role="img"]');
     expect(svg?.getAttribute('aria-label') ?? '').not.toBe('');
     for (const name of ['MCP server', 'REST API', 'Sync']) expect(svg?.textContent).toContain(name);
   });

@@ -96,8 +96,11 @@ export function McpAuthFlow(): React.JSX.Element {
 
         {/* 3: client -> auth server (register + PKCE + sign in) */}
         <path {...EDGE} d="M174 168 L268 236" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="180" y="204">
-          3 · register + PKCE + sign in
+        <text {...LBL} x="180" y="198">
+          3 · register + PKCE
+          <tspan x="180" dy="11">
+            + sign in
+          </tspan>
         </text>
 
         {/* 4: auth server -> client (access token) */}

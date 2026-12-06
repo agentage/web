@@ -1,8 +1,8 @@
 import type * as React from 'react';
 
-// Shared SVG bits for the overview memory-map variants: brand icon defs
-// (prefixed ids so several variants can coexist on one page) + style constants
-// mapped to theme variables so light and dark both work.
+// Shared SVG bits for the docs diagrams: brand icon defs (fixed brand colours, a deliberate
+// exception; prefixed ids so several diagrams can coexist on one page) + style
+// constants mapped to theme variables so light and dark both work.
 
 export const NODE = {
   fill: 'var(--color-card)',
