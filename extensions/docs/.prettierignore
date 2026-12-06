@@ -9,4 +9,3 @@ playwright-report
 src/api/specs
 src/app/mcp
 src/lib/docs/fixtures
-src/lib/docs/assets

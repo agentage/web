@@ -1,5 +1,5 @@
 import { download, fail, type ApiContext } from '@agentage/extension';
-import { readFile } from 'node:fs/promises';
+import { FAVICON_BASE64 } from '../lib/docs/assets/favicon.js';
 import { docsMarkdown, fullMarkdown, llmsTxt, pageMarkdown } from '../lib/docs/markdown.js';
 import { robotsTxt, sitemapXml } from '../lib/docs/host-files.js';
 import { getDoc, PAGES } from '../lib/docs/registry.js';
@@ -10,16 +10,8 @@ const XML = 'application/xml';
 const ICON = 'image/x-icon';
 const text = (body: string, contentType: string) => download(body, { contentType });
 
-// The favicon of the old docs site, kept as a binary file in src/lib/docs/assets. tsc emits
-// no binaries, so the build copies it next to the compiled lib and the same relative URL
-// answers from src and from dist.
-let icon: Uint8Array | undefined;
-const favicon = async () => {
-  icon ??= new Uint8Array(
-    await readFile(new URL('../lib/docs/assets/favicon.ico', import.meta.url))
-  );
-  return download(icon, { contentType: ICON });
-};
+// The favicon of the old docs site; the bytes ship with the code (no file read at runtime).
+const favicon = () => download(Buffer.from(FAVICON_BASE64, 'base64'), { contentType: ICON });
 
 // Mounted at /api/docs; the machine-readable mirrors of the docs, public and read-only.
 // The root routes carry the old addresses of the docs host: as the primary extension of the

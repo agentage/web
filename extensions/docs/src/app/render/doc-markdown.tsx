@@ -10,6 +10,8 @@ export const PROSE =
 // A link to a docs page in either form: the id form /docs and /docs/<slug>, or the primary
 // form /<slug> (the page slugs only; the other root paths are the files of the host). The
 // shell gives the app its route path, so a plain click navigates inside the app either way.
+// The bare / is left out on purpose: on a host where the docs are not the primary extension
+// it is the site home, and a page text carries no link to it.
 const ROOT_SLUGS = PAGES.filter((p) => p.slug !== '')
   .map((p) => p.slug)
   .join('|');

@@ -106,4 +106,19 @@ describe('the root routes of the old docs host', () => {
     expect((await server.fetch('/index.md')).status).toBe(404);
     expect((await server.fetch('/docs/index.md')).status).toBe(404);
   });
+
+  it('answers HEAD like GET with no body, with the content type of its twin', async () => {
+    const server = await start();
+    const twins: [string, string][] = [
+      ['/llms.txt', '/api/docs/llms.txt'],
+      ['/connect.md', '/api/docs/md/connect'],
+    ];
+    for (const [path, twinPath] of twins) {
+      const twin = await server.fetch(twinPath, { method: 'HEAD' });
+      const head = await server.fetch(path, { method: 'HEAD' });
+      expect(head.status, path).toBe(200);
+      expect(head.headers.get('content-type'), path).toBe(twin.headers.get('content-type'));
+      expect(await head.text(), path).toBe('');
+    }
+  });
 });
