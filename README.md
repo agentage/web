@@ -44,9 +44,9 @@ An api call needs a token: `T=$(npx agentage extension token --scope root:admin)
 
 ## How a change is released
 
-A merge to master is the release. `release.yml` runs `agentage extension release --changed`. When real content changed since the last `root@*` tag, it makes a date version `YYYY.MDD.N`, the tag `root@<version>`, the part images and the one image, and attaches `agentage-extension.json` and `agentage-container.json` to the GitHub release. Nothing goes to npm. A released version never changes: a fix is a new merge.
+A merge to master is the release. `release.yml` calls the kit workflow, which runs `agentage extension release --changed`. When real content changed since the last `root@*` tag, it makes a date version `YYYY.MDD.N`, the tag `root@<version>`, the part images and the one image, and attaches `agentage-extension.json` and `agentage-container.json` to the GitHub release. Nothing goes to npm. A released version never changes: a fix is a new merge.
 
-A change to a root-level `*.md` file, to `docs/` or to `.github/` releases nothing. A blog post under `site/src/content/` does release. A release alone does not change the live site. The estate takes the new version by a pull request in the apphosts repo that changes one line; the site at agentage.io then runs it.
+The extension lives in `extensions/landing/` (id `root`); run the commands above in that folder. A change outside `extensions/landing/` releases nothing, and neither does a change to a `*.md` file or `docs/` at the top of that folder. A folder named in `.github/release-hold` is not released. A blog post under `site/src/content/` does release. A release alone does not change the live site. The estate takes the new version by a pull request in the apphosts repo that changes one line; the site at agentage.io then runs it.
 
 ## For agents
 

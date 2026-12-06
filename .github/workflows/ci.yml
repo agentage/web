@@ -18,6 +18,10 @@ jobs:
     name: Verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The root extension lives in extensions/landing (id root).
+    defaults:
+      run:
+        working-directory: extensions/landing
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -27,6 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+          cache-dependency-path: extensions/landing/package-lock.json
 
       - name: Install
         run: npm ci
@@ -37,6 +42,10 @@ jobs:
       - name: Conformance (the kit's six rules; the store rule uses the runner's docker)
         run: node_modules/.bin/agentage extension check
 
+      - name: The release hold file parses
+        working-directory: .
+        run: .github/scripts/release-hold.test.sh
+
   local:
     name: up and the e2e gate on local
     runs-on: ubuntu-latest
@@ -45,6 +54,9 @@ jobs:
     # The README run-locally steps; the gate signs unsubscribe links with the example value.
     env:
       AGENTAGE_SECRET_UNSUBSCRIBE: 'local-dev-only'
+    defaults:
+      run:
+        working-directory: extensions/landing
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -54,6 +66,7 @@ jobs:
         with:
           node-version: 22
           cache: 'npm'
+          cache-dependency-path: extensions/landing/package-lock.json
 
       - name: Install (and Chromium for the widget test; the runner has its OS libraries)
         run: |
@@ -72,6 +85,7 @@ jobs:
 
       - name: Install agentage/e2e
         if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
+        working-directory: .
         run: |
           npm ci --prefix e2e-suite --no-audit --no-fund
           npx --prefix e2e-suite playwright install chromium
@@ -89,9 +103,9 @@ jobs:
         working-directory: e2e-suite
         # root's only token route is the root:admin list; the gate's default local token is root:read.
         run: |
-          var="$(jq -r .agentage.id ../package.json | tr a-z- A-Z_)_DIR"
-          ROOT_TOKEN="$(cd .. && node_modules/.bin/agentage extension token --scope root:admin)"
-          env "$var=$GITHUB_WORKSPACE" ROOT_TOKEN="$ROOT_TOKEN" npm run e2e -- root gate docker
+          var="$(jq -r .agentage.id ../extensions/landing/package.json | tr a-z- A-Z_)_DIR"
+          ROOT_TOKEN="$(cd ../extensions/landing && node_modules/.bin/agentage extension token --scope root:admin)"
+          env "$var=$GITHUB_WORKSPACE/extensions/landing" ROOT_TOKEN="$ROOT_TOKEN" npm run e2e -- root gate docker
 
       # A gate that skipped itself or its p0 is not green: 67 ran on 2026-11-09, 42 without p0.
       - name: Assert the gate was not vacuous

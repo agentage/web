@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: 'npm'
-    directories: ['/', '/site']
+    directories: ['/extensions/landing', '/extensions/landing/site']
     schedule:
       interval: daily
       time: '01:07'

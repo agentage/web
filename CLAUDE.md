@@ -16,6 +16,8 @@ For an agent that changes this repo. What it is, how to run it and how to releas
 
 Read the file named here before you read `src/`.
 
+The repo is a shared extension repo: the extension `root` (the site agentage.io) lives in `extensions/landing/`. Every path in this file is relative to that folder, except `.github/`, `docs/` and the root `*.md` files. Run the commands below in `extensions/landing/`.
+
 ## Where things are
 
 | Part  | Folder               | What it does here                                                           |
@@ -38,7 +40,7 @@ Read the file named here before you read `src/`.
 - Add a numbered file in `migrations/` for a schema change. Never edit a migration that ran. Write each one so a second run does nothing.
 - Tests sit beside the code as `src/**/*.test.ts`. Coverage floor: 70 on all four metrics (`vitest.config.ts`). `npm run test:e2e` finds no `*.spec.ts` file here and passes with no tests.
 - After a route change run `npm run build`, `npx agentage extension check --write`, then `npm run format`. `check` compares `openapi.json` with the code.
-- Do not move a `root@*` tag. Do not publish or release from a laptop: a merge to master is the release.
+- Do not move a `root@*` tag. Do not publish or release from a laptop: a merge to master is the release. A folder named in `.github/release-hold` is not released.
 - UI (an `app`, `ui` or `pages` part) is built from `@agentage/components`. Look in the catalog
   first: <https://components.agentage.io>. Compose from its components and pattern pages
   before you write local UI. Fix a missing or wrong component with a pull request in
@@ -48,7 +50,7 @@ Read the file named here before you read `src/`.
 
 ## The site
 
-- `site/` began as a copy of agentage/landing (archived) and is patched for static export. It has its own `package.json` and lockfile. Dependabot covers `/` and `/site`.
+- `site/` began as a copy of agentage/landing (archived) and is patched for static export. It has its own `package.json` and lockfile. Dependabot covers `extensions/landing` and `extensions/landing/site`.
 - `npm run build` runs `scripts/export-site.mjs`: `next build` with the host token `site-fqdn.sentinel.invalid`, then `out/` to `dist/pages/site/`, and `blog-md/<slug>` to `blog/<slug>.md`. It drops the baked `mcp-registry-auth`, because the api part serves it. The kit swaps the token for the deployment host at start.
 - A content change goes into `site/` only; the landing repo is archived.
 - `site/` still uses `@agentage/design-system` ^0.20.1 (`site/package.json`, `site/src/app/globals.css`). It stays there by decision of the owner (2026-11-28): an accepted exception. New UI outside `site/` still follows the rule above.
