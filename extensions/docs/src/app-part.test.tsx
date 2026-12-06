@@ -75,8 +75,11 @@ describe('the docs app', () => {
     const internal = el.querySelector<HTMLAnchorElement>('a[href="/docs/mcp-server"]');
     await act(async () => internal?.click());
     expect(record.pages).toEqual(['mcp-server']);
-    const external = el.querySelector<HTMLAnchorElement>('a[href^="https://"]');
-    if (external) expect(external.target).toBe('_blank');
+    act(() => root?.unmount());
+    const page = await mount('claude-code');
+    const external = page.el.querySelector<HTMLAnchorElement>('a[href^="https://"]');
+    expect(external?.target).toBe('_blank');
+    expect(external?.rel).toContain('noopener');
   });
 
   it('keeps the vscode: and cursor: schemes of the one-click links', async () => {
