@@ -2,7 +2,7 @@
 
 ![agentage.io: a blog post in site/src/content/blog, a merge releases root@version, a release alone does not change the live site: a pull request that changes one line installs it](https://github.com/agentage/web/raw/master/docs/banner.svg)
 
-The public site of agentage. The extension lives in `extensions/landing/`; every command below runs in that folder. Visitors read the blog and join the waitlist. Clients and MCP registries read its discovery documents. The site runs in production at agentage.io. It is one extension with the id `root`; its package `@agentage/extension-root` is private and never goes to npm.
+The public site of agentage. The extension `root` lives in `extensions/landing/`; every command below runs in that folder. The extension `docs` (the documentation) lives in `extensions/docs/` and has its own README. Visitors read the blog and join the waitlist. Clients and MCP registries read its discovery documents. The site runs in production at agentage.io. It is one extension with the id `root`; its package `@agentage/extension-root` is private and never goes to npm.
 
 ## Quick start
 
@@ -24,6 +24,7 @@ npx agentage extension check      # PASS root <version> conforms (6 rules)
 | `extensions/landing/src/api/`          | the api part: `/api/root/subscribers` and two `/.well-known/` documents           |
 | `extensions/landing/migrations/`       | the store part: postgres, the `subscribers` table                                 |
 | `extensions/landing/openapi.json`      | every api route; generated, never edit by hand                                    |
+| `extensions/docs/`                     | the docs extension (id `docs`): the pages of the docs site; see its `README.md`   |
 | `docs/`                                | [docs/develop.md](docs/develop.md): routes, what `up` starts, the site, the words |
 
 The three parts are pages (the exported site), api and store.
