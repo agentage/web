@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { robotsTxt, sitemapXml } from './host-files.js';
 import { docsMarkdown, llmsTxt, pageMarkdown } from './markdown.js';
 import { PAGES } from './registry.js';
 
@@ -68,5 +69,38 @@ describe('the markdown outputs equal the live ones of 2026-12-06', () => {
     expected +=
       '\n## Site\n- [llms.txt](https://agentage.io/llms.txt): the generic file of the whole project - site pages, blog posts, and the docs.\n';
     expect(llmsTxt(PAGES, ORIGIN)).toBe(expected);
+  });
+});
+
+describe('the host files equal the live ones of 2026-12-06', () => {
+  it('/robots.txt: the live text, byte for byte', () => {
+    expect(robotsTxt()).toBe(fixture('robots.txt'));
+  });
+
+  it('/sitemap.xml: the 13 docs addresses in the platform form, no lastmod', () => {
+    const live = fixture('sitemap.xml');
+    // The docs entries of the live file: the overview and the 12 pages, in registry order.
+    const entries = live.split('<url>\n').slice(2, 15);
+    expect(entries).toHaveLength(13);
+    const header = live.slice(0, live.indexOf('<url>'));
+    let expected = header + '<url>\n' + entries.join('<url>\n') + '</urlset>\n';
+    // The overview and the page addresses take the platform form /docs and /docs/<slug>.
+    expected = replace(
+      expected,
+      '<loc>https://docs.agentage.io</loc>',
+      '<loc>https://docs.agentage.io/docs</loc>',
+      1
+    );
+    for (const p of PAGES.filter((page) => page.slug !== '')) {
+      expected = replace(
+        expected,
+        `<loc>https://docs.agentage.io/${p.slug}</loc>`,
+        `<loc>https://docs.agentage.io/docs/${p.slug}</loc>`,
+        1
+      );
+    }
+    // No lastmod: the live file stamps it per request; a static mirror must not carry it.
+    expected = replace(expected, '<lastmod>2026-12-06T14:32:48.558Z</lastmod>\n', '', 13);
+    expect(sitemapXml(PAGES)).toBe(expected);
   });
 });

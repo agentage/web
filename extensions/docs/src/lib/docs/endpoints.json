@@ -3,5 +3,6 @@
   "api": "https://api.agentage.io",
   "dashboard": "https://dashboard.agentage.io",
   "docs": "https://docs.agentage.io",
-  "site": "https://agentage.io/llms.txt"
+  "site": "https://agentage.io/llms.txt",
+  "sitemap": "https://agentage.io/sitemap.xml"
 }
