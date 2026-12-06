@@ -70,6 +70,18 @@ describe('the docs app', () => {
     }
   });
 
+  it('renders a rich page: tool rows, tabs, code, callout, diagram and breadcrumb', async () => {
+    const { el } = await mount('mcp-server');
+    expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
+    expect(el.textContent).toContain('memory__search');
+    expect(el.textContent).toContain('Auth: OAuth 2.1, no API key');
+    expect(el.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Docs');
+    act(() => root?.unmount());
+    const client = await mount('claude-code');
+    expect(client.el.querySelector('[role="tab"]')?.textContent).toBe('Command');
+    expect(client.el.textContent).toContain('claude mcp add --transport http agentage-memory');
+  });
+
   it('an internal link navigates inside the shell; an external one opens a new tab', async () => {
     const { el, record } = await mount('');
     const internal = el.querySelector<HTMLAnchorElement>('a[href="/docs/mcp-server"]');
@@ -111,6 +123,13 @@ describe('the docs app', () => {
     const { el } = await mount('');
     const link = el.querySelector<HTMLAnchorElement>('[data-region="actions"] a');
     expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
+  });
+
+  it('the MCP server page draws a row for each of the six tools', async () => {
+    const { el } = await mount('mcp-server');
+    for (const tool of ['search', 'read', 'write', 'edit', 'list', 'delete']) {
+      expect(el.textContent).toContain(`memory__${tool}`);
+    }
   });
 
   it('the connect page shows the exact live endpoint', async () => {

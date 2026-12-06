@@ -1,9 +1,10 @@
 import type { DocPage } from './types.js';
 import { clientDocs } from './content/clients.js';
 import { connectDoc } from './content/connect.js';
+import { mcpServerDoc } from './content/mcp-server.js';
 import { overviewDoc } from './content/overview.js';
 
 // The order of the live registry; the overview has the slug ''.
-export const PAGES: DocPage[] = [overviewDoc, connectDoc, ...clientDocs];
+export const PAGES: DocPage[] = [overviewDoc, mcpServerDoc, connectDoc, ...clientDocs];
 
 export const getDoc = (slug: string): DocPage | undefined => PAGES.find((p) => p.slug === slug);
