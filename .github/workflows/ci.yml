@@ -40,7 +40,7 @@ jobs:
           fi
           if [ -z "$files" ] || grep -qv '^extensions/landing/' <<<"$files"; then docs=true; else docs=false; fi
           echo "docs=$docs" | tee -a "$GITHUB_OUTPUT"
-          if printf '%s' "$files" | grep -q '^extensions/components/'; then components=true; else components=false; fi
+          if printf '%s' "$files" | grep -q '^extensions/components/' || printf '%s' "$files" | grep -q '^\.github/workflows/ci\.yml$'; then components=true; else components=false; fi
           echo "components=$components" | tee -a "$GITHUB_OUTPUT"
 
   verify:
