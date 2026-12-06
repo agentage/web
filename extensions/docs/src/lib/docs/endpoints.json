@@ -2,5 +2,6 @@
   "mcp": "https://memory.agentage.io/mcp",
   "api": "https://api.agentage.io",
   "dashboard": "https://dashboard.agentage.io",
-  "docs": "https://docs.agentage.io"
+  "docs": "https://docs.agentage.io",
+  "site": "https://agentage.io/llms.txt"
 }

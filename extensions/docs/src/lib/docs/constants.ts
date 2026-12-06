@@ -195,4 +195,6 @@ export const CLIENT_GUIDES: ReadonlyArray<{
 
 export const DASHBOARD_URL = endpoints.dashboard;
 export const DOCS_ORIGIN = endpoints.docs;
+// The generic llms.txt of the whole project (site, blog, docs), not a docs file.
+export const SITE_LLMS_TXT = endpoints.site;
 export const CONTACT_EMAIL = 'support@agentage.io';
