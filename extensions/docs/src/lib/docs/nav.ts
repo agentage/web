@@ -1,3 +1,5 @@
+import { clientNavItems } from './content/clients.js';
+
 // The groups of the live sidebar, minus the coming-soon ones; slugs are app paths.
 export interface DocNavEntry {
   label: string;
@@ -13,5 +15,12 @@ export const DOC_NAV: DocNavGroup[] = [
   {
     title: 'Get started',
     items: [{ label: 'Overview', slug: '' }],
+  },
+  {
+    title: 'Memory',
+    items: [
+      { label: 'Connect a client', slug: 'connect' },
+      ...clientNavItems.map(({ label, slug = '' }) => ({ label, slug })),
+    ],
   },
 ];
