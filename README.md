@@ -25,6 +25,7 @@ npx agentage extension check      # PASS root <version> conforms (6 rules)
 | `extensions/landing/migrations/`       | the store part: postgres, the `subscribers` table                                 |
 | `extensions/landing/openapi.json`      | every api route; generated, never edit by hand                                    |
 | `extensions/docs/`                     | the docs extension (id `docs`): the pages of the docs site; see its `README.md`   |
+| `extensions/components/`               | the components extension (id `components`): the catalog site; see its `README.md` |
 | `docs/`                                | [docs/develop.md](docs/develop.md): routes, what `up` starts, the site, the words |
 
 The three parts are pages (the exported site), api and store.
