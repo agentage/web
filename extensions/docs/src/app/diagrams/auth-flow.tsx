@@ -3,7 +3,7 @@ import { EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
 
 // The OAuth 2.1 connect flow for the MCP server: the client hits the resource
 // server, is bounced to the authorization server to sign in, then reconnects
-// with a token. Horizontal, DS-token styled, dark/light safe - see memory-map-v2.
+// with a token. Horizontal, DS-token styled, dark/light safe - see memory-map.
 
 const P = 'authflow';
 
@@ -81,8 +81,11 @@ export function McpAuthFlow(): React.JSX.Element {
 
         {/* 1: client -> resource server (connect) */}
         <path {...EDGE} d="M174 132 L268 62" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="182" y="92">
-          1 · connect (no token)
+        <text {...LBL} x="182" y="86">
+          1 · connect
+          <tspan x="182" dy="11">
+            (no token)
+          </tspan>
         </text>
 
         {/* 2: resource server -> client (401 + PRM) */}
