@@ -14,6 +14,32 @@ permissions:
   contents: read
 
 jobs:
+  # The folders of extensions/ other than landing run only when a change touches them or the shared files.
+  changes:
+    name: Changed extensions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs: ${{ steps.pick.outputs.docs }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Pick the folders this change touches
+        id: pick
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          files=''
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only "$BASE" HEAD)
+          fi
+          if [ -z "$files" ] || grep -qv '^extensions/landing/' <<<"$files"; then docs=true; else docs=false; fi
+          echo "docs=$docs" | tee -a "$GITHUB_OUTPUT"
+
   verify:
     name: Verify
     runs-on: ubuntu-latest
@@ -119,10 +145,43 @@ jobs:
         if: failure() || cancelled()
         run: docker compose -f .agentage/compose.json logs --no-color --tail 80 || true
 
+  docs-verify:
+    name: docs verify and check
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extensions/docs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: extensions/docs/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify (type-check, lint, format, test with coverage, build)
+        run: npm run verify
+
+      - name: The built app sheet holds no colour of the removed kit palette
+        working-directory: .
+        run: .github/scripts/app-sheet-colours.sh extensions/docs
+
+      - name: Conformance (the kit's rules)
+        run: node_modules/.bin/agentage extension check
+
   # The one required context: green when every job passed or was skipped.
   ci-required:
     name: ci-required
-    needs: [verify, local]
+    needs: [changes, verify, local, docs-verify]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
