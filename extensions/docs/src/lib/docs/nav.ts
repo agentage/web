@@ -14,7 +14,10 @@ export interface DocNavGroup {
 export const DOC_NAV: DocNavGroup[] = [
   {
     title: 'Get started',
-    items: [{ label: 'Overview', slug: '' }],
+    items: [
+      { label: 'Overview', slug: '' },
+      { label: 'MCP server', slug: 'mcp-server' },
+    ],
   },
   {
     title: 'Memory',
