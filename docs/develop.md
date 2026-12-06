@@ -1,6 +1,6 @@
 # Develop
 
-Depth for [README.md](../README.md): routes, the local stack and the site.
+Depth for [README.md](../README.md): routes, the local stack and the site. Paths and commands here are in `extensions/landing/`.
 
 ## Routes
 

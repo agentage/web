@@ -1,0 +1,2 @@
+# One line per extension folder that a merge must not release yet: the folder name, then why.
+landing the move into extensions/landing releases nothing; the next pull request removes this line and releases it

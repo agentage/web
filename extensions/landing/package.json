@@ -7,11 +7,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agentage/agentage.io.git"
+    "url": "git+https://github.com/agentage/web.git",
+    "directory": "extensions/landing"
   },
   "homepage": "https://agentage.io",
   "bugs": {
-    "url": "https://github.com/agentage/agentage.io/issues"
+    "url": "https://github.com/agentage/web/issues"
   },
   "publishConfig": {
     "access": "public"
