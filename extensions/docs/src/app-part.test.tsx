@@ -1,27 +1,120 @@
 // @vitest-environment jsdom
-import { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { describe, expect, it } from 'vitest';
-import { TestHost, createTestRecord } from '@agentage/extension/app/test-host';
+import { act, useContext, useMemo, type ReactNode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it } from 'vitest';
+import { AppContext, type NavSection } from '@agentage/extension/app';
+import { createTestRecord, TestHost } from '@agentage/extension/app/test-host';
 import App from './app/index.js';
+import { PAGES } from './lib/docs/registry.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-describe('the docs app', () => {
-  it('mounts in the test host and says the pages come later', async () => {
-    const el = document.body.appendChild(document.createElement('div'));
-    await act(async () =>
-      createRoot(el).render(
-        <TestHost
-          id="docs"
-          record={createTestRecord()}
-          route={{ path: '', query: {} }}
-          reply={() => ({})}
-        >
+let root: Root | undefined;
+afterEach(() => {
+  act(() => root?.unmount());
+  document.body.innerHTML = '';
+});
+
+const navCalls: (NavSection[] | null)[] = [];
+
+// The kit test host has no setNav yet: a fake shell port records what the app gives it.
+const FakeShell = ({ children }: { children: ReactNode }) => {
+  const ctx = useContext(AppContext);
+  const value = useMemo(
+    () =>
+      ctx && {
+        ...ctx,
+        shell: { ...ctx.shell, setNav: (g: NavSection[] | null) => void navCalls.push(g) },
+      },
+    [ctx]
+  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+};
+
+const lastNav = () => navCalls.at(-1) ?? null;
+const region = (el: HTMLElement, name: string) =>
+  el.querySelector(`[data-region="${name}"]`)?.textContent ?? '';
+
+const mount = async (path: string) => {
+  navCalls.length = 0;
+  const record = createTestRecord();
+  const el = document.body.appendChild(document.createElement('div'));
+  root = createRoot(el);
+  await act(async () =>
+    root?.render(
+      <TestHost id="docs" record={record} route={{ path, query: {} }} reply={() => ({})}>
+        <FakeShell>
           <App />
-        </TestHost>
-      )
+        </FakeShell>
+      </TestHost>
+    )
+  );
+  return { record, el };
+};
+
+describe('the docs app', () => {
+  it('opens the overview at the empty path, with On this page and no section links', async () => {
+    const { el, record } = await mount('');
+    expect(record.pageLinks).toEqual([]);
+    expect(el.querySelector('h1')?.textContent).toBe('Agentage Memory');
+    expect(el.querySelector('section#why h2')?.textContent).toBe('Why it is different');
+    expect(region(el, 'aside')).toContain('On this page');
+    expect(region(el, 'aside')).toContain('How it fits together');
+  });
+
+  it.each(PAGES.map((p) => [p.slug, p.title]))('/docs/%s shows "%s"', async (slug, title) => {
+    const { el } = await mount(slug);
+    expect(el.querySelector('h1')?.textContent).toBe(title);
+    for (const s of PAGES.find((p) => p.slug === slug)?.sections ?? []) {
+      expect(el.querySelector(`section#${s.id} h2`)?.textContent).toBe(s.title);
+    }
+  });
+
+  it('an internal link navigates inside the shell; an external one opens a new tab', async () => {
+    const { el, record } = await mount('');
+    const internal = el.querySelector<HTMLAnchorElement>('a[href="/docs/mcp-server"]');
+    await act(async () => internal?.click());
+    expect(record.pages).toEqual(['mcp-server']);
+    act(() => root?.unmount());
+    const page = await mount('claude-code');
+    const external = page.el.querySelector<HTMLAnchorElement>('a[href^="https://"]');
+    expect(external?.target).toBe('_blank');
+    expect(external?.rel).toContain('noopener');
+  });
+
+  it('keeps the vscode: and cursor: schemes of the one-click links', async () => {
+    const vs = await mount('vs-code');
+    expect(vs.el.querySelector('a[href^="vscode:mcp/install"]')?.textContent).toBe(
+      'Install in VS Code'
     );
-    expect(el.textContent).toContain('The docs pages arrive');
+    act(() => root?.unmount());
+    const cursor = await mount('cursor');
+    expect(cursor.el.querySelector('a[href^="cursor://"]')?.textContent).toBe('Add to Cursor');
+  });
+
+  it('shows the previous and next page at the end', async () => {
+    const { el, record } = await mount('connect');
+    const next = [...el.querySelectorAll('button')].find((b) => b.textContent === 'Claude Code');
+    await act(async () => next?.click());
+    expect(record.pages).toEqual(['claude-code']);
+  });
+
+  it('removes the groups it gave the shell on unmount; an unknown path says so', async () => {
+    const { el } = await mount('nope');
+    expect(el.textContent).toContain('No such page');
+    expect(lastNav()?.[0]?.title).toBe('Get started');
+    act(() => root?.unmount());
+    expect(lastNav()).toBeNull();
+  });
+
+  it('the GitHub link is in the actions region of every route', async () => {
+    const { el } = await mount('');
+    const link = el.querySelector<HTMLAnchorElement>('[data-region="actions"] a');
+    expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
+  });
+
+  it('the connect page shows the exact live endpoint', async () => {
+    const { el } = await mount('connect');
+    expect(el.textContent).toContain('https://memory.agentage.io/mcp');
   });
 });

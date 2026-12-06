@@ -1,0 +1,56 @@
+import { Markdown } from '@agentage/components/markdown';
+import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
+
+// Markdown table cells wrap; a table still too wide scrolls in its own box (min-w-0 column).
+// The copy button of a code box shows at all times, in its language bar.
+export const PROSE =
+  'min-w-0 [&_td]:py-2 [&_td]:align-top [&_td]:whitespace-normal [&_td:first-child]:whitespace-nowrap [&_[data-slot=code-block]>button]:top-1 [&_[data-slot=code-block]>button]:opacity-100';
+
+const DOC_LINK = /^\/docs(?:\/([a-z0-9-]+))?\/?$/;
+
+/** The app path of an internal docs link, or null for any other href. */
+export const docPathOf = (href: string): string | null => {
+  const m = DOC_LINK.exec(href);
+  return m ? (m[1] ?? '') : null;
+};
+
+const ONE_CLICK = /\]\(((?:vscode|cursor):[^)\s]+)\)/g;
+const STASH = '#one-click-';
+
+// The renderer drops the vscode: and cursor: schemes of a one-click link; they come back after it.
+const stash = (md: string): { text: string; urls: string[] } => {
+  const urls: string[] = [];
+  const text = md.replace(ONE_CLICK, (_, url: string) => `](${STASH}${urls.push(url) - 1})`);
+  return { text, urls };
+};
+
+type Props = { children: string; go: (path: string) => void; className?: string };
+
+// Internal docs links navigate inside the shell; external ones open in a new tab as on the live site.
+export const DocMarkdown = ({ children, go, className }: Props) => {
+  const box = useRef<HTMLDivElement>(null);
+  const { text, urls } = useMemo(() => stash(children), [children]);
+  useEffect(() => {
+    box.current?.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
+    box.current?.querySelectorAll<HTMLAnchorElement>(`a[href^="${STASH}"]`).forEach((a) => {
+      a.setAttribute('href', urls[Number(a.getAttribute('href')?.slice(STASH.length))] ?? '');
+    });
+  });
+  const onClick = (e: MouseEvent<HTMLDivElement>) => {
+    const href = (e.target as HTMLElement).closest('a')?.getAttribute('href');
+    const path = href ? docPathOf(href) : null;
+    if (path === null || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    go(path);
+  };
+  return (
+    // The click is a delegate for the real anchors inside, which a keyboard reaches.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
+    <div ref={box} className={className ?? PROSE} onClick={onClick}>
+      <Markdown>{text}</Markdown>
+    </div>
+  );
+};
