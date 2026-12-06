@@ -112,7 +112,7 @@ ${tools}
 ## Docs
 - [Setup & MCP tools](${docUrl(origin, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory__* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(origin, '')})
 
-Per-page Markdown mirrors (append .md to any docs URL):
+Per-page Markdown mirrors (every docs URL is also served with .md appended):
 ${mirrors}
 
 ## Key facts

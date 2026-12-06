@@ -49,6 +49,14 @@ describe('the markdown outputs equal the live ones of 2026-12-06', () => {
       '](https://docs.agentage.io/docs)',
       2
     );
+    // D1 follow-up: the mirror header says the platform serves every docs URL with
+    // .md appended (both /<slug>.md and /docs/<slug>.md); the live line says only the old form.
+    expected = replace(
+      expected,
+      'Per-page Markdown mirrors (append .md to any docs URL):',
+      'Per-page Markdown mirrors (every docs URL is also served with .md appended):',
+      1
+    );
     // The live sections ## Pages and ## Blog list the site and the blog of the root
     // extension; the docs output leaves them out (D2) and closes with a link to the
     // generic site file instead.

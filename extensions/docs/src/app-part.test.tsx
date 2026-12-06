@@ -68,6 +68,28 @@ describe('the docs app', () => {
     expect(region(el, 'aside')).toContain('How it fits together');
   });
 
+  it('sets the title, the description and the canonical of the open page, replaced on navigation', async () => {
+    await mount('');
+    expect(document.title).toBe('Docs - Agentage Memory');
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
+      'One memory. Every AI. Owned by you. A shared markdown memory that all of your AI tools read and write through a single MCP endpoint.'
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://docs.agentage.io/docs'
+    );
+    act(() => root?.unmount());
+    await mount('mcp-server');
+    expect(document.title).toBe('MCP server - docs - Agentage Memory');
+    expect(document.head.querySelectorAll('meta[name="description"]').length).toBe(1);
+    expect(document.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
+    expect(
+      document.head.querySelector('meta[name="description"]')?.getAttribute('content')
+    ).toContain('One cloud endpoint');
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://docs.agentage.io/docs/mcp-server'
+    );
+  });
+
   it('gives the shell the groups of the live sidebar and removes them on unmount', async () => {
     await mount('connect');
     expect(lastNav()?.map((g) => g.title)).toEqual(['Get started', 'Memory', 'Resources']);
@@ -106,6 +128,9 @@ describe('the docs app', () => {
   it('renders a rich page: tool rows, tabs, code, callout, diagram and breadcrumb', async () => {
     const { el } = await mount('mcp-server');
     expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
+    const flow = el.querySelector('svg[role="img"]');
+    expect(flow?.getAttribute('aria-label') ?? '').not.toBe('');
+    expect(flow?.textContent).toContain('OAuth');
     expect(el.textContent).toContain('memory__search');
     expect(el.textContent).toContain('Auth: OAuth 2.1, no API key');
     expect(el.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Docs');

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { DOC_NAV } from '../lib/docs/nav.js';
 import { DocPageView } from './doc-page.js';
 import { HeaderLinks } from './header-links.js';
+import { applyPageMeta } from './page-meta.js';
 import { setShellNav } from './lib/shell-nav.js';
 import { pageOfPath } from './route.js';
 
@@ -22,6 +23,9 @@ export default function App() {
     return () => setShellNav(shell, null);
   }, [shell]);
   const page = pageOfPath(route.path);
+  useEffect(() => {
+    if (page) applyPageMeta(page.slug);
+  }, [page]);
   return (
     <>
       <Region name="actions">

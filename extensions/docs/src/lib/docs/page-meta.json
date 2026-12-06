@@ -1,0 +1,57 @@
+{
+  "captured": "2026-12-06",
+  "pages": {
+    "": {
+      "title": "Docs - Agentage Memory",
+      "description": "One memory. Every AI. Owned by you. A shared markdown memory that all of your AI tools read and write through a single MCP endpoint."
+    },
+    "mcp-server": {
+      "title": "MCP server - docs - Agentage Memory",
+      "description": "One cloud endpoint that every AI tool connects to over the Model Context Protocol. Sign in with OAuth - no API key - and read and write your memory through six tools."
+    },
+    "connect": {
+      "title": "Connect any MCP client - docs - Agentage Memory",
+      "description": "A vendor-neutral guide to wiring any MCP-capable agent to Agentage Memory. The same endpoint and OAuth flow work everywhere - no API key."
+    },
+    "claude-code": {
+      "title": "Claude Code - docs - Agentage Memory",
+      "description": "Add the memory server from the terminal, then sign in with OAuth."
+    },
+    "claude": {
+      "title": "Claude (Desktop & claude.ai) - docs - Agentage Memory",
+      "description": "Add Agentage Memory as a custom connector in Claude Desktop or claude.ai."
+    },
+    "vs-code": {
+      "title": "VS Code - docs - Agentage Memory",
+      "description": "Install the memory server in VS Code with one click or a small config file."
+    },
+    "cursor": {
+      "title": "Cursor - docs - Agentage Memory",
+      "description": "Add the memory server to Cursor with a deeplink or its MCP config."
+    },
+    "chatgpt": {
+      "title": "ChatGPT - docs - Agentage Memory",
+      "description": "Add Agentage Memory as a custom connector (paid plans, Developer Mode)."
+    },
+    "grok": {
+      "title": "Grok - docs - Agentage Memory",
+      "description": "Add Agentage Memory to Grok by pasting the MCP server URL."
+    },
+    "prompt-examples": {
+      "title": "Prompt examples - docs - Agentage Memory",
+      "description": "Copy-ready prompts for working with your memory - save a decision, recall a project, keep notes fresh, prune what is stale, and carry context from one AI to the next."
+    },
+    "rest-api": {
+      "title": "REST API - docs - Agentage Memory",
+      "description": "Read and write your memories over plain HTTPS, using the same OAuth token your MCP clients already use. No SDK, no API key."
+    },
+    "mcp-tools": {
+      "title": "MCP tools - docs - Agentage Memory",
+      "description": "The six memory operations every connected client gets - each with its exact arguments, an example call, and the JSON it returns. The tool contract is frozen."
+    },
+    "troubleshoot": {
+      "title": "Troubleshoot - docs - Agentage Memory",
+      "description": "What to check when a client will not connect, the tools do not show up, a sign-in keeps repeating, or a note is not where you expected it."
+    }
+  }
+}
