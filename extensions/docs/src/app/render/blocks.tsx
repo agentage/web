@@ -6,6 +6,7 @@ import { McpAuthFlow } from '../diagrams/auth-flow.js';
 import { MemoryMap } from '../diagrams/memory-map.js';
 import type { CalloutVariant, DocBlock } from '../../lib/docs/types.js';
 import { DocMarkdown } from './doc-markdown.js';
+import { EndpointList, ToolList } from './rows.js';
 
 type Go = (path: string) => void;
 
@@ -102,9 +103,11 @@ export const BlockView = ({ block, go }: { block: DocBlock; go: Go }) => {
       );
     case 'steps':
       return <Steps steps={block.steps} go={go} />;
+    case 'endpoints':
+      return <EndpointList groups={block.groups} />;
+    case 'tools':
+      return <ToolList groups={block.groups} />;
     case 'diagram':
       return block.name === 'mcp-auth-flow' ? <McpAuthFlow /> : <MemoryMap />;
-    default:
-      return null;
   }
 };

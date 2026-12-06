@@ -125,6 +125,13 @@ describe('the docs app', () => {
     expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
   });
 
+  it('the MCP server page draws a row for each of the six tools', async () => {
+    const { el } = await mount('mcp-server');
+    for (const tool of ['search', 'read', 'write', 'edit', 'list', 'delete']) {
+      expect(el.textContent).toContain(`memory__${tool}`);
+    }
+  });
+
   it('the connect page shows the exact live endpoint', async () => {
     const { el } = await mount('connect');
     expect(el.textContent).toContain('https://memory.agentage.io/mcp');

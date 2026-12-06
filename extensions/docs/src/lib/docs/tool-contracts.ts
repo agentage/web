@@ -1,8 +1,6 @@
-// Contracts for the six frozen MCP tools, rendered as the interactive list on
-// /docs/mcp-tools. Input schemas, defaults, and constraints are transcribed
-// verbatim from the CI-frozen snapshot at
-// agentage/web/packages/memory-mcp/.mcpc.json - do not add or invent fields.
-// Collapsed-row summaries reuse the one-liners in lib/mcp-docs.ts (MCP_TOOLS).
+// Contracts for the six frozen MCP tools, listed on /docs/mcp-server and /docs/mcp-tools.
+// Input schemas, defaults and constraints are the live docs text, transcribed verbatim:
+// do not add or invent fields. Collapsed-row summaries reuse MCP_TOOLS in constants.ts.
 
 import { MCP_TOOLS } from './constants.js';
 import type { ToolGroup } from './types.js';
