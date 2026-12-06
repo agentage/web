@@ -1,0 +1,61 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: anthropic-ai
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+User-Agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+
+Sitemap: https://agentage.io/sitemap.xml

@@ -21,6 +21,7 @@
   "agentage": {
     "id": "docs",
     "parts": {
+      "api": true,
       "app": true
     },
     "settings": {},
