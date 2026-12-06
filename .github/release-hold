@@ -1,1 +1,2 @@
 # One line per extension folder that a merge must not release yet: the folder name, then why.
+docs a release needs an api or ui part with an image; the extension has only an app part until its api part lands
