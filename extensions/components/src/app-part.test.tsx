@@ -22,11 +22,13 @@ describe('the app part', () => {
     expect(el.textContent).toContain('components');
   });
 
-  it('names the tab Agentage Components on the first load and on a route change', async () => {
-    await mount(<App />, at(''));
+  it('names the tab Agentage Components on the first load and after a route change', async () => {
+    const { el } = await mount(<App />, at(''));
     expect(document.title).toBe('Agentage Components');
-    cleanup();
-    await mount(<App />, at('patterns'));
+    const a = document.createElement('a');
+    a.setAttribute('href', '/components/forms/input');
+    el.appendChild(a);
+    a.click();
     expect(document.title).toBe('Agentage Components');
   });
 

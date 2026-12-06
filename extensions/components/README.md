@@ -1,11 +1,10 @@
 # components
 
-An agentage extension: one npm package that adds its parts to agentage. `agentage extension create` made this repo. To build it, read [Build an extension](https://github.com/agentage/kit/blob/master/docs/build-an-extension.md) and [CLAUDE.md](CLAUDE.md).
+The components catalog site of agentage: the folder `extensions/components` of the `agentage/web` repo (id `components`, parts `pages` and `app`), served in the docs shell at `/components`. To build it, read [Build an extension](https://github.com/agentage/kit/blob/master/docs/build-an-extension.md) and [CLAUDE.md](CLAUDE.md).
 
 ```bash
 npm ci
 npm run verify                  # PASS components <version>; it formats, fixes lint and writes the contract files; commit what it changed
-git init -b master && git add -A && git commit -m "feat: components extension"
 npx agentage extension up       # runs this folder on the local daemon at 127.0.0.1:4243, no token
 ```
 

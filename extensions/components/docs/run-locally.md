@@ -1,6 +1,6 @@
 # Run it locally
 
-Details for the [README](../README.md): how to create the project, why `up` or `build` stops, and
+Details for the [README](../README.md): why `up` or `build` stops, and
 how to check health and logs. What the calls answer: [parts.md](parts.md).
 
 ## Create
