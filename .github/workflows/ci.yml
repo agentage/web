@@ -40,7 +40,7 @@ jobs:
           fi
           if [ -z "$files" ] || grep -qv '^extensions/landing/' <<<"$files"; then docs=true; else docs=false; fi
           echo "docs=$docs" | tee -a "$GITHUB_OUTPUT"
-          if printf '%s' "$files" | grep -q '^extensions/components/'; then components=true; else components=false; fi
+          if printf '%s' "$files" | grep -q '^extensions/components/' || printf '%s' "$files" | grep -q '^\.github/workflows/ci\.yml$'; then components=true; else components=false; fi
           echo "components=$components" | tee -a "$GITHUB_OUTPUT"
 
   verify:
@@ -210,6 +210,68 @@ jobs:
       - name: Conformance (the kit's rules)
         run: node_modules/.bin/agentage extension check
 
+  components-local:
+    name: components up and the e2e gate on local
+    needs: changes
+    if: needs.changes.outputs.components == 'true'
+    runs-on: ubuntu-latest
+    # The gate on local stays under 10 minutes; slower is a regression.
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: extensions/components
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: extensions/components/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      # agentage/e2e is private (the org PAT_TOKEN reads it); Dependabot and fork runs get no secrets.
+      - name: Checkout agentage/e2e
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
+        uses: actions/checkout@v7
+        with:
+          repository: agentage/e2e
+          path: e2e-suite
+          token: ${{ secrets.PAT_TOKEN }}
+          persist-credentials: false
+
+      - name: Install agentage/e2e
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
+        working-directory: .
+        run: |
+          npm ci --prefix e2e-suite --no-audit --no-fund
+          npx --prefix e2e-suite playwright install chromium
+
+      - name: agentage extension up --docker (the release recipes, dev issuer, gateway)
+        run: node_modules/.bin/agentage extension up --docker
+
+      # COMPONENTS_SITE_DIR lets the gate read the contracts from this checkout.
+      - name: e2e gate on docker (agentage/e2e, the row components-site)
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
+        working-directory: e2e-suite
+        run: COMPONENTS_SITE_DIR="$GITHUB_WORKSPACE/extensions/components" npm run e2e -- components-site gate docker
+
+      # 54 ran on 2026-12-06; the floor is 90 percent of it, as the row of agentage/e2e says.
+      - name: Assert the gate was not vacuous
+        if: github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.fork != true
+        working-directory: e2e-suite
+        env:
+          MIN_EXECUTED: '48'
+        run: node scripts/assert-executed.mjs
+
+      - name: Logs on failure
+        if: failure() || cancelled()
+        run: docker compose -f .agentage/compose.json logs --no-color --tail 80 || true
+
   docs-local:
     name: docs up and the e2e gate on local
     needs: changes
@@ -275,7 +337,7 @@ jobs:
   # The one required context: green when every job passed or was skipped.
   ci-required:
     name: ci-required
-    needs: [changes, verify, local, docs-verify, docs-local, components-verify]
+    needs: [changes, verify, local, docs-verify, docs-local, components-verify, components-local]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
