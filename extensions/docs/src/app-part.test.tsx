@@ -62,12 +62,39 @@ describe('the docs app', () => {
     expect(region(el, 'aside')).toContain('How it fits together');
   });
 
+  it('gives the shell the groups of the live sidebar and removes them on unmount', async () => {
+    await mount('connect');
+    expect(lastNav()?.map((g) => g.title)).toEqual(['Get started', 'Memory', 'Resources']);
+    expect(lastNav()?.[1]?.items.map((i) => i.title)).toEqual([
+      'Connect a client',
+      'Claude Code',
+      'Claude',
+      'VS Code',
+      'Cursor',
+      'ChatGPT',
+      'Grok',
+      'Prompt examples',
+      'MCP tools',
+      'REST API',
+    ]);
+    act(() => root?.unmount());
+    expect(lastNav()).toBeNull();
+  });
+
   it.each(PAGES.map((p) => [p.slug, p.title]))('/docs/%s shows "%s"', async (slug, title) => {
     const { el } = await mount(slug);
     expect(el.querySelector('h1')?.textContent).toBe(title);
     for (const s of PAGES.find((p) => p.slug === slug)?.sections ?? []) {
       expect(el.querySelector(`section#${s.id} h2`)?.textContent).toBe(s.title);
     }
+  });
+
+  it('a path with slashes maps to its page; an unknown one says so', async () => {
+    const { el } = await mount('/rest-api/');
+    expect(el.querySelector('h1')?.textContent).toBe('REST API');
+    act(() => root?.unmount());
+    const other = await mount('nope');
+    expect(other.el.textContent).toContain('No such page');
   });
 
   it('renders a rich page: tool rows, tabs, code, callout, diagram and breadcrumb', async () => {
@@ -111,16 +138,8 @@ describe('the docs app', () => {
     expect(record.pages).toEqual(['claude-code']);
   });
 
-  it('removes the groups it gave the shell on unmount; an unknown path says so', async () => {
-    const { el } = await mount('nope');
-    expect(el.textContent).toContain('No such page');
-    expect(lastNav()?.[0]?.title).toBe('Get started');
-    act(() => root?.unmount());
-    expect(lastNav()).toBeNull();
-  });
-
-  it('the GitHub link is in the actions region of every route', async () => {
-    const { el } = await mount('');
+  it('every route shows the GitHub link in the actions region', async () => {
+    const { el } = await mount('troubleshoot');
     const link = el.querySelector<HTMLAnchorElement>('[data-region="actions"] a');
     expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
   });
