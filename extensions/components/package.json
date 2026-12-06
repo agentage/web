@@ -1,0 +1,105 @@
+{
+  "name": "@agentage/extension-components",
+  "version": "0.1.2",
+  "private": true,
+  "description": "The components catalog site as an extension: an app part in the docs shell, built from the npm catalog",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentage/web.git",
+    "directory": "extensions/components"
+  },
+  "homepage": "https://agentage.io",
+  "bugs": {
+    "url": "https://github.com/agentage/web/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22",
+    "agentage": "^0.26"
+  },
+  "agentage": {
+    "id": "components",
+    "parts": {
+      "pages": true,
+      "app": true
+    },
+    "settings": {},
+    "secrets": [],
+    "app": {
+      "title": "Components",
+      "icon": "blocks",
+      "order": 50
+    }
+  },
+  "exports": {
+    "./agentage-extension.json": "./dist/agentage-extension.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "migrations",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && (test ! -d src/ui || agentage-widget bundle) && (test ! -d src/app || node node_modules/@agentage/extension/dist/tool/cli.js app)",
+    "type-check": "tsc --noEmit -p tsconfig.eslint.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "check": "agentage extension check",
+    "verify": "npm run format && npm run lint:fix && npm run type-check && npm run test:coverage && npm run build && npm run check -- --write",
+    "prepublishOnly": "npm run verify"
+  },
+  "dependencies": {
+    "@agentage/extension": "^0.26.0",
+    "express": "^5.1.0",
+    "zod": "^4.2.0",
+    "@agentage/components": "^0.26.0"
+  },
+  "devDependencies": {
+    "@agentage/cli": "^0.82.5",
+    "@electric-sql/pglite": "0.6.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-playwright": "2.12.2",
+    "eslint-plugin-prettier": "5.5.7",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.0.1",
+    "postcss": "8.5.34",
+    "prettier": "3.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "agentage",
+    "agentage-extension"
+  ],
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "@agentage/components": "$@agentage/components"
+  }
+}
