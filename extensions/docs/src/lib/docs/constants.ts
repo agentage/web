@@ -1,10 +1,10 @@
 // Single source of truth for "how to connect" content, shared by the docs
 // page, llms.txt, llms-full.txt, and the /docs.md mirror.
 
+import endpoints from './endpoints.json' with { type: 'json' };
+
 export const MCP_ENDPOINT = 'memory.agentage.io/mcp';
-// The kit rule `sealing` refuses an absolute agentage URL in one string: the docs show the live endpoints, so they are built.
-const SCHEME = 'https:/' + '/';
-export const MCP_ENDPOINT_URL = `${SCHEME}${MCP_ENDPOINT}`;
+export const MCP_ENDPOINT_URL = endpoints.mcp;
 
 // OAuth AS host the client opens on first connect (fixed service, same in every
 // environment - not derived from the landing site's FQDN).
@@ -16,7 +16,7 @@ export const MCP_AUTH_NOTE =
 // --- REST API (v1) --------------------------------------------------------
 // Single source of truth for the REST endpoints (reads and writes) documented
 // at /docs/rest-api. Reuses the same OAuth token as the MCP server.
-export const REST_API_BASE_URL = `${SCHEME}api.agentage.io`;
+export const REST_API_BASE_URL = endpoints.api;
 export const REST_API_VERSION = 'v1';
 export const REST_RATE_LIMIT_PER_MIN = 60;
 export const REST_AUTH_NOTE =
@@ -193,6 +193,6 @@ export const CLIENT_GUIDES: ReadonlyArray<{
   },
 ];
 
-export const DASHBOARD_URL = `${SCHEME}dashboard.agentage.io`;
-export const DOCS_ORIGIN = `${SCHEME}docs.agentage.io`;
+export const DASHBOARD_URL = endpoints.dashboard;
+export const DOCS_ORIGIN = endpoints.docs;
 export const CONTACT_EMAIL = 'support@agentage.io';

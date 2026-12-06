@@ -12,3 +12,8 @@ The pages are a one-to-one port of the LIVE docs at https://docs.agentage.io (so
 `/docs/<slug>.md` mirrors. The copy under `extensions/landing/site/src/docs` in this repo is older, is
 not the source, and is removed in the clean-up after the docs host goes live. A reviewer must not
 compare with it.
+
+## Public endpoints
+
+Public endpoints shown in the docs text are content data in `src/lib/docs/endpoints.json`. Part code
+never calls them; the kit sealing rule covers code files.

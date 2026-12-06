@@ -112,4 +112,9 @@ describe('the docs app', () => {
     const link = el.querySelector<HTMLAnchorElement>('[data-region="actions"] a');
     expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
   });
+
+  it('the connect page shows the exact live endpoint', async () => {
+    const { el } = await mount('connect');
+    expect(el.textContent).toContain('https://memory.agentage.io/mcp');
+  });
 });
