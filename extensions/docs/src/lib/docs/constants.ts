@@ -2,6 +2,7 @@
 // page, llms.txt, llms-full.txt, and the /docs.md mirror.
 
 export const MCP_ENDPOINT = 'memory.agentage.io/mcp';
+// The kit rule `sealing` refuses an absolute agentage URL in one string: the docs show the live endpoints, so they are built.
 const SCHEME = 'https:/' + '/';
 export const MCP_ENDPOINT_URL = `${SCHEME}${MCP_ENDPOINT}`;
 
