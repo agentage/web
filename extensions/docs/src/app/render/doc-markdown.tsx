@@ -1,17 +1,24 @@
 import { Markdown } from '@agentage/components/markdown';
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
+import { PAGES } from '../../lib/docs/registry.js';
 
 // Markdown table cells wrap; a table still too wide scrolls in its own box (min-w-0 column).
 // The copy button of a code box shows at all times, in its language bar.
 export const PROSE =
   'min-w-0 [&_td]:py-2 [&_td]:align-top [&_td]:whitespace-normal [&_td:first-child]:whitespace-nowrap [&_[data-slot=code-block]>button]:top-1 [&_[data-slot=code-block]>button]:opacity-100';
 
-const DOC_LINK = /^\/docs(?:\/([a-z0-9-]+))?\/?$/;
+// A link to a docs page in either form: the id form /docs and /docs/<slug>, or the primary
+// form /<slug> (the page slugs only; the other root paths are the files of the host). The
+// shell gives the app its route path, so a plain click navigates inside the app either way.
+const ROOT_SLUGS = PAGES.filter((p) => p.slug !== '')
+  .map((p) => p.slug)
+  .join('|');
+const DOC_LINK = new RegExp(`^(?:/docs(?:/([a-z0-9-]+))?|/(${ROOT_SLUGS}))/?$`);
 
 /** The app path of an internal docs link, or null for any other href. */
 export const docPathOf = (href: string): string | null => {
   const m = DOC_LINK.exec(href);
-  return m ? (m[1] ?? '') : null;
+  return m ? (m[1] ?? m[2] ?? '') : null;
 };
 
 const ONE_CLICK = /\]\(((?:vscode|cursor):[^)\s]+)\)/g;

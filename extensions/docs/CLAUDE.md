@@ -19,7 +19,11 @@ For an agent that changes this folder. What it is: [README.md](README.md). The k
 
 - `apphosts` `<host>/installation.json`: `{ "id": "docs", "version", "expose": { "api": "public", "app": "public" } }`.
 - `apphosts` `build.json`: `sources.docs`, `parts.<host>.docs` (`api`, `app`).
-- The root paths `/llms.txt`, `/llms-full.txt`, `/docs.md` and `/docs/<slug>.md` need a kit or edge change.
+- The host names this extension primary (`"primary": "docs"` in the installation): the app
+  answers at `/` and `/<page>` beside the id form, and the host forwards the file paths at /
+  to the api part, whose `ctx.rootRoute` declarations carry the old addresses
+  (`/llms.txt`, `/llms-full.txt`, `/docs.md`, `/robots.txt`, `/sitemap.xml`, `/favicon.ico`,
+  `/<slug>.md`, `/docs/<slug>.md`).
 
 ## Source of the content
 
@@ -36,20 +40,19 @@ The fixture test builds each expected text from the live file with these explici
 other difference fails the test:
 
 - Page mirrors (`/<slug>.md`, 12 files): no difference, byte for byte.
-- `/docs.md`: 2 bare page links take the platform form. `Full reference:` links to
-  `/docs/rest-api`, `HTML version:` links to `/docs`. Every other byte is equal.
+- `/docs.md`: no difference, byte for byte (the canonical addresses are the old host form
+  again: the origin for the home, `/<slug>` for a page).
 - `/robots.txt`: the live text, byte for byte, including the site sitemap line.
-- `/sitemap.xml`: the 13 docs addresses in the platform form (`/docs`, `/docs/<slug>`); the site
+- `/sitemap.xml`: the 13 docs addresses of the live file (the origin and `/<slug>`); the site
   pages and the blog entries of the live file are left out (they belong to the `root` extension);
   the per-request `lastmod` stamps are left out, a static mirror must not carry them.
-- `/llms.txt`: the 2 markdown links to the overview take the platform form ([Docs] and
-  [Setup & MCP tools]); the live sections `## Pages` and `## Blog` are left out (they list the
+- `/llms.txt`: the live sections `## Pages` and `## Blog` are left out (they list the
   site and the blog of the `root` extension); a closing `## Site` section is added with one line
-  that links the generic site file from `endpoints.json`; the mirror header line is reworded,
-  because on the platform every docs URL is served with `.md` appended (`/<slug>.md` and
-  `/docs/<slug>.md`), while the live line names only the old form.
+  that links the generic site file from `endpoints.json`. Every other byte, the links and the
+  mirror header line included, is the live text: on the primary host the old mirror addresses
+  (`/<slug>.md`) answer again.
 - `/llms-full.txt`: no live fixture. By design it holds the docs pages only, no blog posts, and
-  its `Source:` lines use the platform form.
+  its `Source:` lines use the host form (the origin and `/<slug>`).
 
 ## Public endpoints
 
@@ -60,5 +63,5 @@ in `src/lib/docs/endpoints.json`. Part code never calls them; the kit sealing ru
 
 The titles and descriptions of the 13 pages are captured live data in `src/lib/docs/page-meta.json`
 (captured 2026-12-06). `pageMeta` in `src/lib/docs/page-meta.ts` returns them with the canonical
-address in the platform form; `applyPageMeta` in `src/app/page-meta.ts` writes the head, replacing
-the values in place on every navigation.
+address in the host form (the origin, `/<slug>`); `applyPageMeta` in `src/app/page-meta.ts` writes
+the head, replacing the values in place on every navigation.
