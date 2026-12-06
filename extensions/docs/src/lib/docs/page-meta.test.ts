@@ -22,16 +22,16 @@ describe('the page meta of the docs pages', () => {
     }
   });
 
-  it('returns the captured title and description and the canonical in the platform form', () => {
+  it('returns the captured title and description and the canonical in the host form', () => {
     expect(pageMeta('mcp-server')).toEqual({
       title: 'MCP server - docs - Agentage Memory',
       description: raw.pages['mcp-server']?.description,
-      canonical: 'https://docs.agentage.io/docs/mcp-server',
+      canonical: 'https://docs.agentage.io/mcp-server',
     });
     expect(pageMeta('')).toEqual({
       title: 'Docs - Agentage Memory',
       description: raw.pages['']?.description,
-      canonical: 'https://docs.agentage.io/docs',
+      canonical: 'https://docs.agentage.io',
     });
     expect(pageMeta('claude').description).toBe(
       'Add Agentage Memory as a custom connector in Claude Desktop or claude.ai.'

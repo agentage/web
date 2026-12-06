@@ -75,7 +75,7 @@ describe('the docs app', () => {
       'One memory. Every AI. Owned by you. A shared markdown memory that all of your AI tools read and write through a single MCP endpoint.'
     );
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://docs.agentage.io/docs'
+      'https://docs.agentage.io'
     );
     act(() => root?.unmount());
     await mount('mcp-server');
@@ -86,7 +86,7 @@ describe('the docs app', () => {
       document.head.querySelector('meta[name="description"]')?.getAttribute('content')
     ).toContain('One cloud endpoint');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://docs.agentage.io/docs/mcp-server'
+      'https://docs.agentage.io/mcp-server'
     );
   });
 

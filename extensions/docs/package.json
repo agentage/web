@@ -16,7 +16,7 @@
   },
   "engines": {
     "node": ">=22",
-    "agentage": "^0.25"
+    "agentage": "^0.27"
   },
   "agentage": {
     "id": "docs",
@@ -53,10 +53,10 @@
     "verify": "npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build"
   },
   "dependencies": {
-    "@agentage/extension": "^0.25.0"
+    "@agentage/extension": "0.27.0"
   },
   "devDependencies": {
-    "@agentage/cli": "^0.78.2",
+    "@agentage/cli": "0.82.6",
     "@agentage/components": "0.24.0",
     "@agentage/widget": "^0.7.1",
     "@axe-core/playwright": "4.14.1",
@@ -91,6 +91,9 @@
   "overrides": {
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
+    },
+    "@agentage/extension": {
+      "@agentage/components": "0.24.0"
     }
   }
 }

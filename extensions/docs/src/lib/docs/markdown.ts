@@ -19,9 +19,9 @@ import {
 import { pageMarkdown } from './page-markdown.js';
 import type { DocPage } from './types.js';
 
-/** The platform URL of a page: the overview is `/docs`, any other page `/docs/<slug>`. */
+/** The canonical URL of a page: the overview is the origin itself, any other page `/<slug>`. */
 export const docUrl = (origin: string, slug: string): string =>
-  slug === '' ? `${origin}/docs` : `${origin}/docs/${slug}`;
+  slug === '' ? origin : `${origin}/${slug}`;
 
 /** The markdown mirror of a page: `/docs.md` for the overview, `/<slug>.md` for the others. */
 export const docMdUrl = (origin: string, slug: string): string =>
@@ -112,7 +112,7 @@ ${tools}
 ## Docs
 - [Setup & MCP tools](${docUrl(origin, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory__* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(origin, '')})
 
-Per-page Markdown mirrors (every docs URL is also served with .md appended):
+Per-page Markdown mirrors (append .md to any docs URL):
 ${mirrors}
 
 ## Key facts

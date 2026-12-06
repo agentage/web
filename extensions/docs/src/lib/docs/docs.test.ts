@@ -71,9 +71,9 @@ describe('the markdown outputs', () => {
     expect(md).toContain('```bash');
   });
 
-  it('urls follow the platform: /docs, /docs/<slug>, /docs.md, /<slug>.md', () => {
-    expect(docUrl('https://o', '')).toBe('https://o/docs');
-    expect(docUrl('https://o', 'connect')).toBe('https://o/docs/connect');
+  it('urls follow the docs host form: the origin, /<slug>, /docs.md, /<slug>.md', () => {
+    expect(docUrl('https://o', '')).toBe('https://o');
+    expect(docUrl('https://o', 'connect')).toBe('https://o/connect');
     expect(docMdUrl('https://o', '')).toBe('https://o/docs.md');
     expect(docMdUrl('https://o', 'connect')).toBe('https://o/connect.md');
   });
@@ -103,6 +103,6 @@ describe('the markdown outputs', () => {
     for (const h of ['## Connect', '## MCP tools', '## Example prompts', '## REST API']) {
       expect(md).toContain(h);
     }
-    expect(md).toContain('HTML version: https://o/docs\n');
+    expect(md).toContain('HTML version: https://o\n');
   });
 });
