@@ -9,9 +9,25 @@ The folder is being moved here in small steps; the full rules arrive with the la
 
 The pages are a one-to-one port of the LIVE docs at https://docs.agentage.io (source repo
 `agentage/landing`, archived, `packages/landing/src/docs`), checked against the live
-`/docs/<slug>.md` mirrors by the fixtures in `src/lib/docs/fixtures` (captured 2026-12-06): the 12 page mirrors and `/docs.md` have no difference. The copy under `extensions/landing/site/src/docs` in this repo is older, is
+`/docs/<slug>.md` mirrors by the fixtures in `src/lib/docs/fixtures` (captured 2026-12-06): the 12 page mirrors are equal byte for byte; the other outputs differ exactly as listed under
+"Differences against the live capture" below. The copy under `extensions/landing/site/src/docs` in this repo is older, is
 not the source, and is removed in the clean-up after the docs host goes live. A reviewer must not
 compare with it.
+
+## Differences against the live capture
+
+The fixture test builds each expected text from the live file with these explicit steps, so any
+other difference fails the test:
+
+- Page mirrors (`/<slug>.md`, 12 files): no difference, byte for byte.
+- `/docs.md`: 2 bare page links take the platform form. `Full reference:` links to
+  `/docs/rest-api`, `HTML version:` links to `/docs`. Every other byte is equal.
+- `/llms.txt`: the 2 markdown links to the overview take the platform form ([Docs] and
+  [Setup & MCP tools]); the live sections `## Pages` and `## Blog` are left out (they list the
+  site and the blog of the `root` extension); a closing `## Site` section is added with one line
+  that links the generic site file from `endpoints.json`.
+- `/llms-full.txt`: no live fixture. By design it holds the docs pages only, no blog posts, and
+  its `Source:` lines use the platform form.
 
 ## Public endpoints
 

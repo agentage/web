@@ -12,15 +12,16 @@ import {
   REST_LIVE_ENDPOINTS,
   REST_RATE_LIMIT_PER_MIN,
   REST_VAULTS_ALIAS_NOTE,
+  SITE_LLMS_TXT,
   TOOL_SCOPE_NOTE,
   CLAUDE_CODE_COMMAND,
 } from './constants.js';
 import { pageMarkdown } from './page-markdown.js';
 import type { DocPage } from './types.js';
 
-/** The live docs-host URL of a page: the overview is the origin, any other page `/<slug>`. */
+/** The platform URL of a page: the overview is `/docs`, any other page `/docs/<slug>`. */
 export const docUrl = (origin: string, slug: string): string =>
-  slug === '' ? origin : `${origin}/${slug}`;
+  slug === '' ? `${origin}/docs` : `${origin}/docs/${slug}`;
 
 /** The markdown mirror of a page: `/docs.md` for the overview, `/<slug>.md` for the others. */
 export const docMdUrl = (origin: string, slug: string): string =>
@@ -118,6 +119,9 @@ ${mirrors}
 - One MCP endpoint shared across every AI client; no per-tool re-pasting of context.
 - Files-first: a local markdown mirror you own and can export anytime.
 - EU-private: canonical store and index run on EU infrastructure.
+
+## Site
+- [llms.txt](${SITE_LLMS_TXT}): the generic file of the whole project - site pages, blog posts, and the docs.
 `;
 }
 

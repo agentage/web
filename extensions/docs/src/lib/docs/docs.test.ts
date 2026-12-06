@@ -71,9 +71,9 @@ describe('the markdown outputs', () => {
     expect(md).toContain('```bash');
   });
 
-  it('urls follow the live docs host: /, /<slug>, /docs.md, /<slug>.md', () => {
-    expect(docUrl('https://o', '')).toBe('https://o');
-    expect(docUrl('https://o', 'connect')).toBe('https://o/connect');
+  it('urls follow the platform: /docs, /docs/<slug>, /docs.md, /<slug>.md', () => {
+    expect(docUrl('https://o', '')).toBe('https://o/docs');
+    expect(docUrl('https://o', 'connect')).toBe('https://o/docs/connect');
     expect(docMdUrl('https://o', '')).toBe('https://o/docs.md');
     expect(docMdUrl('https://o', 'connect')).toBe('https://o/connect.md');
   });
@@ -83,6 +83,13 @@ describe('the markdown outputs', () => {
     for (const p of PAGES) expect(txt).toContain(`](${docMdUrl('https://o', p.slug)})`);
     expect(txt).toContain('MCP endpoint: https://memory.agentage.io/mcp');
     expect(txt).toContain('memory__delete');
+  });
+
+  it('llms.txt closes with the Site section that links the generic site file', () => {
+    const txt = llmsTxt(PAGES, 'https://o');
+    const site = txt.indexOf('## Site');
+    expect(site).toBeGreaterThan(txt.indexOf('## Key facts'));
+    expect(txt.slice(site)).toContain('](https://agentage.io/llms.txt)');
   });
 
   it('the full document holds every page once, separated', () => {
@@ -96,6 +103,6 @@ describe('the markdown outputs', () => {
     for (const h of ['## Connect', '## MCP tools', '## Example prompts', '## REST API']) {
       expect(md).toContain(h);
     }
-    expect(md).toContain('HTML version: https://o\n');
+    expect(md).toContain('HTML version: https://o/docs\n');
   });
 });

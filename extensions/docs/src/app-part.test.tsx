@@ -58,6 +58,12 @@ describe('the docs app', () => {
     expect(record.pageLinks).toEqual([]);
     expect(el.querySelector('h1')?.textContent).toBe('Agentage Memory');
     expect(el.querySelector('section#why h2')?.textContent).toBe('Why it is different');
+    expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
+    const map = el.querySelector('svg[role="img"]');
+    expect(map?.getAttribute('aria-label') ?? '').not.toBe('');
+    for (const door of ['MCP server', 'REST API', 'Sync']) {
+      expect(map?.textContent).toContain(door);
+    }
     expect(region(el, 'aside')).toContain('On this page');
     expect(region(el, 'aside')).toContain('How it fits together');
   });
