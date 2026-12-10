@@ -1,6 +1,6 @@
 # components
 
-The components catalog site of agentage: the folder `extensions/components` of the `agentage/web` repo (id `components`, parts `pages` and `app`), served in the docs shell at `/components`. To build it, read [Build an extension](https://github.com/agentage/kit/blob/master/docs/build-an-extension.md) and [CLAUDE.md](CLAUDE.md).
+The components catalog site of agentage: the folder `extensions/components` of the `agentage/web` repo (id `components`, parts `api` and `app`), served in the docs shell at `/components`. To build it, read [Build an extension](https://github.com/agentage/kit/blob/master/docs/build-an-extension.md) and [CLAUDE.md](CLAUDE.md).
 
 ```bash
 npm ci
@@ -13,7 +13,7 @@ Use `npx agentage` in this folder: it runs the cli version that `package.json` p
 ## What it serves
 
 - app, `src/app`: the components catalog, taken from `@agentage/components/catalog`, in the docs shell at `/components`.
-- pages, `src/pages`: the version page, the part that the kit needs next to an app.
+- api, `src/api`: the root files of the host, `/robots.txt` (the old site has no other).
 
 What each part answers: [docs/parts.md](docs/parts.md).
 
