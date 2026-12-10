@@ -8,6 +8,6 @@ the folders.
 - The page `/components`: the catalog of `@agentage/components` with three tabs (Components, Patterns, Getting started). The shell draws the top bar and the left navbar from `setPages` and `setNav`.
 - The CSS is built by the kit from the classes of the bundled `@agentage/components` files; no class list is kept here.
 
-## pages
+## api
 
-- The version page at `/`.
+- `/robots.txt` at the host root (a root route) and at `/api/components/robots.txt`: the text of the old site, `User-agent: *` and `Disallow: /`.
