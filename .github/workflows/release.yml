@@ -19,4 +19,4 @@ permissions:
 jobs:
   release:
     name: Release
-    uses: agentage/kit/.github/workflows/_extension-release.yml@bc83c7a29b77f55c63ba877649f081b366b2649f # v0.25.12+
+    uses: agentage/kit/.github/workflows/_extension-release.yml@707d5daf42f9de934c34c2cf06bd28f89650ecd7 # v0.25.12+
