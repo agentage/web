@@ -26,3 +26,4 @@ This folder is one extension of a shared repo: a merge to master builds and rele
 - `agentage/apphosts`: the host rows (`installation.json`, `build.json`) that serve this id.
 - `agentage/e2e` `extensions.json`: the gate row `components-site`.
 - Owner: the `GATE_TOKENS` entry and the id in `EXTENSION_IDS` of the auth service, when a gate needs a token.
+- `agentage.app.pages` lists the old addresses with no nav row (`src/app/old-pages.ts`, checked by `nav-groups.test.ts`). The host program must be 0.12.2 or later before a version with this key is installed: an older router refuses the row (state `down`).
