@@ -14,7 +14,7 @@ const at = (path: string, query: Record<string, string> = {}) => ({
 describe('the app part', () => {
   it('sets the three section tabs and renders the home page', async () => {
     const { record, el } = await mount(<App />, at(''));
-    expect(record.pageLinks.map((p) => p.title)).toEqual([
+    expect(record.pageLinks?.map((p) => p.title)).toEqual([
       'Components',
       'Patterns',
       'Getting started',
@@ -30,6 +30,15 @@ describe('the app part', () => {
     el.appendChild(a);
     a.click();
     expect(document.title).toBe('Agentage Components');
+  });
+
+  it('gives the shell the npm and GitHub links as pinned actions', async () => {
+    const { record } = await mount(<App />, at(''));
+    expect(record.actions?.map((a) => [a.label, a.pinned])).toEqual([
+      ['npm', true],
+      ['GitHub', true],
+    ]);
+    expect(record.actions?.every((a) => a.href?.startsWith('https://'))).toBe(true);
   });
 
   it('moves the Theming page under Getting started', async () => {
