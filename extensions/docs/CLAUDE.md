@@ -24,6 +24,7 @@ For an agent that changes this folder. What it is: [README.md](README.md). The k
   to the api part, whose `ctx.rootRoute` declarations carry the old addresses
   (`/llms.txt`, `/llms-full.txt`, `/docs.md`, `/robots.txt`, `/sitemap.xml`, `/favicon.ico`,
   `/<slug>.md`, `/docs/<slug>.md`).
+- `agentage.app.pages` (an empty list: every page is in the nav) makes the host answer any other path with 404. The host program must be 0.12.2 or later before a version with this key is installed: an older router refuses the row (state `down`).
 
 ## Source of the content
 
