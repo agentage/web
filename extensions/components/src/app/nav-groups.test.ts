@@ -59,6 +59,7 @@ describe('the pages with no navigation row', () => {
     expect(isKnownPage(app, 'install/theming')).toBe(true);
     expect(isKnownPage(app, 'nope')).toBe(false);
     expect(isKnownPage(app, 'forms/nope')).toBe(false);
+    expect(isKnownPage(app, 'cards/nope')).toBe(false);
   });
 
   it('send every entry to a navigation page', () => {
