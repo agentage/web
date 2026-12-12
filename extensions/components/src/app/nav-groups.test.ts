@@ -1,17 +1,21 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '@agentage/components/catalog';
-import { catalogGroups, firstPattern, manifestNav, TABS } from './nav-groups.js';
+import { catalogGroups, firstPattern, HIDDEN, manifestNav, TABS } from './nav-groups.js';
 
 const MANIFEST = new URL('../../package.json', import.meta.url);
 
 describe('the left navigation', () => {
-  it('has one group per category but Review, and the guides first', () => {
+  it('has one group per category but the hidden one, and the guides first', () => {
     const nav = manifestNav(CATEGORIES);
     expect(nav[0]?.title).toBe('Guides');
-    const titles = nav.map((g) => g.title);
-    expect(titles).not.toContain('Review');
-    expect(titles).toContain('Patterns');
+    const hidden = CATEGORIES.filter((c) => HIDDEN.has(c.slug));
+    expect(hidden.map((c) => c.slug)).toEqual([...HIDDEN]);
+    const shown = CATEGORIES.filter((c) => c.components.length > 0 && !HIDDEN.has(c.slug));
+    const titles = nav.slice(1).map((g) => g.title);
+    expect(titles).toHaveLength(shown.length);
+    expect(new Set(titles)).toEqual(new Set(shown.map((c) => c.label)));
+    for (const c of hidden) expect(titles).not.toContain(c.label);
     expect(catalogGroups(CATEGORIES)[0]?.items[0]?.path).toMatch(/^[a-z-]+\/[a-z-]+$/);
   });
 

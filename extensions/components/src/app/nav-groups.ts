@@ -12,8 +12,8 @@ export const TABS: PageLink[] = [
   { title: 'Getting started', path: 'install' },
 ];
 
-// The internal Review category is not listed: its pages stay out of the manifest.
-const HIDDEN = new Set(['Review']);
+// The internal review category is not listed: its pages stay out of the manifest.
+export const HIDDEN = new Set(['review']);
 
 const GUIDES: NavSection = {
   title: 'Guides',
@@ -27,7 +27,7 @@ const GUIDES: NavSection = {
 /** One group per registry category, one item per component page. */
 export const catalogGroups = (categories: CategoryEntry[]): NavSection[] =>
   categories
-    .filter((category) => category.components.length > 0 && !HIDDEN.has(category.label))
+    .filter((category) => category.components.length > 0 && !HIDDEN.has(category.slug))
     .map((category) => ({
       title: category.label,
       items: [
