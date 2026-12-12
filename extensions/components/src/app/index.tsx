@@ -54,7 +54,10 @@ export default function App() {
   return (
     <RouteContext.Provider value={value}>
       <ToastProvider>
-        <Routed />
+        {/* The library sections carry scroll-mt-4, which outranks the shell's outline offset: keep headings below the top bar. */}
+        <div className="contents [&_[id]]:scroll-mt-[calc(var(--head-h)+24px)]">
+          <Routed />
+        </div>
       </ToastProvider>
     </RouteContext.Provider>
   );

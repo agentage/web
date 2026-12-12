@@ -375,10 +375,6 @@
           "title": "Patterns",
           "items": [
             {
-              "title": "All patterns",
-              "path": "patterns"
-            },
-            {
               "title": "Chat",
               "path": "patterns/chat"
             },
