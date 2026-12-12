@@ -24,16 +24,19 @@ const GUIDES: NavSection = {
   ],
 };
 
-/** One group per registry category, one item per component page. */
+/** One group per registry category: its overview page, then one item per component page. */
 export const catalogGroups = (categories: CategoryEntry[]): NavSection[] =>
   categories
     .filter((category) => category.components.length > 0 && !HIDDEN.has(category.slug))
     .map((category) => ({
       title: category.label,
-      items: category.components.map((component) => ({
-        title: component.name,
-        path: `${category.slug}/${component.slug}`,
-      })),
+      items: [
+        { title: 'Overview', path: category.slug },
+        ...category.components.map((component) => ({
+          title: component.name,
+          path: `${category.slug}/${component.slug}`,
+        })),
+      ],
     }));
 
 /** The whole left navigation, the value of `agentage.app.nav`: guides, components, then patterns. */
@@ -42,7 +45,3 @@ export const manifestNav = (categories: CategoryEntry[]): NavSection[] => [
   ...catalogGroups(categories.filter((c) => !isPatternCategory(c))),
   ...catalogGroups(categories.filter(isPatternCategory)),
 ];
-
-/** The page the Patterns tab opens on: the first pattern. */
-export const firstPattern = (categories: CategoryEntry[]): string | undefined =>
-  catalogGroups(categories.filter(isPatternCategory))[0]?.items[0]?.path;

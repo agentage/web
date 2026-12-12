@@ -46,9 +46,10 @@ describe('the app part', () => {
     expect(record.pages).toEqual(['install/theming']);
   });
 
-  it('opens the first pattern from the Patterns root', async () => {
-    const { record } = await mount(<App />, at('patterns'));
-    expect(record.pages[0]).toMatch(/^patterns\/[a-z-]+$/);
+  it('shows the patterns overview at the Patterns root, with no redirect', async () => {
+    const { record, el } = await mount(<App />, at('patterns'));
+    expect(record.pages).toEqual([]);
+    expect(el.textContent).toContain('Patterns');
   });
 
   it('keeps a library link inside the shell', async () => {

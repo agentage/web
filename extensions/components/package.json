@@ -55,6 +55,10 @@
           "title": "Foundations",
           "items": [
             {
+              "title": "Overview",
+              "path": "foundations"
+            },
+            {
               "title": "Button",
               "path": "foundations/button"
             },
@@ -99,6 +103,10 @@
         {
           "title": "Forms",
           "items": [
+            {
+              "title": "Overview",
+              "path": "forms"
+            },
             {
               "title": "Input and Textarea",
               "path": "forms/input"
@@ -157,6 +165,10 @@
           "title": "Navigation",
           "items": [
             {
+              "title": "Overview",
+              "path": "navigation"
+            },
+            {
               "title": "NavList and NavItem",
               "path": "navigation/nav-list"
             },
@@ -206,6 +218,10 @@
           "title": "Lists and data",
           "items": [
             {
+              "title": "Overview",
+              "path": "lists"
+            },
+            {
               "title": "List",
               "path": "lists/list"
             },
@@ -234,6 +250,10 @@
         {
           "title": "Display",
           "items": [
+            {
+              "title": "Overview",
+              "path": "display"
+            },
             {
               "title": "Card",
               "path": "display/card"
@@ -288,6 +308,10 @@
           "title": "Overlays",
           "items": [
             {
+              "title": "Overview",
+              "path": "overlays"
+            },
+            {
               "title": "Dialog",
               "path": "overlays/dialog"
             },
@@ -321,6 +345,10 @@
           "title": "Feedback",
           "items": [
             {
+              "title": "Overview",
+              "path": "feedback"
+            },
+            {
               "title": "Alert",
               "path": "feedback/alert"
             },
@@ -341,6 +369,10 @@
         {
           "title": "Chat",
           "items": [
+            {
+              "title": "Overview",
+              "path": "chat"
+            },
             {
               "title": "Conversation",
               "path": "chat/conversation"
@@ -374,6 +406,10 @@
         {
           "title": "Patterns",
           "items": [
+            {
+              "title": "Overview",
+              "path": "patterns"
+            },
             {
               "title": "Chat",
               "path": "patterns/chat"
