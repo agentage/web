@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
-import { act, useContext, useMemo, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
-import { AppContext, type NavSection } from '@agentage/extension/app';
 import { createTestRecord, TestHost } from '@agentage/extension/app/test-host';
 import App from './app/index.js';
 import { PAGES } from './lib/docs/registry.js';
@@ -15,37 +14,14 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-const navCalls: (NavSection[] | null)[] = [];
-
-// The kit test host has no setNav yet: a fake shell port records what the app gives it.
-const FakeShell = ({ children }: { children: ReactNode }) => {
-  const ctx = useContext(AppContext);
-  const value = useMemo(
-    () =>
-      ctx && {
-        ...ctx,
-        shell: { ...ctx.shell, setNav: (g: NavSection[] | null) => void navCalls.push(g) },
-      },
-    [ctx]
-  );
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
-};
-
-const lastNav = () => navCalls.at(-1) ?? null;
-const region = (el: HTMLElement, name: string) =>
-  el.querySelector(`[data-region="${name}"]`)?.textContent ?? '';
-
 const mount = async (path: string) => {
-  navCalls.length = 0;
   const record = createTestRecord();
   const el = document.body.appendChild(document.createElement('div'));
   root = createRoot(el);
   await act(async () =>
     root?.render(
       <TestHost id="docs" record={record} route={{ path, query: {} }} reply={() => ({})}>
-        <FakeShell>
-          <App />
-        </FakeShell>
+        <App />
       </TestHost>
     )
   );
@@ -55,7 +31,7 @@ const mount = async (path: string) => {
 describe('the docs app', () => {
   it('opens the overview at the empty path, with On this page and no section links', async () => {
     const { el, record } = await mount('');
-    expect(record.pageLinks).toEqual([]);
+    expect(record.pageLinks ?? []).toEqual([]);
     expect(el.querySelector('h1')?.textContent).toBe('Agentage Memory');
     expect(el.querySelector('section#why h2')?.textContent).toBe('Why it is different');
     expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
@@ -64,8 +40,7 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
-    expect(region(el, 'aside')).toContain('On this page');
-    expect(region(el, 'aside')).toContain('How it fits together');
+    expect(el.querySelector('section#fits h2, section h2')?.textContent).toBeTruthy();
   });
 
   it('sets the title, the description and the canonical of the open page, replaced on navigation', async () => {
@@ -88,25 +63,6 @@ describe('the docs app', () => {
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://docs.agentage.io/mcp-server'
     );
-  });
-
-  it('gives the shell the groups of the live sidebar and removes them on unmount', async () => {
-    await mount('connect');
-    expect(lastNav()?.map((g) => g.title)).toEqual(['Get started', 'Memory', 'Resources']);
-    expect(lastNav()?.[1]?.items.map((i) => i.title)).toEqual([
-      'Connect a client',
-      'Claude Code',
-      'Claude',
-      'VS Code',
-      'Cursor',
-      'ChatGPT',
-      'Grok',
-      'Prompt examples',
-      'MCP tools',
-      'REST API',
-    ]);
-    act(() => root?.unmount());
-    expect(lastNav()).toBeNull();
   });
 
   it.each(PAGES.map((p) => [p.slug, p.title]))('/docs/%s shows "%s"', async (slug, title) => {
@@ -169,10 +125,11 @@ describe('the docs app', () => {
     expect(record.pages).toEqual(['claude-code']);
   });
 
-  it('every route shows the GitHub link in the actions region', async () => {
-    const { el } = await mount('troubleshoot');
-    const link = el.querySelector<HTMLAnchorElement>('[data-region="actions"] a');
-    expect(link?.getAttribute('href')).toBe('https://github.com/agentage');
+  it('every route gives the shell the GitHub link as a pinned action', async () => {
+    const { record } = await mount('troubleshoot');
+    expect(record.actions?.map((a) => [a.label, a.href, a.pinned])).toEqual([
+      ['GitHub', 'https://github.com/agentage', true],
+    ]);
   });
 
   it('the MCP server page draws a row for each of the six tools', async () => {

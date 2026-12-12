@@ -1,4 +1,3 @@
-import { Region } from '@agentage/extension/app';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,7 +6,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@agentage/components/breadcrumb';
-import { SectionIndex } from '@agentage/components/section-index';
 import type { DocPage } from '../lib/docs/types.js';
 import { DocMarkdown } from './render/doc-markdown.js';
 import { BlockView } from './render/blocks.js';
@@ -40,16 +38,6 @@ const Crumbs = ({ page, go }: { page: DocPage; go: Go }) => (
   </Breadcrumb>
 );
 
-// "On this page": the headings of the open page, in the right column of the shell.
-const Aside = ({ page }: { page: DocPage }) => (
-  <Region name="aside">
-    <div className="flex w-full flex-col gap-2 xl:w-56">
-      <p className="text-sm font-semibold">On this page</p>
-      <SectionIndex sections={page.sections.map((s) => ({ id: s.id, label: s.title }))} />
-    </div>
-  </Region>
-);
-
 // One live page: breadcrumb, h1, lede, sections with the ids of the live anchors, previous and next.
 export const DocPageView = ({ page, go }: { page: DocPage; go: Go }) => (
   <article className="flex max-w-3xl min-w-0 flex-col gap-4">
@@ -67,6 +55,5 @@ export const DocPageView = ({ page, go }: { page: DocPage; go: Go }) => (
       </section>
     ))}
     <Pager {...neighboursOf(page.slug)} go={go} />
-    <Aside page={page} />
   </article>
 );

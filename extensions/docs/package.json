@@ -29,7 +29,76 @@
     "app": {
       "title": "Docs",
       "icon": "book",
-      "order": 40
+      "order": 40,
+      "nav": [
+        {
+          "title": "Get started",
+          "items": [
+            {
+              "title": "Overview",
+              "path": ""
+            },
+            {
+              "title": "MCP server",
+              "path": "mcp-server"
+            }
+          ]
+        },
+        {
+          "title": "Memory",
+          "items": [
+            {
+              "title": "Connect a client",
+              "path": "connect"
+            },
+            {
+              "title": "Claude Code",
+              "path": "claude-code"
+            },
+            {
+              "title": "Claude",
+              "path": "claude"
+            },
+            {
+              "title": "VS Code",
+              "path": "vs-code"
+            },
+            {
+              "title": "Cursor",
+              "path": "cursor"
+            },
+            {
+              "title": "ChatGPT",
+              "path": "chatgpt"
+            },
+            {
+              "title": "Grok",
+              "path": "grok"
+            },
+            {
+              "title": "Prompt examples",
+              "path": "prompt-examples"
+            },
+            {
+              "title": "MCP tools",
+              "path": "mcp-tools"
+            },
+            {
+              "title": "REST API",
+              "path": "rest-api"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "items": [
+            {
+              "title": "Troubleshoot",
+              "path": "troubleshoot"
+            }
+          ]
+        }
+      ]
     }
   },
   "exports": {
@@ -57,7 +126,7 @@
   },
   "devDependencies": {
     "@agentage/cli": "0.82.6",
-    "@agentage/components": "0.24.0",
+    "@agentage/components": "0.27.0",
     "@agentage/widget": "^0.7.1",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
@@ -93,7 +162,7 @@
       "eslint": "$eslint"
     },
     "@agentage/extension": {
-      "@agentage/components": "0.24.0"
+      "@agentage/components": "0.27.0"
     }
   }
 }
