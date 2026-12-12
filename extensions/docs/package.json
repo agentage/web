@@ -30,6 +30,7 @@
       "title": "Docs",
       "icon": "book",
       "order": 40,
+      "pages": [],
       "nav": [
         {
           "title": "Get started",
@@ -122,10 +123,10 @@
     "verify": "npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build"
   },
   "dependencies": {
-    "@agentage/extension": "0.28.0"
+    "@agentage/extension": "0.28.1"
   },
   "devDependencies": {
-    "@agentage/cli": "0.82.7",
+    "@agentage/cli": "0.82.9",
     "@agentage/components": "0.27.0",
     "@agentage/widget": "^0.7.1",
     "@axe-core/playwright": "4.14.1",
