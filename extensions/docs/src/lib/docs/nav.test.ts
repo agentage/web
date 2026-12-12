@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { isKnownPage } from '@agentage/extension/host';
 import { describe, expect, it } from 'vitest';
 import { DOC_NAV } from './nav.js';
+import { PAGES } from './registry.js';
 
 const MANIFEST = new URL('../../../package.json', import.meta.url);
 const manifestNav = () =>
@@ -18,5 +20,16 @@ describe('agentage.app.nav', () => {
       writeFileSync(MANIFEST, `${JSON.stringify(pkg, null, 2)}\n`);
     }
     expect(JSON.parse(readFileSync(MANIFEST, 'utf8')).agentage.app.nav).toEqual(manifestNav());
+  });
+});
+
+// The key is there so the host answers 404 for any other path; every page is in the nav, so the list is empty.
+describe('agentage.app.pages', () => {
+  const app = () => JSON.parse(readFileSync(MANIFEST, 'utf8')).agentage.app;
+
+  it('is declared and every doc page is a known page', () => {
+    expect(app().pages).toEqual([]);
+    for (const page of PAGES) expect(isKnownPage(app(), page.slug), page.slug).toBe(true);
+    expect(isKnownPage(app(), 'nope')).toBe(false);
   });
 });
