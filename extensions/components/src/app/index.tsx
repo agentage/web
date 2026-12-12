@@ -1,14 +1,8 @@
 import { useAppShell } from '@agentage/extension/app';
 import { useEffect, useMemo, useRef } from 'react';
-import {
-  CATEGORIES,
-  PATTERNS_SLUG,
-  Routed,
-  RouteContext,
-  ToastProvider,
-} from '@agentage/components/catalog';
+import { Routed, RouteContext, ToastProvider } from '@agentage/components/catalog';
 import { HEADER_ACTIONS } from './header-actions.js';
-import { firstPattern, TABS } from './nav-groups.js';
+import { TABS } from './nav-groups.js';
 import { pageOfHref, shellRoute } from './route-adapter.js';
 
 // The catalog pages of dev/ under the shell: the shell draws the top bar and the left navbar.
@@ -42,12 +36,9 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, [id, navigate]);
 
-  // Theming moved under Getting started; the Patterns section opens on its first pattern.
+  // Theming moved under Getting started.
   useEffect(() => {
-    const page = route.path.replace(/^\/+|\/+$/g, '');
-    if (page === 'theming') navigate('install/theming');
-    const first = firstPattern(CATEGORIES);
-    if (page === PATTERNS_SLUG && first) navigate(first);
+    if (route.path.replace(/^\/+|\/+$/g, '') === 'theming') navigate('install/theming');
   }, [route.path, navigate]);
 
   const value = useMemo(() => shellRoute(id, route.path, navigate), [id, route.path, navigate]);
