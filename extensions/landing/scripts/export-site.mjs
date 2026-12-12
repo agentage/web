@@ -32,4 +32,7 @@ cpSync(join(SITE, 'out'), OUT, { recursive: true });
 mirror('blog-md', 'blog');
 // The api part serves /.well-known/mcp-registry-auth from the mcpRegistryAuth setting.
 rmSync(join(OUT, 'mcp-registry-auth'), { force: true });
+// The 404 page answers at /404 (the kit serves it for every unknown path); its Next twin would answer 200.
+for (const name of ['_not-found', '_not-found.html', '_not-found.txt'])
+  rmSync(join(OUT, name), { recursive: true, force: true });
 console.log(`site exported to ${OUT}`);

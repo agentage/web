@@ -30,6 +30,11 @@ describe('the pages site', () => {
     expect(Object.keys(site)).toEqual(expect.arrayContaining(['/', '/blog', '/unsubscribe']));
   });
 
+  it('has its own 404 page at /404 for the kit, and no twin that answers 200', () => {
+    expect(text('/404', prod)).toContain('Page not found');
+    expect(Object.keys(prod).filter((path) => path.startsWith('/_not-found'))).toEqual([]);
+  });
+
   it('serves the sitemap and the canonical on the origin', () => {
     expect(text('/sitemap.xml')).toContain(`<loc>${ORIGIN}/blog</loc>`);
     expect(text('/')).toContain(`<link rel="canonical" href="${ORIGIN}"`);
