@@ -19,7 +19,7 @@
   },
   "engines": {
     "node": ">=22",
-    "agentage": "^0.25"
+    "agentage": "^0.28"
   },
   "agentage": {
     "id": "root",
@@ -98,12 +98,12 @@
     "prepublishOnly": "npm run verify"
   },
   "dependencies": {
-    "@agentage/extension": "^0.25.6",
+    "@agentage/extension": "0.28.1",
     "express": "^5.1.0",
     "zod": "^4.2.0"
   },
   "devDependencies": {
-    "@agentage/cli": "^0.78.2",
+    "@agentage/cli": "0.82.9",
     "@electric-sql/pglite": "0.6.1",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
