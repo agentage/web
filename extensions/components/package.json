@@ -32,7 +32,403 @@
     "app": {
       "title": "Components",
       "icon": "blocks",
-      "order": 50
+      "order": 50,
+      "nav": [
+        {
+          "title": "Guides",
+          "items": [
+            {
+              "title": "Overview",
+              "path": ""
+            },
+            {
+              "title": "Getting started",
+              "path": "install"
+            },
+            {
+              "title": "Theming",
+              "path": "install/theming"
+            }
+          ]
+        },
+        {
+          "title": "Foundations",
+          "items": [
+            {
+              "title": "Button",
+              "path": "foundations/button"
+            },
+            {
+              "title": "IconButton",
+              "path": "foundations/icon-button"
+            },
+            {
+              "title": "Badge",
+              "path": "foundations/badge"
+            },
+            {
+              "title": "Chip",
+              "path": "foundations/chip"
+            },
+            {
+              "title": "Avatar",
+              "path": "foundations/avatar"
+            },
+            {
+              "title": "Kbd",
+              "path": "foundations/kbd"
+            },
+            {
+              "title": "Skeleton and Spinner",
+              "path": "foundations/skeleton-and-spinner"
+            },
+            {
+              "title": "StatusGlyph",
+              "path": "foundations/status-glyph"
+            },
+            {
+              "title": "Prose",
+              "path": "foundations/prose"
+            },
+            {
+              "title": "CopyButton",
+              "path": "foundations/copy-button"
+            }
+          ]
+        },
+        {
+          "title": "Forms",
+          "items": [
+            {
+              "title": "Input and Textarea",
+              "path": "forms/input"
+            },
+            {
+              "title": "SettingsLayout",
+              "path": "forms/settings-layout"
+            },
+            {
+              "title": "SearchField",
+              "path": "forms/search-field"
+            },
+            {
+              "title": "SecretInput",
+              "path": "forms/secret-input"
+            },
+            {
+              "title": "Select",
+              "path": "forms/select"
+            },
+            {
+              "title": "TreeSelect",
+              "path": "forms/tree-select"
+            },
+            {
+              "title": "DatePicker",
+              "path": "forms/date-picker"
+            },
+            {
+              "title": "Checkbox and Switch",
+              "path": "forms/checkbox-and-switch"
+            },
+            {
+              "title": "RadioGroup",
+              "path": "forms/radio-group"
+            },
+            {
+              "title": "ToggleGroup",
+              "path": "forms/toggle-group"
+            },
+            {
+              "title": "FormField",
+              "path": "forms/form-field"
+            },
+            {
+              "title": "Section",
+              "path": "forms/section"
+            },
+            {
+              "title": "InlineEdit",
+              "path": "forms/inline-edit"
+            }
+          ]
+        },
+        {
+          "title": "Navigation",
+          "items": [
+            {
+              "title": "NavList and NavItem",
+              "path": "navigation/nav-list"
+            },
+            {
+              "title": "TreeView",
+              "path": "navigation/tree-view"
+            },
+            {
+              "title": "NavRow and NavTree",
+              "path": "navigation/nav-row"
+            },
+            {
+              "title": "Sidebar",
+              "path": "navigation/sidebar"
+            },
+            {
+              "title": "Tabs",
+              "path": "navigation/tabs"
+            },
+            {
+              "title": "TabStrip",
+              "path": "navigation/tab-strip"
+            },
+            {
+              "title": "Breadcrumb",
+              "path": "navigation/breadcrumb"
+            },
+            {
+              "title": "SectionIndex",
+              "path": "navigation/section-index"
+            },
+            {
+              "title": "Outline",
+              "path": "navigation/outline"
+            },
+            {
+              "title": "Page",
+              "path": "navigation/page"
+            },
+            {
+              "title": "PageHeader",
+              "path": "navigation/page-header"
+            }
+          ]
+        },
+        {
+          "title": "Lists and data",
+          "items": [
+            {
+              "title": "List",
+              "path": "lists/list"
+            },
+            {
+              "title": "Table",
+              "path": "lists/table"
+            },
+            {
+              "title": "DataView",
+              "path": "lists/data-view"
+            },
+            {
+              "title": "ListToolbar",
+              "path": "lists/list-toolbar"
+            },
+            {
+              "title": "LogView",
+              "path": "lists/log-view"
+            },
+            {
+              "title": "DataTree",
+              "path": "lists/data-tree"
+            }
+          ]
+        },
+        {
+          "title": "Display",
+          "items": [
+            {
+              "title": "Card",
+              "path": "display/card"
+            },
+            {
+              "title": "StatCard",
+              "path": "display/stat-card"
+            },
+            {
+              "title": "Sparkline",
+              "path": "display/sparkline"
+            },
+            {
+              "title": "DescriptionList",
+              "path": "display/description-list"
+            },
+            {
+              "title": "Progress",
+              "path": "display/progress"
+            },
+            {
+              "title": "StatusBar",
+              "path": "display/status-bar"
+            },
+            {
+              "title": "RelativeTime",
+              "path": "display/relative-time"
+            },
+            {
+              "title": "CodeBlock",
+              "path": "display/code-block"
+            },
+            {
+              "title": "ContentBlocks",
+              "path": "display/content-blocks"
+            },
+            {
+              "title": "EmptyState",
+              "path": "display/empty-state"
+            },
+            {
+              "title": "Accordion",
+              "path": "display/accordion"
+            },
+            {
+              "title": "StepList and CheckList",
+              "path": "display/step-list"
+            }
+          ]
+        },
+        {
+          "title": "Overlays",
+          "items": [
+            {
+              "title": "Dialog",
+              "path": "overlays/dialog"
+            },
+            {
+              "title": "Sheet",
+              "path": "overlays/sheet"
+            },
+            {
+              "title": "Popover",
+              "path": "overlays/popover"
+            },
+            {
+              "title": "Tooltip",
+              "path": "overlays/tooltip"
+            },
+            {
+              "title": "DropdownMenu",
+              "path": "overlays/dropdown-menu"
+            },
+            {
+              "title": "Command",
+              "path": "overlays/command"
+            },
+            {
+              "title": "Resizable",
+              "path": "overlays/resizable"
+            }
+          ]
+        },
+        {
+          "title": "Feedback",
+          "items": [
+            {
+              "title": "Alert",
+              "path": "feedback/alert"
+            },
+            {
+              "title": "Toast",
+              "path": "feedback/toast"
+            },
+            {
+              "title": "DirtyBar",
+              "path": "feedback/dirty-bar"
+            },
+            {
+              "title": "ActionBar",
+              "path": "feedback/action-bar"
+            }
+          ]
+        },
+        {
+          "title": "Chat",
+          "items": [
+            {
+              "title": "Conversation",
+              "path": "chat/conversation"
+            },
+            {
+              "title": "Markdown",
+              "path": "chat/markdown"
+            },
+            {
+              "title": "PromptInput",
+              "path": "chat/prompt-input"
+            },
+            {
+              "title": "ToolCall",
+              "path": "chat/tool-call"
+            },
+            {
+              "title": "ApprovalBar",
+              "path": "chat/approval-bar"
+            },
+            {
+              "title": "Reasoning",
+              "path": "chat/reasoning"
+            },
+            {
+              "title": "ContextMeter",
+              "path": "chat/context-meter"
+            }
+          ]
+        },
+        {
+          "title": "Patterns",
+          "items": [
+            {
+              "title": "All patterns",
+              "path": "patterns"
+            },
+            {
+              "title": "Chat",
+              "path": "patterns/chat"
+            },
+            {
+              "title": "List page",
+              "path": "patterns/list-page"
+            },
+            {
+              "title": "Card grid",
+              "path": "patterns/card-grid"
+            },
+            {
+              "title": "Catalog with views",
+              "path": "patterns/catalog"
+            },
+            {
+              "title": "Board",
+              "path": "patterns/board"
+            },
+            {
+              "title": "Master and detail",
+              "path": "patterns/master-detail"
+            },
+            {
+              "title": "Detail view",
+              "path": "patterns/detail"
+            },
+            {
+              "title": "History list and detail",
+              "path": "patterns/history-detail"
+            },
+            {
+              "title": "Settings form",
+              "path": "patterns/settings-form"
+            },
+            {
+              "title": "Logs explorer",
+              "path": "patterns/logs-explorer"
+            },
+            {
+              "title": "File browser",
+              "path": "patterns/file-browser"
+            },
+            {
+              "title": "Monitoring",
+              "path": "patterns/monitoring"
+            }
+          ]
+        }
+      ]
     }
   },
   "exports": {
@@ -59,7 +455,7 @@
     "prepublishOnly": "npm run verify"
   },
   "dependencies": {
-    "@agentage/components": "0.26.0",
+    "@agentage/components": "0.27.0",
     "@agentage/extension": "0.27.0",
     "express": "^5.1.0",
     "zod": "^4.2.0"
@@ -99,6 +495,9 @@
   "overrides": {
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
+    },
+    "@agentage/extension": {
+      "@agentage/components": "0.27.0"
     }
   }
 }
