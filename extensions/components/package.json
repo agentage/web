@@ -19,7 +19,7 @@
   },
   "engines": {
     "node": ">=22",
-    "agentage": "^0.28"
+    "agentage": "^0.30"
   },
   "agentage": {
     "id": "components",
@@ -236,6 +236,10 @@
               "path": "forms/select"
             },
             {
+              "title": "MultiSelect",
+              "path": "forms/multi-select"
+            },
+            {
               "title": "TreeSelect",
               "path": "forms/tree-select"
             },
@@ -334,6 +338,10 @@
               "path": "lists/list"
             },
             {
+              "title": "ReorderableList",
+              "path": "lists/reorderable-list"
+            },
+            {
               "title": "Table",
               "path": "lists/table"
             },
@@ -373,6 +381,18 @@
             {
               "title": "Sparkline",
               "path": "display/sparkline"
+            },
+            {
+              "title": "TimeChart",
+              "path": "display/time-chart"
+            },
+            {
+              "title": "LatencyRange",
+              "path": "display/latency-range"
+            },
+            {
+              "title": "StateStrip",
+              "path": "display/state-strip"
             },
             {
               "title": "DescriptionList",
@@ -595,13 +615,13 @@
     "prepublishOnly": "npm run verify"
   },
   "dependencies": {
-    "@agentage/components": "0.27.0",
-    "@agentage/extension": "0.28.1",
+    "@agentage/components": "0.30.0",
+    "@agentage/extension": "0.30.10",
     "express": "^5.1.0",
     "zod": "^4.2.0"
   },
   "devDependencies": {
-    "@agentage/cli": "0.82.9",
+    "@agentage/cli": "0.83.9",
     "@electric-sql/pglite": "0.6.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
@@ -633,6 +653,7 @@
     "agentage-extension"
   ],
   "overrides": {
+    "@agentage/components": "$@agentage/components",
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     }
