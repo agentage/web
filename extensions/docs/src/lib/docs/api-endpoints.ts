@@ -121,7 +121,8 @@ export const API_ENDPOINTS: EndpointGroup[] = [...new Set(ENDPOINTS.map(groupOf)
   items: ENDPOINTS.filter((e) => groupOf(e) === group),
 }));
 
+// A route with no curl example refuses the tokens of a script.
 export const REST_ROUTES: ReadonlyArray<readonly [string, string]> = ENDPOINTS.map((e) => [
   `${e.method} ${e.path}`,
-  e.summary,
+  e.curl ? e.summary : `${e.summary} (only the signed-in memory app can call it)`,
 ]);

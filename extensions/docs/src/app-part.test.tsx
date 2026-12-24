@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createTestRecord, TestHost } from '@agentage/extension/app/test-host';
 import App from './app/index.js';
+import { REST_API_BASE_URL } from './lib/docs/constants.js';
 import { PAGES } from './lib/docs/registry.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -40,7 +41,7 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
-    expect(map?.textContent).toContain('platform.agentage.io/api/memory');
+    expect(map?.textContent).toContain(REST_API_BASE_URL.replace('https://', ''));
     const headings = [...el.querySelectorAll('section h2')].map((h) => h.textContent);
     expect(headings).toEqual(['What it is', 'Why it is different', 'How it fits together']);
   });

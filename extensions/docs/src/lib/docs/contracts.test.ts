@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { API_ENDPOINTS, type Operation } from './api-endpoints.js';
+import { API_ENDPOINTS, REST_ROUTES, type Operation } from './api-endpoints.js';
 import { REST_API_BASE_URL } from './constants.js';
 import contract from './contracts/memory.mcpc.json' with { type: 'json' };
 import openapi from './contracts/openapi.json' with { type: 'json' };
@@ -127,6 +127,13 @@ describe('the docs text against the REST contract', () => {
     expect(strayRoutes(TEXT)).toEqual([]);
     expect(TEXT.match(/\bmemory:\w+/g)?.filter((s) => !SCOPES.has(s))).toEqual([]);
     expect(TEXT).not.toMatch(/api\.agentage\.io|\/v1\b|If-Match|UNAUTHENTICATED/);
+  });
+
+  it('the route list says which routes refuse the token of a script', () => {
+    const appOnly = REST_ROUTES.filter(([, text]) => text.includes('only the signed-in')).map(
+      ([route]) => route
+    );
+    expect(appOnly).toEqual(ROUTES.map((r) => r.route).filter((r) => r.includes(' /tokens')));
   });
 
   it('the scan finds a wrong route, method and host', () => {
