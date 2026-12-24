@@ -5,6 +5,7 @@ import { UnsubscribeForm } from './unsubscribe-form';
 export const metadata: Metadata = {
   title: 'Unsubscribe',
   robots: { index: false, follow: false },
+  alternates: { canonical: '/unsubscribe' },
 };
 
 export default function UnsubscribePage() {
