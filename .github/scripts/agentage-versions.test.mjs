@@ -70,3 +70,13 @@ test('wantedOf takes short and full names and refuses other forms', () => {
   });
   for (const arg of ['cli=2', 'cli', 'cli=^2.0.0']) assert.throws(() => wantedOf([arg]));
 });
+
+test('bump locks a folder whose lock is behind a matching pin', () => {
+  const root = repo({ a: kit('^1.3.0') });
+  const lock = { packages: { [`node_modules/${KIT}`]: { version: '1.2.9' } } };
+  writeFileSync(join(root, 'extensions/a/package-lock.json'), JSON.stringify(lock));
+  const locked = [];
+  bump(root, wantedOf(['extension=1.3.0']), (dir) => locked.push(dir));
+  assert.equal(locked.length, 1);
+  rmSync(root, { recursive: true });
+});
