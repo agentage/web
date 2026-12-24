@@ -141,6 +141,17 @@ describe('the docs app', () => {
     }
   });
 
+  it('an open REST row shows the parameters and the answer, with code and no backticks', async () => {
+    const { el } = await mount('rest-api');
+    const row = [...el.querySelectorAll('button')].find((b) => b.textContent?.startsWith('PATCH'));
+    await act(async () => row?.click());
+    const open = row?.closest('[data-slot="collapsible"]') ?? row?.parentElement;
+    expect(open?.textContent).toContain('replace | append | str_replace, body');
+    expect(open?.textContent).toContain('409 PENDING');
+    expect(open?.querySelector('p code')?.textContent).toBe('memory_edit');
+    expect(open?.textContent).not.toContain('`');
+  });
+
   it('the connect page shows the exact live endpoint', async () => {
     const { el } = await mount('connect');
     expect(el.textContent).toContain('https://memory.agentage.io/mcp');

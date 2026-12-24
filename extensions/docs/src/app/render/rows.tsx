@@ -39,6 +39,18 @@ const Label = ({ children }: { children: ReactNode }) => (
   </p>
 );
 
+// The texts of a row are one line of markdown: only `code` is used.
+const Inline = ({ text }: { text: string }) =>
+  text.split('`').map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="font-mono">
+        {part}
+      </code>
+    ) : (
+      part
+    )
+  );
+
 const Cells = ({ cells }: { cells: ReactNode[] }) => (
   <TableRow>
     {cells.map((c, i) => (
@@ -55,7 +67,12 @@ const ArgTable = ({ rows }: { rows: (EndpointArg | ToolArg)[] }) => (
       {rows.map((r) => (
         <Cells
           key={r.name}
-          cells={[r.name, r.type, ...('required' in r ? [r.required] : []), r.description]}
+          cells={[
+            r.name,
+            r.type,
+            ...('required' in r ? [r.required] : []),
+            <Inline key="d" text={r.description} />,
+          ]}
         />
       ))}
     </TableBody>
@@ -117,7 +134,9 @@ export const EndpointList = ({ groups }: { groups: EndpointGroup[] }) => (
             summary={e.summary}
             status={e.scope}
           >
-            <p className="m-0 text-sm text-muted-foreground">{e.description}</p>
+            <p className="m-0 text-sm text-muted-foreground">
+              <Inline text={e.description} />
+            </p>
             {e.params.length > 0 && (
               <>
                 <Label>Parameters</Label>
@@ -157,7 +176,9 @@ export const ToolList = ({ groups }: { groups: ToolGroup[] }) => (
             summary={t.summary}
             status="Live · frozen"
           >
-            <p className="m-0 text-sm text-muted-foreground">{t.description}</p>
+            <p className="m-0 text-sm text-muted-foreground">
+              <Inline text={t.description} />
+            </p>
             <Label>Arguments</Label>
             <ArgTable rows={t.args} />
             <Label>Example input</Label>
