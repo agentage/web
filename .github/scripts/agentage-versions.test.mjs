@@ -1,44 +1,83 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { check } from './agentage-versions.mjs';
+import { bump, check, wantedOf } from './agentage-versions.mjs';
 
 const KIT = '@agentage/extension';
-const repo = (declared, locked, engine = '^1.2', folders = undefined) => {
+const UI = '@agentage/components';
+const repo = (folders) => {
   const root = mkdtempSync(join(tmpdir(), 'versions-'));
-  const dir = join(root, 'extensions/probe');
-  mkdirSync(join(root, '.github'), { recursive: true });
-  mkdirSync(dir, { recursive: true });
-  const json = (file, value) => writeFileSync(file, JSON.stringify(value));
-  json(join(root, '.github/agentage-versions.json'), { [KIT]: '1.2.3', folders });
-  const pkg = { engines: { agentage: engine }, dependencies: { [KIT]: declared } };
-  json(join(dir, 'package.json'), pkg);
-  json(join(dir, 'package-lock.json'), {
-    packages: { [`node_modules/${KIT}`]: { version: locked } },
-  });
+  for (const [id, pkg] of Object.entries(folders)) {
+    mkdirSync(join(root, 'extensions', id), { recursive: true });
+    writeFileSync(join(root, 'extensions', id, 'package.json'), JSON.stringify(pkg));
+  }
   return root;
 };
-const wrongOf = (...args) => {
-  const root = repo(...args);
-  const wrong = check(root);
+const kit = (range) => ({ engines: { agentage: '^1.2' }, dependencies: { [KIT]: range } });
+const ui = (range) => ({ devDependencies: { [UI]: range } });
+
+test('folders on one version pass, with or without a range mark', () => {
+  const root = repo({ a: kit('^1.2.3'), b: kit('1.2.3'), c: ui('2.0.0') });
+  assert.deepEqual(check(root), []);
   rmSync(root, { recursive: true });
-  return wrong;
-};
-
-test('a folder on the file versions passes, with or without a range mark', () => {
-  assert.deepEqual(wrongOf('1.2.3', '1.2.3'), []);
-  assert.deepEqual(wrongOf('^1.2.3', '1.2.3'), []);
 });
 
-test('a pin, a lock or an engine that differs fails', () => {
-  assert.deepEqual(wrongOf('^1.2.2', '1.2.3'), [`extensions/probe: ${KIT} ^1.2.2, not 1.2.3`]);
-  assert.deepEqual(wrongOf('1.2.3', '1.2.2'), [`extensions/probe: lock of ${KIT} is not 1.2.3`]);
-  assert.equal(wrongOf('1.2.3', '1.2.3', '^1.1').length, 1);
+test('folders on different versions fail', () => {
+  const root = repo({ a: kit('^1.2.3'), b: kit('^1.2.2') });
+  assert.deepEqual(check(root), [`${KIT} differs: a 1.2.3, b 1.2.2`]);
+  rmSync(root, { recursive: true });
 });
 
-test('a folder that the file names keeps its own version', () => {
-  const folders = { probe: { [KIT]: '1.2.9' } };
-  assert.deepEqual(wrongOf('1.2.9', '1.2.9', '^1.2', folders), []);
+test('the components folder keeps its own library version', () => {
+  const root = repo({ docs: ui('2.0.0'), components: ui('3.0.0') });
+  assert.deepEqual(check(root), []);
+  rmSync(root, { recursive: true });
+});
+
+test('bump writes every folder and keeps the exception', () => {
+  const root = repo({ a: kit('^1.2.3'), docs: ui('2.0.0'), components: ui('3.0.0') });
+  const locked = [];
+  bump(root, wantedOf(['extension=1.3.0', `${UI}=2.1.0`]), (dir) => locked.push(dir));
+  const read = (id) => JSON.parse(readFileSync(join(root, 'extensions', id, 'package.json')));
+  assert.deepEqual(read('a'), {
+    ...{ engines: { agentage: '^1.3' }, dependencies: { [KIT]: '^1.3.0' } },
+  });
+  assert.equal(read('docs').devDependencies[UI], '2.1.0');
+  assert.equal(read('components').devDependencies[UI], '3.0.0');
+  assert.equal(locked.length, 2);
+  assert.throws(() => wantedOf(['widget=1.0.0']));
+  rmSync(root, { recursive: true });
+});
+
+test('a lock or an engine that differs between folders fails', () => {
+  const root = repo({ a: kit('^1.2.3'), b: { ...kit('^1.2.3'), engines: { agentage: '^1.1' } } });
+  for (const [id, version] of Object.entries({ a: '1.2.3', b: '1.2.4' })) {
+    const lock = { packages: { [`node_modules/${KIT}`]: { version } } };
+    writeFileSync(join(root, 'extensions', id, 'package-lock.json'), JSON.stringify(lock));
+  }
+  assert.deepEqual(check(root), [
+    `lock of ${KIT} differs: a 1.2.3, b 1.2.4`,
+    'engines.agentage differs: a ^1.2, b ^1.1',
+    'b: engines.agentage ^1.1, the kit pin needs ^1.2',
+  ]);
+  rmSync(root, { recursive: true });
+});
+
+test('wantedOf takes short and full names and refuses other forms', () => {
+  assert.deepEqual(wantedOf([`${KIT}=1.0.0`, 'cli=2.0.0']), {
+    ...{ [KIT]: '1.0.0', '@agentage/cli': '2.0.0' },
+  });
+  for (const arg of ['cli=2', 'cli', 'cli=^2.0.0']) assert.throws(() => wantedOf([arg]));
+});
+
+test('bump locks a folder whose lock is behind a matching pin', () => {
+  const root = repo({ a: kit('^1.3.0') });
+  const lock = { packages: { [`node_modules/${KIT}`]: { version: '1.2.9' } } };
+  writeFileSync(join(root, 'extensions/a/package-lock.json'), JSON.stringify(lock));
+  const locked = [];
+  bump(root, wantedOf(['extension=1.3.0']), (dir) => locked.push(dir));
+  assert.equal(locked.length, 1);
+  rmSync(root, { recursive: true });
 });
