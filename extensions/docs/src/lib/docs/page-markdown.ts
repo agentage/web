@@ -9,6 +9,7 @@ import type {
   DocPage,
   DocSection,
   Endpoint,
+  EndpointError,
   EndpointGroup,
   Step,
   ToolContract,
@@ -66,11 +67,15 @@ function stepsMd(steps: Step[]): string {
     .join(NL);
 }
 
+const errorMd = (x: EndpointError): string => `\`${x.status} ${x.code}\` ${x.meaning}`;
+
 function endpointMd(e: Endpoint): string {
-  const status =
-    e.status === 'planned' ? ` (planned${e.wave ? `, wave ${e.wave}` : ''})` : ' (live)';
-  const parts = [`#### \`${e.method} ${e.path}\``, `${e.summary}${status}`, e.description];
-  if (e.params?.length) {
+  const parts = [
+    `#### \`${e.method} ${e.path}\``,
+    `${e.summary} (scope \`${e.scope}\`)`,
+    e.description,
+  ];
+  if (e.params.length) {
     parts.push(
       table(
         ['Parameter', 'Type', 'Description'],
@@ -78,19 +83,10 @@ function endpointMd(e: Endpoint): string {
       )
     );
   }
-  parts.push(`Request:${NL}${NL}${fence(e.curl, 'bash')}`);
-  parts.push(`Response:${NL}${NL}${fence(e.response, 'json')}`);
-  if (e.fields.length) {
-    parts.push(
-      table(
-        ['Field', 'Type', 'Description'],
-        e.fields.map((f) => [`\`${f.name}\``, f.type, f.description])
-      )
-    );
-  }
-  if (e.errors.length) {
-    parts.push(`Errors: ${e.errors.map((x) => `\`${x.status}\` ${x.meaning}`).join('; ')}`);
-  }
+  if (e.curl) parts.push(`Request:${NL}${NL}${fence(e.curl, 'bash')}`);
+  const { status, body } = e.success;
+  if (body) parts.push(`Response ${status}:${NL}${NL}${fence(body, 'json')}`);
+  parts.push(`Errors: ${e.errors.map(errorMd).join('; ')}`);
   return parts.join(NL + NL);
 }
 

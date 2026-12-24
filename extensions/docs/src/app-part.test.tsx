@@ -40,6 +40,7 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
+    expect(map?.textContent).toContain('platform.agentage.io/api/memory');
     const headings = [...el.querySelectorAll('section h2')].map((h) => h.textContent);
     expect(headings).toEqual(['What it is', 'Why it is different', 'How it fits together']);
   });

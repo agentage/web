@@ -14,6 +14,15 @@ const contract = JSON.parse(
 ) as { tools: { name: string }[] };
 const TOOL_NAMES = contract.tools.map((tool) => tool.name).sort();
 
+const openapi = JSON.parse(readFileSync('../docs/src/lib/docs/contracts/openapi.json', 'utf8')) as {
+  paths: Record<string, object>;
+};
+const ROUTES = Object.entries(openapi.paths)
+  .flatMap(([path, methods]) =>
+    Object.keys(methods).map((m) => `${m.toUpperCase()} ${path.replace('/api/memory', '')}`)
+  )
+  .sort();
+
 const siteOn = (origin: string) =>
   create({ ...createTestContext(), extension: { ...createTestContext().extension, origin } });
 const ORIGIN = 'https://next.example.test';
@@ -99,6 +108,16 @@ describe('the pages site', () => {
       const named = text(path, prod).match(/\bmemory_(?!\*)\w*/g) ?? [];
       expect([...new Set(named)].sort(), path).toEqual(TOOL_NAMES);
     }
+  });
+
+  it('names the REST base URL and every route of the memory contract in llms-full.txt', () => {
+    const full = text('/llms-full.txt', prod);
+    const docsPart = full.slice(0, full.indexOf('HTML version:'));
+    expect(docsPart).toContain('`https://platform.agentage.io/api/memory`');
+    const named = [...docsPart.matchAll(/`((?:GET|POST|PUT|PATCH|DELETE) \/[^`]*)`/g)];
+    expect(named.map(([, route]) => route).sort()).toEqual(ROUTES);
+    for (const path of ['/llms.txt', '/llms-full.txt', '/sitemap.xml'])
+      expect(text(path, prod), path).not.toMatch(/api\.agentage\.io|dashboard\.agentage\.io/);
   });
 
   it('drops the docs: /docs and below redirect to the docs host', () => {

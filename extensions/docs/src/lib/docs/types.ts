@@ -31,13 +31,10 @@ export interface ClientTab {
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-/** Live = callable today; planned = draft contract from the north-star spec. */
-export type EndpointStatus = 'live' | 'planned';
-
 export interface EndpointArg {
-  /** Parameter or response field name, e.g. `vault` or `vaults[].name`. */
+  /** Parameter name, e.g. `folder`. */
   name: string;
-  /** Type + location, e.g. "string, body", "integer, query", "array". */
+  /** Type, location and the required flag, e.g. "string, body, required". */
   type: string;
   description: string;
 }
@@ -45,25 +42,25 @@ export interface EndpointArg {
 export interface EndpointError {
   /** HTTP status code, e.g. "401". */
   status: string;
+  /** The `error.code` of the answer, e.g. "UNAUTHORIZED". */
+  code: string;
   meaning: string;
 }
 
 export interface Endpoint {
   method: HttpMethod;
+  /** The path under the REST base URL, e.g. "/memories/{memory}". */
   path: string;
+  /** The scope the token needs, e.g. "memory:read". */
+  scope: string;
   /** One-line summary shown on the collapsed row. */
   summary: string;
-  status: EndpointStatus;
-  /** Rollout wave for planned endpoints, e.g. 2 or 3. */
-  wave?: number;
   description: string;
-  params?: EndpointArg[];
-  /** curl example. */
-  curl: string;
-  /** 200 response body. */
-  response: string;
-  /** Response field reference. */
-  fields: EndpointArg[];
+  params: EndpointArg[];
+  /** curl example; a route that only the signed-in app may call has none. */
+  curl?: string;
+  /** The status of a good answer and an example of its body; a file has no example. */
+  success: { status: string; body?: string };
   errors: EndpointError[];
 }
 

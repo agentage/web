@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { API_ENDPOINTS, type Operation } from './api-endpoints.js';
+import { REST_API_BASE_URL } from './constants.js';
 import contract from './contracts/memory.mcpc.json' with { type: 'json' };
+import openapi from './contracts/openapi.json' with { type: 'json' };
+import { ENDPOINT_TEXTS } from './endpoint-texts.js';
 import { docsMarkdown, fullMarkdown, llmsTxt } from './markdown.js';
 import meta from './page-meta.json' with { type: 'json' };
 import { PAGES } from './registry.js';
@@ -58,6 +62,86 @@ describe('the docs text against the MCP contract', () => {
       'memory__read',
       'memory__',
       'memory_move',
+    ]);
+  });
+});
+
+const PATHS = openapi.paths as unknown as Record<string, Record<string, Operation>>;
+const ROUTES = Object.entries(PATHS).flatMap(([path, methods]) =>
+  Object.entries(methods).map(([method, op]) => ({
+    route: `${method.toUpperCase()} ${path.replace('/api/memory', '')}`,
+    op,
+  }))
+);
+const SCOPES = new Set(ROUTES.flatMap(({ op }) => op.security.flatMap((s) => s.pat)));
+
+// `GET /x` in the text, and `curl -X POST ... "<base>/x?q"` with its samples filled in.
+const callsIn = (text: string): string[] =>
+  [...text.matchAll(/curl -s(?: -X (\w+))?[^`]*?"([^"]*)"\n/g)].map(
+    ([, method = 'GET', url = '']) =>
+      url.startsWith(`${REST_API_BASE_URL}/`)
+        ? `${method} ${url.slice(REST_API_BASE_URL.length).split('?')[0]}`
+        : url
+  );
+
+const strayRoutes = (text: string): string[] => {
+  const known = ROUTES.map(({ route }) => route);
+  const shown = [...text.matchAll(/\b(?:GET|POST|PUT|PATCH|DELETE) \/[^\s`"]*/g)].map(([r]) => r);
+  const called = callsIn(text);
+  const fitsOne = (call: string) =>
+    known.some((r) => new RegExp(`^${r.replace(/\{\w+\}/g, '[^/]+')}$`).test(call));
+  return [...shown.filter((r) => !known.includes(r)), ...called.filter((c) => !fitsOne(c))];
+};
+
+describe('the docs text against the REST contract', () => {
+  const rows = API_ENDPOINTS.flatMap((g) => g.items);
+
+  it('shows every route of the contract once, and no text is left over', () => {
+    const routes = ROUTES.map(({ route }) => route).sort();
+    expect(rows.map((r) => `${r.method} ${r.path}`).sort()).toEqual(routes);
+    expect(Object.keys(ENDPOINT_TEXTS).sort()).toEqual(routes);
+  });
+
+  it.each(ROUTES)('$route: scope, parameters, statuses and example fit', ({ route, op }) => {
+    const row = rows.find((r) => `${r.method} ${r.path}` === route)!;
+    expect(row.scope).toBe(op.security[0]?.pat[0]);
+    const body = op.requestBody?.content['application/json']?.schema;
+    const names = [
+      ...(op.parameters ?? []).map((p) => p.name),
+      ...Object.keys(body?.properties ?? {}),
+    ];
+    expect(row.params.map((p) => p.name)).toEqual(names);
+    expect(names).toEqual(expect.arrayContaining(Object.keys(ENDPOINT_TEXTS[route]?.params ?? {})));
+    const statuses = [row.success.status, ...row.errors.map((e) => e.status)];
+    const documented = Object.keys(op.responses).filter((s) => s !== '304');
+    expect(statuses).toEqual(expect.arrayContaining(documented));
+    expect(row.errors.every((e) => e.meaning)).toBe(true);
+    const answer = op.responses[row.success.status]?.content?.['application/json']?.schema;
+    const data = answer?.properties?.['data'] ?? answer;
+    if (row.success.body && data?.properties)
+      fits(JSON.stringify(ENDPOINT_TEXTS[route]?.result), data as Schema);
+    const sent = ENDPOINT_TEXTS[route]?.sample?.body;
+    if (sent) fits(JSON.stringify(sent), body as Schema);
+  });
+
+  it('names no route, scope or address that is not in the contract', () => {
+    expect(callsIn(TEXT)).toHaveLength(rows.filter((r) => r.curl).length);
+    expect(strayRoutes(TEXT)).toEqual([]);
+    expect(TEXT.match(/\bmemory:\w+/g)?.filter((s) => !SCOPES.has(s))).toEqual([]);
+    expect(TEXT).not.toMatch(/api\.agentage\.io|\/v1\b|If-Match|UNAUTHENTICATED/);
+  });
+
+  it('the scan finds a wrong route, method and host', () => {
+    const wrong = [
+      '`GET /memories/{memory}/export`',
+      `curl -s -X PUT "${REST_API_BASE_URL}/memories/work"\n`,
+      'curl -s "https://api.example.test/memories"\n',
+      `curl -s "${REST_API_BASE_URL}/memories/work/notes?folder=a"\n`,
+    ].join('\n');
+    expect(strayRoutes(wrong)).toEqual([
+      'GET /memories/{memory}/export',
+      'PUT /memories/work',
+      'https://api.example.test/memories',
     ]);
   });
 });

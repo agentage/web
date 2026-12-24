@@ -9,6 +9,7 @@ import { Table, TableBody, TableCell, TableRow } from '@agentage/components/tabl
 import type { ReactNode } from 'react';
 import type {
   EndpointArg,
+  EndpointError,
   EndpointGroup,
   HttpMethod,
   ToolArg,
@@ -94,50 +95,51 @@ const Group = ({ title, children }: { title: string; children: ReactNode }) => (
   </section>
 );
 
+const ErrorList = ({ errors }: { errors: EndpointError[] }) => (
+  <ul className="m-0 list-none p-0 text-xs text-muted-foreground">
+    {errors.map((x) => (
+      <li key={x.code}>
+        <code className="font-mono">{`${x.status} ${x.code}`}</code> {x.meaning}
+      </li>
+    ))}
+  </ul>
+);
+
 export const EndpointList = ({ groups }: { groups: EndpointGroup[] }) => (
   <div className="my-4">
     {groups.map((g) => (
       <Group key={g.group} title={g.group}>
-        {g.items.map((e) => {
-          const planned = e.status === 'planned';
-          return (
-            <Row
-              key={`${e.method} ${e.path}`}
-              badge={<Badge variant={METHOD[e.method]}>{e.method}</Badge>}
-              name={e.path}
-              summary={e.summary}
-              status={planned ? `Planned · wave ${e.wave}` : 'Live'}
-            >
-              <p className="m-0 text-sm text-muted-foreground">{e.description}</p>
-              {planned && (
-                <p className="mt-2 text-xs text-warning">
-                  Draft contract from the north-star spec. Not callable yet.
-                </p>
-              )}
-              {e.params && (
-                <>
-                  <Label>Parameters</Label>
-                  <ArgTable rows={e.params} />
-                </>
-              )}
-              <Label>Example</Label>
-              <CodeBlock code={e.curl} language="bash" />
-              <Label>Response 200</Label>
-              <CodeBlock code={e.response} language="json" />
-              <Label>Fields</Label>
-              <ArgTable rows={e.fields} />
-              <Label>Errors</Label>
-              <p className="m-0 text-xs text-muted-foreground">
-                {e.errors.map((x, i) => (
-                  <span key={x.status}>
-                    {i > 0 && ' · '}
-                    <code className="font-mono">{x.status}</code> {x.meaning}
-                  </span>
-                ))}
-              </p>
-            </Row>
-          );
-        })}
+        {g.items.map((e) => (
+          <Row
+            key={`${e.method} ${e.path}`}
+            badge={<Badge variant={METHOD[e.method]}>{e.method}</Badge>}
+            name={e.path}
+            summary={e.summary}
+            status={e.scope}
+          >
+            <p className="m-0 text-sm text-muted-foreground">{e.description}</p>
+            {e.params.length > 0 && (
+              <>
+                <Label>Parameters</Label>
+                <ArgTable rows={e.params} />
+              </>
+            )}
+            {e.curl && (
+              <>
+                <Label>Example</Label>
+                <CodeBlock code={e.curl} language="bash" />
+              </>
+            )}
+            {e.success.body && (
+              <>
+                <Label>{`Response ${e.success.status}`}</Label>
+                <CodeBlock code={e.success.body} language="json" />
+              </>
+            )}
+            <Label>Errors</Label>
+            <ErrorList errors={e.errors} />
+          </Row>
+        ))}
       </Group>
     ))}
   </div>

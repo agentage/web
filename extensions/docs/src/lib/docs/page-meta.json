@@ -43,7 +43,7 @@
     },
     "rest-api": {
       "title": "REST API - docs - Agentage Memory",
-      "description": "Read and write your memories over plain HTTPS, using the same OAuth token your MCP clients already use. No SDK, no API key."
+      "description": "Read and write your memories over plain HTTPS, with the OAuth token of an MCP client or a personal token. No SDK."
     },
     "mcp-tools": {
       "title": "MCP tools - docs - Agentage Memory",

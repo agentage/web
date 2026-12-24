@@ -36,13 +36,15 @@ the next release of `root`. A reviewer must not compare with it.
 
 `src/lib/docs/contracts/` holds copies of the public contracts of the Memory extension (private repo
 `agentage/host-platform`, folder `extensions/memory`). The reference pages are built from them, and
-`src/lib/docs/contracts.test.ts` fails when a page names a tool that the contract does not have.
+`src/lib/docs/contracts.test.ts` fails when a page names a tool, a REST route or a scope that the contract does not have.
 Never edit a copy by hand.
 
 - Refresh after a Memory release: `node scripts/refresh-contracts.mjs`. It takes the newest `memory@`
   release, or the ref you give it, and needs a `gh` sign-in that can read the repo.
 - Compare only: `node scripts/refresh-contracts.mjs --check`. CI cannot run it, because the repo is private.
-- A new tool needs its prose and examples in `src/lib/docs/tool-texts.ts`; the build fails without them.
+- A new tool needs its prose and examples in `src/lib/docs/tool-texts.ts`, a new route in
+  `src/lib/docs/endpoint-texts.ts`; the tests fail without them. The answer examples of routes whose
+  contract has no `data` schema (memories, notes, search, file list) are checked by a person only.
 
 ## Public endpoints
 
