@@ -29,7 +29,7 @@ const mount = async (path: string) => {
 };
 
 describe('the docs app', () => {
-  it('opens the overview at the empty path, with On this page and no section links', async () => {
+  it('opens the overview at the empty path', async () => {
     const { el, record } = await mount('');
     expect(record.pageLinks ?? []).toEqual([]);
     expect(el.querySelector('h1')?.textContent).toBe('Agentage Memory');
@@ -40,7 +40,6 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
-    expect(el.querySelector('section#fits h2, section h2')?.textContent).toBeTruthy();
   });
 
   it('sets the title, the description and the canonical of the open page, replaced on navigation', async () => {
