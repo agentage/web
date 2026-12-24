@@ -7,8 +7,7 @@ For an agent that changes this folder. What it is: [README.md](README.md). The k
 
 - A part imports only its own folder and `src/lib/`. The page data lives in `src/lib/docs` because
   the api part (markdown mirrors) and the app part (renderer) both read it.
-- The page texts are the live texts. Change them only with the live site; `pageMarkdown` must equal
-  `https://docs.agentage.io/<slug>.md`.
+- This folder is the source of the docs text: change a page here.
 - The `sealing` rule scans strings: write no absolute agentage URL as one literal (content data
   lives in `src/lib/docs/endpoints.json`), no `listen(` and no `process` value.
 - The `Markdown` component drops the `vscode:` and `cursor:` schemes; `DocMarkdown` restores them.

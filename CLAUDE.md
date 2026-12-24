@@ -70,8 +70,8 @@ CI (`.github/workflows/ci.yml`) runs the same two steps. Its `local` job then ru
 - The release makes `root@<version>` with its images and record. It does not change the live site. A pull request in the apphosts repo (private) changes the `root` line of `root/installation.json`; the `root` row has no `track`, so a person or an agent makes it by hand. The merge of that pull request starts the estate deploy.
 - That deploy applies the stacks, checks each part's `/health`, then runs `npm run e2e -- root gate next` (the e2e target is named `next` and runs against the production site).
 - Read a red deploy on the Actions tab of agentage/estate. It names the part and the check. Search the part's logs for the request's `agcid`.
-- A kit minor reaches this repo through the Friday Dependabot group PR. Merge it when CI is green.
+- A kit minor reaches this repo through the Dependabot group PR. Merge it when CI is green.
 
 ## Versions of the agentage packages
 
-`.github/agentage-versions.json` holds the versions of `@agentage/extension`, `cli` and `components` (`folders` holds what one folder pins differently). Change it, then run `node .github/scripts/agentage-versions.mjs`. CI fails on a difference, so a Dependabot bump of these three needs the file too.
+The extension folders pin the same version of `@agentage/extension`, `cli` and `components`; CI fails on a difference. `node .github/scripts/agentage-versions.mjs extension=x.y.z cli=x.y.z` bumps all folders at once. `extensions/components` may pin its own `components`.
