@@ -39,7 +39,7 @@ export const overviewDoc: DocPage = {
         },
         {
           type: 'p',
-          md: '- **Cross-vendor** - the same memory works across every AI tool you use, not just one.\n- **Files-first** - the source of truth is markdown you own, mirrored locally and exportable anytime.\n- **No lock-in** - open MCP standard, no proprietary database, no API keys to manage.',
+          md: '- **Cross-vendor** - the same memory works across every AI tool you use, not just one.\n- **Files-first** - the source of truth is markdown you own, mirrored locally and exportable anytime.\n- **No lock-in** - open MCP standard, no proprietary database.',
         },
         {
           type: 'callout',

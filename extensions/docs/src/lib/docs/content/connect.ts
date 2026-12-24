@@ -1,5 +1,5 @@
 import type { DocPage } from '../types.js';
-import { MCP_ENDPOINT_URL as ENDPOINT, MCP_AUTH_ORIGIN } from '../constants.js';
+import { CONNECT_URL, MCP_ENDPOINT_URL as ENDPOINT, MCP_AUTH_ORIGIN } from '../constants.js';
 import { clientLinksMd } from './clients.js';
 
 // Generic "connect any MCP client / agent" guide - vendor-neutral, for clients
@@ -7,7 +7,7 @@ import { clientLinksMd } from './clients.js';
 export const connectDoc: DocPage = {
   slug: 'connect',
   title: 'Connect any MCP client',
-  lede: 'A vendor-neutral guide to wiring any MCP-capable agent to Agentage Memory. The same endpoint and OAuth flow work everywhere - no API key.',
+  lede: 'A vendor-neutral guide to wiring any MCP-capable agent to Agentage Memory. The same endpoint and sign-in work everywhere.',
   keywords: [
     'connect MCP client',
     'add MCP server',
@@ -27,7 +27,7 @@ export const connectDoc: DocPage = {
         },
         {
           type: 'p',
-          md: `- **Endpoint** - \`${ENDPOINT}\`\n- **Transport** - Streamable HTTP\n- **Auth** - OAuth 2.1 (PKCE + dynamic client registration); sign in once in the browser, no API key.`,
+          md: `- **Endpoint** - \`${ENDPOINT}\`\n- **Transport** - Streamable HTTP\n- **Auth** - OAuth 2.1 (PKCE + dynamic client registration); sign in once in the browser. A client that cannot open a browser uses a [personal token](#personal-token).`,
         },
       ],
     },
@@ -83,8 +83,23 @@ export const connectDoc: DocPage = {
         {
           type: 'callout',
           variant: 'info',
-          title: 'No API key field',
-          md: 'There is no key or token to set. Auth is interactive OAuth on first use; the client obtains and stores its own short-lived token.',
+          title: 'No key in the config',
+          md: 'With OAuth there is no key or token to set. The client opens the sign-in on first use, then gets and stores its own token.',
+        },
+      ],
+    },
+    {
+      id: 'personal-token',
+      title: 'Connect with a personal token',
+      blocks: [
+        {
+          type: 'p',
+          md: `For a client with no browser sign-in, such as a script or a server, open the [connect page](${CONNECT_URL}) and make a token. The page shows it once, inside a config that is ready to copy for Claude Code, Cursor and VS Code. Any other client sends it as a header:`,
+        },
+        { type: 'code', language: 'text', code: 'Authorization: Bearer <token>' },
+        {
+          type: 'p',
+          md: 'The token opens only your memory. It lives 1, 30, 90 or 365 days, and you can revoke it at any time in the memory app. Do not commit a file that holds it.',
         },
       ],
     },

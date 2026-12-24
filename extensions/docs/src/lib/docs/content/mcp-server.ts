@@ -8,7 +8,7 @@ import { clientLinksMd } from './clients.js';
 export const mcpServerDoc: DocPage = {
   slug: 'mcp-server',
   title: 'MCP server',
-  lede: 'One cloud endpoint that every AI tool connects to over the Model Context Protocol. Sign in with OAuth - no API key - and read and write your memory through six tools.',
+  lede: 'One cloud endpoint that every AI tool connects to over the Model Context Protocol. Sign in with OAuth, then read and write your memory through six tools.',
   keywords: [
     'MCP server',
     'MCP endpoint',
@@ -34,8 +34,8 @@ export const mcpServerDoc: DocPage = {
         {
           type: 'callout',
           variant: 'info',
-          title: 'Auth: OAuth 2.1, no API key',
-          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, no API key to copy or leak. The same account in every client shares one memory.',
+          title: 'Auth: OAuth 2.1, or a personal token',
+          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. A client that cannot open a browser uses a [personal token](/docs/connect). The same account in every client shares one memory.',
         },
         {
           type: 'p',

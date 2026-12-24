@@ -1,13 +1,13 @@
 import { DOCS_ORIGIN } from './constants.js';
 import { docUrl } from './markdown.js';
-import meta from './page-meta.json' with { type: 'json' };
+import { getDoc } from './registry.js';
 
 export type PageMeta = { title: string; description: string; canonical: string };
 
-/** The head values of one docs page: the title and description captured from the live
- * site on 2026-12-06, and the canonical address in the platform form. */
+/** The head values of one docs page: the title, the lede as description, the canonical address. */
 export const pageMeta = (slug: string): PageMeta => {
-  const page = meta.pages[slug as keyof typeof meta.pages];
-  if (!page) throw new Error(`no captured meta for /${slug}`);
-  return { title: page.title, description: page.description, canonical: docUrl(DOCS_ORIGIN, slug) };
+  const page = getDoc(slug);
+  if (!page) throw new Error(`no docs page /${slug}`);
+  const title = slug === '' ? 'Docs - Agentage Memory' : `${page.title} - docs - Agentage Memory`;
+  return { title, description: page.lede, canonical: docUrl(DOCS_ORIGIN, slug) };
 };

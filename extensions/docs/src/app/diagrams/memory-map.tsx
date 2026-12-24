@@ -132,7 +132,7 @@ export function MemoryMap(): React.JSX.Element {
           One sign-in for everything
         </text>
         <text {...S} x="515" y="477" textAnchor="middle">
-          OAuth 2.1 · no API keys
+          OAuth 2.1 · personal tokens
         </text>
         <path {...EDGE} d="M515 440 V 406" strokeDasharray="4 4" markerEnd={`url(#${P}-ar)`} />
       </svg>

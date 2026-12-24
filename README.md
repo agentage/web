@@ -2,7 +2,15 @@
 
 ![agentage.io: a blog post in site/src/content/blog, a merge releases root@version, a release alone does not change the live site: a pull request that changes one line installs it](https://github.com/agentage/web/raw/master/docs/banner.svg)
 
-The public site of agentage. The extension `root` lives in `extensions/landing/`; every command below runs in that folder. The extension `docs` (the documentation) lives in `extensions/docs/` and has its own README. Visitors read the blog and join the waitlist. Clients and MCP registries read its discovery documents. The site runs in production at agentage.io. The site is the extension with the id `root`; its package `@agentage/extension-root` is private and never goes to npm.
+The three public sites of agentage. Each one is an extension in its own folder, with its own version.
+
+| Site                                                     | Folder                   | A change there releases | What it is                                                   |
+| -------------------------------------------------------- | ------------------------ | ----------------------- | ------------------------------------------------------------ |
+| [agentage.io](https://agentage.io)                       | `extensions/landing/`    | `root@<version>`        | home page, blog, waitlist and the discovery documents        |
+| [docs.agentage.io](https://docs.agentage.io)             | `extensions/docs/`       | `docs@<version>`        | the documentation of Agentage Memory: MCP tools and REST API |
+| [components.agentage.io](https://components.agentage.io) | `extensions/components/` | `components@<version>`  | the catalog of the shared UI components                      |
+
+The packages are private and never go to npm. The folders `docs` and `components` have their own README. The rest of this page is about `extensions/landing/`.
 
 ## Quick start
 
@@ -12,7 +20,7 @@ You need Node 22 or newer and npm 10 or newer. The checks need no Docker and no 
 cd extensions/landing
 npm ci
 npm run verify                    # type-check, lint, format, build, tests with coverage
-npx agentage extension check      # PASS root <version> conforms (6 rules)
+npx agentage extension check      # PASS root <version> conforms
 ```
 
 ## What is in this repo
@@ -24,8 +32,6 @@ npx agentage extension check      # PASS root <version> conforms (6 rules)
 | `extensions/landing/src/api/`          | the api part: `/api/root/subscribers` and two `/.well-known/` documents           |
 | `extensions/landing/migrations/`       | the store part: postgres, the `subscribers` table                                 |
 | `extensions/landing/openapi.json`      | every api route; generated, never edit by hand                                    |
-| `extensions/docs/`                     | the docs extension (id `docs`): the pages of the docs site; see its `README.md`   |
-| `extensions/components/`               | the components extension (id `components`): the catalog site; see its `README.md` |
 | `docs/`                                | [docs/develop.md](docs/develop.md): routes, what `up` starts, the site, the words |
 
 The three parts are pages (the exported site), api and store.
@@ -48,9 +54,13 @@ An api call needs a token: `T=$(npx agentage extension token --scope root:admin)
 
 ## How a change is released
 
-A merge to master is the release. `release.yml` calls the kit workflow, which runs `agentage extension release --changed`. When real content changed since the last `root@*` tag, it makes a date version `YYYY.MDD.N`, the tag `root@<version>`, the part images and the one image, and attaches `agentage-extension.json` and `agentage-container.json` to the GitHub release. Nothing goes to npm. A released version never changes: a fix is a new merge.
+A merge to master is the release. `release.yml` calls the kit workflow, which runs `agentage extension release --changed`. A released version never changes: a fix is a new merge.
 
-A change outside `extensions/landing/` releases nothing, and neither does a change to a `*.md` file or `docs/` at the top of that folder. A folder named in `.github/release-hold` is not released. A blog post under `extensions/landing/site/src/content/` does release. A release alone does not change the live site. The estate takes the new version by a pull request in the apphosts repo that changes one line; the site at agentage.io then runs it.
+For each folder of the first table with a real change since its last tag, the workflow makes a date version `YYYY.MDD.N`, the tag `<id>@<version>`, the images, and a GitHub release with `agentage-extension.json` and `agentage-container.json`.
+
+- A `*.md` file or `docs/` at the top of an extension folder releases nothing, and neither does a folder named in `.github/release-hold`. A blog post does release.
+- `llms.txt`, `llms-full.txt` and the sitemap of agentage.io carry the docs text. A change in `extensions/docs/` alone does not release `root`, so they get it at the next release of `root`.
+- A release alone does not change a live site. A pull request in the apphosts repo (private) that changes one line installs the new version.
 
 ## For agents
 

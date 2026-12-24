@@ -5,7 +5,6 @@ import contract from './contracts/memory.mcpc.json' with { type: 'json' };
 import openapi from './contracts/openapi.json' with { type: 'json' };
 import { ENDPOINT_TEXTS } from './endpoint-texts.js';
 import { docsMarkdown, fullMarkdown, llmsTxt } from './markdown.js';
-import meta from './page-meta.json' with { type: 'json' };
 import { PAGES } from './registry.js';
 import { MCP_TOOL_GROUPS } from './tool-contracts.js';
 
@@ -23,7 +22,6 @@ const TEXT = [
   docsMarkdown(),
   llmsTxt(PAGES),
   ...PAGES.flatMap((p) => p.keywords ?? []),
-  JSON.stringify(meta),
 ].join('\n');
 
 // `memory_*` names the family; any other memory_ word must be a tool of the contract.

@@ -90,7 +90,7 @@ describe('the docs app', () => {
     expect(flow?.getAttribute('aria-label') ?? '').not.toBe('');
     expect(flow?.textContent).toContain('OAuth');
     expect(el.textContent).toContain('memory_search');
-    expect(el.textContent).toContain('Auth: OAuth 2.1, no API key');
+    expect(el.textContent).toContain('Auth: OAuth 2.1, or a personal token');
     expect(el.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Docs');
     act(() => root?.unmount());
     const client = await mount('claude-code');

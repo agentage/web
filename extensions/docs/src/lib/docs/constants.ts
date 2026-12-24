@@ -11,11 +11,10 @@ export const MCP_ENDPOINT_URL = endpoints.mcp;
 // environment - not derived from the landing site's FQDN).
 export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 
-export const MCP_AUTH_NOTE =
-  'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser, no API key.';
-
 // The page of the memory app that makes personal tokens.
 export const CONNECT_URL = endpoints.connect;
+export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser. A client with no browser sign-in sends a personal token from the [connect page](${CONNECT_URL}) as a bearer header.`;
+
 export const REST_API_BASE_URL = endpoints.api;
 export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [connect page](${CONNECT_URL}). \`memory:read\` reads; \`memory:write\` reads and writes.`;
 
