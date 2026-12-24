@@ -16,7 +16,7 @@
   },
   "engines": {
     "node": ">=22",
-    "agentage": "^0.28"
+    "agentage": "^0.30"
   },
   "agentage": {
     "id": "docs",
@@ -123,10 +123,10 @@
     "verify": "npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build"
   },
   "dependencies": {
-    "@agentage/extension": "0.28.1"
+    "@agentage/extension": "0.30.13"
   },
   "devDependencies": {
-    "@agentage/cli": "0.82.9",
+    "@agentage/cli": "0.83.12",
     "@agentage/components": "0.27.0",
     "@agentage/widget": "^0.7.1",
     "@axe-core/playwright": "4.14.1",
