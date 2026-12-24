@@ -28,32 +28,9 @@ For an agent that changes this folder. What it is: [README.md](README.md). The k
 
 ## Source of the content
 
-The pages are a one-to-one port of the LIVE docs at https://docs.agentage.io (source repo
-`agentage/landing`, archived, `packages/landing/src/docs`), checked against the live
-`/<slug>.md` mirrors by the fixtures in `src/lib/docs/fixtures` (captured 2026-12-06): the 12 page mirrors are equal byte for byte; the other outputs differ exactly as listed under
-"Differences against the live capture" below. The copy under `extensions/landing/site/src/docs` in this repo is older, is
-not the source, and is removed in the clean-up after the docs host goes live. A reviewer must not
-compare with it.
-
-## Differences against the live capture
-
-The fixture test builds each expected text from the live file with these explicit steps, so any
-other difference fails the test:
-
-- Page mirrors (`/<slug>.md`, 12 files): no difference, byte for byte.
-- `/docs.md`: no difference, byte for byte (the canonical addresses are the old host form
-  again: the origin for the home, `/<slug>` for a page).
-- `/robots.txt`: the live text, byte for byte, including the site sitemap line.
-- `/sitemap.xml`: the 13 docs addresses of the live file (the origin and `/<slug>`); the site
-  pages and the blog entries of the live file are left out (they belong to the `root` extension);
-  the per-request `lastmod` stamps are left out, a static mirror must not carry them.
-- `/llms.txt`: the live sections `## Pages` and `## Blog` are left out (they list the
-  site and the blog of the `root` extension); a closing `## Site` section is added with one line
-  that links the generic site file from `endpoints.json`. Every other byte, the links and the
-  mirror header line included, is the live text: on the primary host the old mirror addresses
-  (`/<slug>.md`) answer again.
-- `/llms-full.txt`: no live fixture. By design it holds the docs pages only, no blog posts, and
-  its `Source:` lines use the host form (the origin and `/<slug>`).
+The pages are a port of the old docs site (source repo `agentage/landing`, archived). This folder
+is now the source of the docs text. The copy under `extensions/landing/site/src/docs` in this repo
+is older and is not the source. A reviewer must not compare with it.
 
 ## Public endpoints
 
