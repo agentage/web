@@ -40,6 +40,8 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
+    const headings = [...el.querySelectorAll('section h2')].map((h) => h.textContent);
+    expect(headings).toEqual(['What it is', 'Why it is different', 'How it fits together']);
   });
 
   it('sets the title, the description and the canonical of the open page, replaced on navigation', async () => {
