@@ -114,10 +114,12 @@ describe('the root routes of the old docs host', () => {
       ['/connect.md', '/api/docs/md/connect'],
     ];
     for (const [path, twinPath] of twins) {
-      const twin = await server.fetch(twinPath, { method: 'HEAD' });
+      const twin = await server.fetch(twinPath);
       const head = await server.fetch(path, { method: 'HEAD' });
       expect(head.status, path).toBe(200);
-      expect(head.headers.get('content-type'), path).toBe(twin.headers.get('content-type'));
+      const twinType = twin.headers.get('content-type');
+      expect(twinType, path).not.toBeNull();
+      expect(head.headers.get('content-type'), path).toBe(twinType);
       expect(await head.text(), path).toBe('');
     }
   });
