@@ -60,6 +60,7 @@ test('a lock or an engine that differs between folders fails', () => {
   assert.deepEqual(check(root), [
     `lock of ${KIT} differs: a 1.2.3, b 1.2.4`,
     'engines.agentage differs: a ^1.2, b ^1.1',
+    'b: engines.agentage ^1.1, the kit pin needs ^1.2',
   ]);
   rmSync(root, { recursive: true });
 });

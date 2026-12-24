@@ -40,7 +40,15 @@ const differs = (what, folders, valueOf) => {
   return [`${what} differs: ${found.map((f) => `${f.folder} ${f.value}`).join(', ')}`];
 };
 
-// Folder against folder only, so one Dependabot pull request for all folders stays green.
+// The kit's own conformance check already refuses a kit pin outside engines.agentage.
+const engineVsKit = (dir) => {
+  const [engine, kit] = [engineOf(dir), declaredOf(dir, '@agentage/extension')];
+  const wanted = kit && `^${kit.split('.').slice(0, 2).join('.')}`;
+  if (!engine || !wanted || engine === wanted) return [];
+  return [`${basename(dir)}: engines.agentage ${engine}, the kit pin needs ${wanted}`];
+};
+
+// Folder against folder, no version file, so one Dependabot pull request for all folders stays green.
 export const check = (root) => [
   ...PACKAGES.flatMap((name) => {
     const folders = foldersOf(root).filter((dir) => APART[basename(dir)] !== name);
@@ -50,6 +58,7 @@ export const check = (root) => [
     ];
   }),
   ...differs('engines.agentage', foldersOf(root), engineOf),
+  ...foldersOf(root).flatMap(engineVsKit),
 ];
 
 const bumpFolder = (dir, wanted) => {
