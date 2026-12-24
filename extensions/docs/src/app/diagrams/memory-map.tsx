@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import { REST_API_BASE_URL } from '../../lib/docs/constants.js';
 import { Chip, EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
 
 // Horizontal flow - actors left, surfaces mid, memory panel right.
@@ -60,7 +61,7 @@ export function MemoryMap(): React.JSX.Element {
           REST API
         </text>
         <text {...M} x="515" y="255" textAnchor="middle">
-          platform.agentage.io/api/memory
+          {REST_API_BASE_URL.replace('https://', '')}
         </text>
 
         <rect {...HOT} x="400" y="322" width="230" height="80" rx="10" />
@@ -132,7 +133,7 @@ export function MemoryMap(): React.JSX.Element {
           One sign-in for everything
         </text>
         <text {...S} x="515" y="477" textAnchor="middle">
-          OAuth 2.1 · no API keys
+          OAuth 2.1 · personal tokens
         </text>
         <path {...EDGE} d="M515 440 V 406" strokeDasharray="4 4" markerEnd={`url(#${P}-ar)`} />
       </svg>

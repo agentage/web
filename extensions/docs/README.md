@@ -1,10 +1,10 @@
 # docs
 
-The live documentation of Agentage Memory (the content of the old docs site), as an extension (id
-`docs`). In the docs shell it has 13 pages at `/docs` and `/docs/<slug>` (connect, the six client
+The site [docs.agentage.io](https://docs.agentage.io): the documentation of Agentage Memory, as an
+extension (id `docs`). In the docs shell it has 13 pages at `/docs` and `/docs/<slug>` (connect, the six client
 pages, mcp-server, mcp-tools, prompt-examples, rest-api, troubleshoot). As the primary extension
 of its host it also owns the root of the host: the app pages answer at `/` and `/<page>`, and the
-api part answers the old files at the root (`/llms.txt`, `/llms-full.txt`, `/docs.md`,
+api part answers the files at the root (`/llms.txt`, `/llms-full.txt`, `/docs.md`,
 `/robots.txt`, `/sitemap.xml`, `/favicon.ico`, `/<slug>.md` and `/docs/<slug>.md`).
 
 ## Quick start
@@ -32,5 +32,6 @@ stay out of it (they are documents, no token and no envelope).
 
 ## Where the content comes from
 
-`src/lib/docs/content/*.ts`: one typed `DocPage` per page of the old landing site, texts unchanged.
+`src/lib/docs/content/*.ts`: one typed `DocPage` per page. The rows of the MCP and REST references are
+built from the contract files in `src/lib/docs/contracts/`; [CLAUDE.md](CLAUDE.md) says how to refresh them.
 The markdown generators are pure functions in `src/lib/docs/markdown.ts` and `page-markdown.ts`.

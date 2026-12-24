@@ -116,6 +116,8 @@ describe('the pages site', () => {
     expect(docsPart).toContain('`https://platform.agentage.io/api/memory`');
     const named = [...docsPart.matchAll(/`((?:GET|POST|PUT|PATCH|DELETE) \/[^`]*)`/g)];
     expect(named.map(([, route]) => route).sort()).toEqual(ROUTES);
+    for (const auth of [text('/llms.txt', prod), docsPart])
+      expect(auth).toContain('](https://platform.agentage.io/memory/connect) as a bearer header');
     for (const path of ['/llms.txt', '/llms-full.txt', '/sitemap.xml'])
       expect(text(path, prod), path).not.toMatch(/api\.agentage\.io|dashboard\.agentage\.io/);
   });

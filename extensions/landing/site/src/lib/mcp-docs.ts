@@ -6,7 +6,7 @@ export const MCP_ENDPOINT_URL = `https://${MCP_ENDPOINT}`;
 export const MCP_LEGACY_NOTE = `The earlier address https://memory.agentage.io/mcp still works as an alias.`;
 
 export const MCP_AUTH_NOTE =
-  'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser, no API key.';
+  'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser. A client with no browser sign-in sends a personal token from the [connect page](https://platform.agentage.io/memory/connect) as a bearer header.';
 
 export const CLAUDE_CODE_COMMAND = `claude mcp add --transport http agentage-memory ${MCP_ENDPOINT_URL}`;
 
