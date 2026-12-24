@@ -72,16 +72,21 @@ describe('the pages site', () => {
 
   it('lists every docs page in llms.txt, llms-full.txt and the sitemap', () => {
     const docs = 'https://docs.agentage.io';
-    const [index, full, map] = ['/llms.txt', '/llms-full.txt', '/sitemap.xml'].map((path) =>
-      text(path, prod)
-    );
+    const index = text('/llms.txt', prod);
+    const full = text('/llms-full.txt', prod);
+    const map = text('/sitemap.xml', prod);
     expect(SLUGS.length).toBeGreaterThan(10);
     for (const slug of SLUGS) {
       expect(index).toContain(slug ? `${docs}/${slug}.md` : `${docs}/docs.md`);
       expect(map).toContain(`<loc>${slug ? `${docs}/${slug}` : docs}</loc>`);
     }
-    expect(full).toContain('# Agentage Memory - Docs');
-    for (const client of ['Claude Code', 'VS Code', 'Cursor']) expect(full).toContain(client);
+    const endpoint = 'https://platform.agentage.io/mcp/memory';
+    expect(index).toContain(`MCP endpoint: ${endpoint}`);
+    // The docs part comes first; the blog posts after it may name the alias.
+    const docsPart = full.slice(0, full.indexOf('HTML version:'));
+    expect(docsPart).toContain(`MCP endpoint: \`${endpoint}\``);
+    expect(docsPart.split('https://memory.agentage.io/mcp')).toHaveLength(2);
+    for (const client of ['Claude Code', 'VS Code', 'Cursor']) expect(docsPart).toContain(client);
   });
 
   it('drops the docs: /docs and below redirect to the docs host', () => {
