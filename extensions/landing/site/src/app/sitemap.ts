@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getDocsUrl, getSiteUrl } from '../lib/site';
 import { getAllPosts } from '../lib/blog';
-import { docSlugs } from '../docs/registry';
-import { docUrl } from '../docs/host-routing';
+import { docPages, docUrl } from '../lib/docs';
 
 // Dynamic so the runtime SITE_FQDN is read per request, not baked at build.
 export const dynamic = 'force-static';
@@ -22,7 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Every docs sub-page (Overview is /docs below; these are the rest).
-  const docEntries: MetadataRoute.Sitemap = docSlugs().map((slug) => ({
+  const slugs = docPages()
+    .map((p) => p.slug)
+    .filter((slug) => slug !== '');
+  const docEntries: MetadataRoute.Sitemap = slugs.map((slug) => ({
     url: docUrl(docsBase, slug),
     lastModified: new Date(),
     changeFrequency: 'weekly',

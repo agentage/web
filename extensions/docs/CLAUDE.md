@@ -29,8 +29,9 @@ For an agent that changes this folder. What it is: [README.md](README.md). The k
 ## Source of the content
 
 The pages are a port of the old docs site (source repo `agentage/landing`, archived). This folder
-is now the source of the docs text. The copy under `extensions/landing/site/src/docs` in this repo
-is older and is not the source. A reviewer must not compare with it.
+is now the only source of the docs text: the `llms*.txt` files and the sitemap of `root` are built
+from `src/lib/docs` (`extensions/landing/scripts/gen-docs.mjs`). A change here reaches those files at
+the next release of `root`. A reviewer must not compare with it.
 
 ## Public endpoints
 

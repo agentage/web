@@ -3,6 +3,12 @@ import { createTestContext } from '@agentage/extension';
 import { describe, expect, it } from 'vitest';
 import { create } from './index.js';
 
+// The docs pages, as the docs extension names them in its navigation.
+const docsNav = JSON.parse(readFileSync('../docs/package.json', 'utf8')) as {
+  agentage: { app: { nav: { items: { path: string }[] }[] } };
+};
+const SLUGS = docsNav.agentage.app.nav.flatMap((group) => group.items.map((item) => item.path));
+
 const siteOn = (origin: string) =>
   create({ ...createTestContext(), extension: { ...createTestContext().extension, origin } });
 const ORIGIN = 'https://next.example.test';
@@ -62,6 +68,20 @@ describe('the pages site', () => {
     expect(
       pages(prod).some((html) => html.includes('<head><meta name="robots" content="noindex"/>'))
     ).toBe(false);
+  });
+
+  it('lists every docs page in llms.txt, llms-full.txt and the sitemap', () => {
+    const docs = 'https://docs.agentage.io';
+    const [index, full, map] = ['/llms.txt', '/llms-full.txt', '/sitemap.xml'].map((path) =>
+      text(path, prod)
+    );
+    expect(SLUGS.length).toBeGreaterThan(10);
+    for (const slug of SLUGS) {
+      expect(index).toContain(slug ? `${docs}/${slug}.md` : `${docs}/docs.md`);
+      expect(map).toContain(`<loc>${slug ? `${docs}/${slug}` : docs}</loc>`);
+    }
+    expect(full).toContain('# Agentage Memory - Docs');
+    for (const client of ['Claude Code', 'VS Code', 'Cursor']) expect(full).toContain(client);
   });
 
   it('drops the docs: /docs and below redirect to the docs host', () => {

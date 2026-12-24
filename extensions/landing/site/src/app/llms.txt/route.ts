@@ -1,12 +1,10 @@
 import { SITE_NAME, getDocsUrl, getSiteUrl } from '../../lib/site';
 import { getAllPosts } from '../../lib/blog';
-import { docPages } from '../../docs/registry';
-import { docMdUrl, docUrl } from '../../docs/host-routing';
+import { docMdUrl, docPages, docTools, docUrl } from '../../lib/docs';
 import {
   MCP_AUTH_NOTE,
   MCP_LEGACY_NOTE,
   MCP_ENDPOINT_URL,
-  MCP_TOOLS,
   CLAUDE_CODE_COMMAND,
 } from '../../lib/mcp-docs';
 
@@ -23,7 +21,9 @@ export async function GET() {
     .map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description ?? ''}`.trimEnd())
     .join('\n');
 
-  const tools = MCP_TOOLS.map(([name, desc]) => `  - ${name}: ${desc}`).join('\n');
+  const tools = docTools()
+    .map(([name, desc]) => `  - ${name}: ${desc}`)
+    .join('\n');
 
   // Per-page markdown mirrors - append .md to any docs URL.
   const docPagesMd = docPages()
@@ -47,7 +47,7 @@ ${SITE_NAME} is the shared memory layer for AI tools. The canonical store is you
 ${tools}
 
 ## Docs
-- [Setup & MCP tools](${docUrl(DOCS, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory_* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(DOCS, '')})
+- [Setup & MCP tools](${docUrl(DOCS, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(DOCS, '')})
 
 Per-page Markdown mirrors (append .md to any docs URL):
 ${docPagesMd}
