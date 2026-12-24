@@ -55,15 +55,6 @@ export const DOCS_INTRO =
 export const TOOL_SCOPE_NOTE =
   'The memory tools run only when your request is about your notes - everyday questions like facts, math, or writing are answered normally, without touching your memory.';
 
-export const MCP_TOOLS: ReadonlyArray<readonly [string, string]> = [
-  ['memory__search', 'Find notes by keyword across the whole memory.'],
-  ['memory__read', 'Read a note by path.'],
-  ['memory__write', 'Create or replace a note.'],
-  ['memory__edit', 'Apply a targeted edit to a note.'],
-  ['memory__list', 'Browse the folder tree - subfolders with file counts, two levels deep.'],
-  ['memory__delete', 'Remove a note.'],
-];
-
 export const EXAMPLE_PROMPTS: ReadonlyArray<{
   prompt: string;
   outcome: string;
@@ -73,19 +64,19 @@ export const EXAMPLE_PROMPTS: ReadonlyArray<{
     prompt: 'Search my memory for "postgres" and read the top result.',
     outcome:
       'Ranks notes mentioning postgres by match count, then returns the top note in full (frontmatter + markdown body).',
-    tools: 'memory__search -> memory__read',
+    tools: 'memory_search -> memory_read',
   },
   {
     prompt: 'Save a note at projects/acme/stack.md: we use Postgres for full-text search.',
     outcome:
       'Creates (or fully replaces) that note. It persists server-side and is readable from every AI you connect to the same account.',
-    tools: 'memory__write',
+    tools: 'memory_write',
   },
   {
     prompt: 'List everything under projects/ and tag the roadmap note as launched.',
     outcome:
       'Shows the folder tree under projects/ (subfolders with file counts + notes), then shallow-merges a launched tag into the roadmap note frontmatter without rewriting the body.',
-    tools: 'memory__list -> memory__edit',
+    tools: 'memory_list -> memory_edit',
   },
 ];
 

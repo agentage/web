@@ -6,7 +6,6 @@ import {
   LIMITATIONS,
   MCP_AUTH_NOTE,
   MCP_ENDPOINT_URL,
-  MCP_TOOLS,
   REST_API_BASE_URL,
   REST_AUTH_NOTE,
   REST_LIVE_ENDPOINTS,
@@ -16,6 +15,7 @@ import {
   TOOL_SCOPE_NOTE,
   CLAUDE_CODE_COMMAND,
 } from './constants.js';
+import { MCP_TOOLS } from './tool-contracts.js';
 import { pageMarkdown } from './page-markdown.js';
 import type { DocPage } from './types.js';
 
@@ -110,7 +110,7 @@ Agentage Memory is the shared memory layer for AI tools. The canonical store is 
 ${tools}
 
 ## Docs
-- [Setup & MCP tools](${docUrl(origin, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory__* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(origin, '')})
+- [Setup & MCP tools](${docUrl(origin, '')}): connect Claude, ChatGPT, Cursor, and Obsidian to one shared memory; the six memory_* MCP tools (search, read, write, edit, list, delete). Markdown: [/docs.md](${docMdUrl(origin, '')})
 
 Per-page Markdown mirrors (append .md to any docs URL):
 ${mirrors}

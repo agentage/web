@@ -36,7 +36,7 @@ export const restApiDoc: DocPage = {
         },
         {
           type: 'p',
-          md: 'Twelve endpoints under `/v1`: list, create, inspect, and retire memories; list, read, write, edit, and delete notes; search; and export. Every route twins one of the six frozen `memory__*` MCP tools, so field names, defaults, and limits match the tool contract you already know.',
+          md: 'Twelve endpoints under `/v1`: list, create, inspect, and retire memories; list, read, write, edit, and delete notes; search; and export. Every route twins one of the six frozen `memory_*` MCP tools, so field names, defaults, and limits match the tool contract you already know.',
         },
         {
           type: 'callout',
