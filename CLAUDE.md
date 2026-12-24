@@ -71,3 +71,7 @@ CI (`.github/workflows/ci.yml`) runs the same two steps. Its `local` job then ru
 - That deploy applies the stacks, checks each part's `/health`, then runs `npm run e2e -- root gate next` (the e2e target is named `next` and runs against the production site).
 - Read a red deploy on the Actions tab of agentage/estate. It names the part and the check. Search the part's logs for the request's `agcid`.
 - A kit minor reaches this repo through the Friday Dependabot group PR. Merge it when CI is green.
+
+## Versions of the agentage packages
+
+`.github/agentage-versions.json` holds the versions of `@agentage/extension`, `cli` and `components` (`folders` holds what one folder pins differently). Change it, then run `node .github/scripts/agentage-versions.mjs`. CI fails on a difference, so a Dependabot bump of these three needs the file too.
