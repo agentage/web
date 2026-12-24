@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_TAGLINE, getDocsUrl, getSiteUrl } from '../../lib/site';
 import { getAllPosts, getPost, formatPostDate } from '../../lib/blog';
-import { getDocsMarkdown } from '../../lib/mcp-docs';
+import { getDocsMarkdown } from '../../lib/docs';
 
 // llms-full.txt - the whole public corpus in one fetch, for agents that prefer
 // a single document over crawling. Dynamic so runtime SITE_FQDN is respected.

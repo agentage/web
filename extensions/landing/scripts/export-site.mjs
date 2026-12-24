@@ -26,6 +26,8 @@ const mirror = (from, to) => {
 };
 
 if (!existsSync(join(SITE, 'node_modules'))) run('npm', ['ci', '--no-audit', '--no-fund']);
+if (spawnSync('node', ['scripts/gen-docs.mjs'], { stdio: 'inherit' }).status !== 0)
+  throw new Error('gen-docs failed');
 run('npx', ['next', 'build'], { NEXT_PUBLIC_SITE_FQDN: TOKEN, SITE_FQDN: TOKEN });
 rmSync(OUT, { recursive: true, force: true });
 cpSync(join(SITE, 'out'), OUT, { recursive: true });

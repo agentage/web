@@ -13,5 +13,6 @@ playwright-report/
 site/.next/
 site/out/
 site/next-env.d.ts
+site/src/generated/
 dist.next/
 *.tsbuildinfo

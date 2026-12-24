@@ -3,6 +3,12 @@ import { createTestContext } from '@agentage/extension';
 import { describe, expect, it } from 'vitest';
 import { create } from './index.js';
 
+// The docs pages, as the docs extension names them in its navigation.
+const docsNav = JSON.parse(readFileSync('../docs/package.json', 'utf8')) as {
+  agentage: { app: { nav: { items: { path: string }[] }[] } };
+};
+const SLUGS = docsNav.agentage.app.nav.flatMap((group) => group.items.map((item) => item.path));
+
 const siteOn = (origin: string) =>
   create({ ...createTestContext(), extension: { ...createTestContext().extension, origin } });
 const ORIGIN = 'https://next.example.test';
@@ -62,6 +68,25 @@ describe('the pages site', () => {
     expect(
       pages(prod).some((html) => html.includes('<head><meta name="robots" content="noindex"/>'))
     ).toBe(false);
+  });
+
+  it('lists every docs page in llms.txt, llms-full.txt and the sitemap', () => {
+    const docs = 'https://docs.agentage.io';
+    const index = text('/llms.txt', prod);
+    const full = text('/llms-full.txt', prod);
+    const map = text('/sitemap.xml', prod);
+    expect(SLUGS.length).toBeGreaterThan(10);
+    for (const slug of SLUGS) {
+      expect(index).toContain(slug ? `${docs}/${slug}.md` : `${docs}/docs.md`);
+      expect(map).toContain(`<loc>${slug ? `${docs}/${slug}` : docs}</loc>`);
+    }
+    const endpoint = 'https://platform.agentage.io/mcp/memory';
+    expect(index).toContain(`MCP endpoint: ${endpoint}`);
+    // The docs part comes first; the blog posts after it may name the alias.
+    const docsPart = full.slice(0, full.indexOf('HTML version:'));
+    expect(docsPart).toContain(`MCP endpoint: \`${endpoint}\``);
+    expect(docsPart.split('https://memory.agentage.io/mcp')).toHaveLength(2);
+    for (const client of ['Claude Code', 'VS Code', 'Cursor']) expect(docsPart).toContain(client);
   });
 
   it('drops the docs: /docs and below redirect to the docs host', () => {

@@ -52,7 +52,7 @@ The repo is a shared extension repo: the extension `root` (the site agentage.io)
 
 - `site/` began as a copy of agentage/landing (archived) and is patched for static export. It has its own `package.json` and lockfile. Dependabot covers `extensions/landing` and `extensions/landing/site`.
 - `npm run build` runs `scripts/export-site.mjs`: `next build` with the host token `site-fqdn.sentinel.invalid`, then `out/` to `dist/pages/site/`, and `blog-md/<slug>` to `blog/<slug>.md`. It drops the baked `mcp-registry-auth`, because the api part serves it. The kit swaps the token for the deployment host at start.
-- A content change goes into `site/` only; the landing repo is archived.
+- A content change goes into `site/` only; the landing repo is archived. The docs text is the exception: it is in `extensions/docs`, and `scripts/gen-docs.mjs` builds `llms*.txt` and the sitemap from it.
 - `site/` still uses `@agentage/design-system` ^0.20.1 (`site/package.json`, `site/src/app/globals.css`). It stays there by decision of the owner (2026-11-28): an accepted exception. New UI outside `site/` still follows the rule above.
 
 ## Commands that prove a change
