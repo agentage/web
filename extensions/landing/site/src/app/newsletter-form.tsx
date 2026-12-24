@@ -102,6 +102,7 @@ export function NewsletterForm({
     return (
       <div
         id={id}
+        role="status"
         className="mx-auto flex max-w-md flex-col items-center gap-2 rounded-xl border border-success/30 bg-success/5 px-6 py-8 text-center"
       >
         <div className="text-2xl">✓</div>
@@ -120,6 +121,7 @@ export function NewsletterForm({
           required
           placeholder="you@work.com"
           autoComplete="email"
+          aria-label="Email address"
           className="h-12 rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/40 sm:h-11 sm:flex-1 sm:text-sm"
         />
         <button
@@ -130,7 +132,11 @@ export function NewsletterForm({
           {status === 'pending' ? 'Subscribing…' : 'Get news'}
         </button>
       </div>
-      {status === 'error' && <p className="text-center text-xs text-destructive">{message}</p>}
+      {status === 'error' && (
+        <p role="alert" className="text-center text-xs text-destructive">
+          {message}
+        </p>
+      )}
       <p className="text-center text-[11px] text-muted-foreground">
         EU-hosted · no spam · unsubscribe anytime.
       </p>

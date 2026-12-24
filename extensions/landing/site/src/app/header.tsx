@@ -136,6 +136,9 @@ export function Header() {
           <button
             className="relative rounded-lg p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
             aria-label="Toggle menu"
           >
             <div className="relative h-5 w-5">
@@ -164,6 +167,8 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-menu"
+        inert={!mobileOpen}
         className={cn(
           'overflow-hidden transition-all duration-300 ease-in-out md:hidden',
           mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
