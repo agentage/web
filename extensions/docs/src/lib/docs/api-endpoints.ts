@@ -179,7 +179,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'List notes and folders',
         description:
-          'Paginated listing of one folder level, twin of memory__list. Mixes file and folder entries; use `type` to filter to one kind.',
+          'Paginated listing of one folder level, twin of memory_list. Mixes file and folder entries; use `type` to filter to one kind.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           {
@@ -287,7 +287,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'Read a note',
         description:
-          'Full note by path: frontmatter, markdown body, and metadata, twin of memory__read. Send `Accept: text/markdown` to get the file exactly as stored instead of the JSON envelope.',
+          'Full note by path: frontmatter, markdown body, and metadata, twin of memory_read. Send `Accept: text/markdown` to get the file exactly as stored instead of the JSON envelope.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           { name: 'path', type: 'string, path', description: 'POSIX .md path, URL-encoded.' },
@@ -329,7 +329,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'Write a note (create or replace)',
         description:
-          'Full write, twin of memory__write. Send JSON with a `body` field, or post raw markdown with `Content-Type: text/markdown`. Requires memory:write.',
+          'Full write, twin of memory_write. Send JSON with a `body` field, or post raw markdown with `Content-Type: text/markdown`. Requires memory:write.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           { name: 'path', type: 'string, path', description: 'Target .md path, URL-encoded.' },
@@ -374,7 +374,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'Edit a note',
         description:
-          'Partial update, twin of memory__edit: replace, append, or a targeted string replacement. Requires memory:write.',
+          'Partial update, twin of memory_edit: replace, append, or a targeted string replacement. Requires memory:write.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           { name: 'path', type: 'string, path', description: 'Note path.' },
@@ -432,7 +432,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'Delete a note (recoverable)',
         description:
-          'Soft delete, twin of memory__delete: the note is tombstoned in git history, not destroyed. Requires memory:write.',
+          'Soft delete, twin of memory_delete: the note is tombstoned in git history, not destroyed. Requires memory:write.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           { name: 'path', type: 'string, path', description: 'Note path.' },
@@ -463,7 +463,7 @@ export const API_ENDPOINTS: EndpointGroup[] = [
         status: 'live',
         summary: 'Search notes',
         description:
-          'Lexical search over the memory (git-native, literal keyword matching), ranked by match count, twin of memory__search. Returns paths and snippets, never full bodies.',
+          'Lexical search over the memory (git-native, literal keyword matching), ranked by match count, twin of memory_search. Returns paths and snippets, never full bodies.',
         params: [
           { name: 'memory', type: 'string, path', description: 'Memory slug.' },
           { name: 'q', type: 'string, query', description: 'Search query. Required.' },

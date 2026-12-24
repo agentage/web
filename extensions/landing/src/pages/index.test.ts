@@ -9,6 +9,11 @@ const docsNav = JSON.parse(readFileSync('../docs/package.json', 'utf8')) as {
 };
 const SLUGS = docsNav.agentage.app.nav.flatMap((group) => group.items.map((item) => item.path));
 
+const contract = JSON.parse(
+  readFileSync('../docs/src/lib/docs/contracts/memory.mcpc.json', 'utf8')
+) as { tools: { name: string }[] };
+const TOOL_NAMES = contract.tools.map((tool) => tool.name).sort();
+
 const siteOn = (origin: string) =>
   create({ ...createTestContext(), extension: { ...createTestContext().extension, origin } });
 const ORIGIN = 'https://next.example.test';
@@ -87,6 +92,13 @@ describe('the pages site', () => {
     expect(docsPart).toContain(`MCP endpoint: \`${endpoint}\``);
     expect(docsPart.split('https://memory.agentage.io/mcp')).toHaveLength(2);
     for (const client of ['Claude Code', 'VS Code', 'Cursor']) expect(docsPart).toContain(client);
+  });
+
+  it('names the tools of the memory contract in llms.txt and llms-full.txt, and no other', () => {
+    for (const path of ['/llms.txt', '/llms-full.txt']) {
+      const named = text(path, prod).match(/\bmemory_(?!\*)\w*/g) ?? [];
+      expect([...new Set(named)].sort(), path).toEqual(TOOL_NAMES);
+    }
   });
 
   it('drops the docs: /docs and below redirect to the docs host', () => {

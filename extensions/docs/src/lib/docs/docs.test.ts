@@ -82,7 +82,7 @@ describe('the markdown outputs', () => {
     const txt = llmsTxt(PAGES, 'https://o');
     for (const p of PAGES) expect(txt).toContain(`](${docMdUrl('https://o', p.slug)})`);
     expect(txt).toContain('MCP endpoint: https://memory.agentage.io/mcp');
-    expect(txt).toContain('memory__delete');
+    expect(txt).toContain('memory_delete');
   });
 
   it('llms.txt closes with the Site section that links the generic site file', () => {

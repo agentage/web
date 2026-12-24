@@ -88,7 +88,7 @@ describe('the docs app', () => {
     const flow = el.querySelector('svg[role="img"]');
     expect(flow?.getAttribute('aria-label') ?? '').not.toBe('');
     expect(flow?.textContent).toContain('OAuth');
-    expect(el.textContent).toContain('memory__search');
+    expect(el.textContent).toContain('memory_search');
     expect(el.textContent).toContain('Auth: OAuth 2.1, no API key');
     expect(el.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Docs');
     act(() => root?.unmount());
@@ -136,7 +136,7 @@ describe('the docs app', () => {
   it('the MCP server page draws a row for each of the six tools', async () => {
     const { el } = await mount('mcp-server');
     for (const tool of ['search', 'read', 'write', 'edit', 'list', 'delete']) {
-      expect(el.textContent).toContain(`memory__${tool}`);
+      expect(el.textContent).toContain(`memory_${tool}`);
     }
   });
 

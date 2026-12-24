@@ -26,7 +26,7 @@ const endpoint = {
     }),
 };
 const docs = await load(
-  `export { PAGES } from './registry.js'; export { docsMarkdown } from './markdown.js'; export { MCP_TOOLS } from './constants.js';`,
+  `export { PAGES } from './registry.js'; export { docsMarkdown } from './markdown.js'; export { MCP_TOOLS } from './tool-contracts.js';`,
   at('../../docs/src/lib/docs'),
   [endpoint]
 );

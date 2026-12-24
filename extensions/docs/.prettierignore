@@ -8,3 +8,5 @@ test-results
 playwright-report
 src/api/specs
 src/app/mcp
+# copies of another repo, kept byte for byte
+src/lib/docs/contracts

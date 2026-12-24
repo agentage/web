@@ -81,13 +81,12 @@ export interface ToolArg {
   name: string;
   /** Type + constraints, e.g. "string", "integer, 1-50". */
   type: string;
-  /** Requiredness + default, e.g. "required", "optional, default 20". */
-  required: string;
+  required: 'required' | 'optional';
   description: string;
 }
 
 export interface ToolContract {
-  /** Full tool key, e.g. `memory__search`. */
+  /** Full tool key, e.g. `memory_search`. */
   name: string;
   /** Short verb shown on the badge, e.g. "search". */
   verb: string;

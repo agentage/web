@@ -32,6 +32,18 @@ is now the only source of the docs text: the `llms*.txt` files and the sitemap o
 from `src/lib/docs` (`extensions/landing/scripts/gen-docs.mjs`). A change here reaches those files at
 the next release of `root`. A reviewer must not compare with it.
 
+## The Memory contracts
+
+`src/lib/docs/contracts/` holds copies of the public contracts of the Memory extension (private repo
+`agentage/host-platform`, folder `extensions/memory`). The reference pages are built from them, and
+`src/lib/docs/contracts.test.ts` fails when a page names a tool that the contract does not have.
+Never edit a copy by hand.
+
+- Refresh after a Memory release: `node scripts/refresh-contracts.mjs`. It takes the newest `memory@`
+  release, or the ref you give it, and needs a `gh` sign-in that can read the repo.
+- Compare only: `node scripts/refresh-contracts.mjs --check`. CI cannot run it, because the repo is private.
+- A new tool needs its prose and examples in `src/lib/docs/tool-texts.ts`; the build fails without them.
+
 ## Public endpoints
 
 Public endpoints shown in the docs text, and the site sitemap line of robots.txt, are content data
