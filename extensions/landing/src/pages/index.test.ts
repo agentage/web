@@ -40,6 +40,13 @@ describe('the pages site', () => {
     expect(text('/')).toContain(`<link rel="canonical" href="${ORIGIN}"`);
   });
 
+  it.each(['/blog', '/contacts', '/privacy', '/terms', '/unsubscribe'])(
+    'names %s as its own canonical',
+    (path) => {
+      expect(text(path)).toContain(`<link rel="canonical" href="${ORIGIN}${path}"`);
+    }
+  );
+
   it('closes a host other than agentage.io to crawlers: robots Disallow, every page noindex', () => {
     expect(text('/robots.txt')).toBe('User-agent: *\nDisallow: /\n');
     expect(pages(site).length).toBeGreaterThan(10);
