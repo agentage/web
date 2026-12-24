@@ -40,6 +40,7 @@ describe('the docs app', () => {
     for (const door of ['MCP server', 'REST API', 'Sync']) {
       expect(map?.textContent).toContain(door);
     }
+    expect(map?.textContent).toContain('platform.agentage.io/api/memory');
     const headings = [...el.querySelectorAll('section h2')].map((h) => h.textContent);
     expect(headings).toEqual(['What it is', 'Why it is different', 'How it fits together']);
   });
@@ -138,6 +139,17 @@ describe('the docs app', () => {
     for (const tool of ['search', 'read', 'write', 'edit', 'list', 'delete']) {
       expect(el.textContent).toContain(`memory_${tool}`);
     }
+  });
+
+  it('an open REST row shows the parameters and the answer, with code and no backticks', async () => {
+    const { el } = await mount('rest-api');
+    const row = [...el.querySelectorAll('button')].find((b) => b.textContent?.startsWith('PATCH'));
+    await act(async () => row?.click());
+    const open = row?.closest('[data-slot="collapsible"]') ?? row?.parentElement;
+    expect(open?.textContent).toContain('replace | append | str_replace, body');
+    expect(open?.textContent).toContain('409 PENDING');
+    expect(open?.querySelector('p code')?.textContent).toBe('memory_edit');
+    expect(open?.textContent).not.toContain('`');
   });
 
   it('the connect page shows the exact live endpoint', async () => {

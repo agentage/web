@@ -1,3 +1,4 @@
+import { MEMORY_CAP } from '../constants.js';
 import type { DocPage } from '../types.js';
 
 // Docs index ('/') - about the project. Positioning + facts mirror the landing
@@ -43,8 +44,8 @@ export const overviewDoc: DocPage = {
         {
           type: 'callout',
           variant: 'info',
-          title: 'One memory per account',
-          md: 'Connect the same account in each client to share one memory across all of them. Data is stored in the EU and exportable anytime.',
+          title: 'One account, every client',
+          md: `Connect the same account in each client to share your notes across all of them. An account starts with one memory and holds up to ${MEMORY_CAP}. Data is stored in the EU and exportable anytime.`,
         },
       ],
     },

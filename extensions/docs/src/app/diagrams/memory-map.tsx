@@ -60,7 +60,7 @@ export function MemoryMap(): React.JSX.Element {
           REST API
         </text>
         <text {...M} x="515" y="255" textAnchor="middle">
-          api.agentage.io/v1
+          platform.agentage.io/api/memory
         </text>
 
         <rect {...HOT} x="400" y="322" width="230" height="80" rx="10" />

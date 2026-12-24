@@ -66,7 +66,7 @@ describe('the markdown outputs', () => {
 
   it('keeps tables, fences and endpoint contracts', () => {
     const md = pageMarkdown(getDoc('rest-api') ?? PAGES[0]!);
-    expect(md).toContain('#### `GET /v1/memories`');
+    expect(md).toContain('#### `GET /memories`');
     expect(md).toContain('| Parameter | Type | Description |');
     expect(md).toContain('```bash');
   });

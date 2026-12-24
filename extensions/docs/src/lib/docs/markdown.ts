@@ -1,3 +1,4 @@
+import { REST_ROUTES } from './api-endpoints.js';
 import {
   CLIENT_GUIDES,
   DOCS_INTRO,
@@ -8,9 +9,6 @@ import {
   MCP_ENDPOINT_URL,
   REST_API_BASE_URL,
   REST_AUTH_NOTE,
-  REST_LIVE_ENDPOINTS,
-  REST_RATE_LIMIT_PER_MIN,
-  REST_VAULTS_ALIAS_NOTE,
   SITE_LLMS_TXT,
   TOOL_SCOPE_NOTE,
   CLAUDE_CODE_COMMAND,
@@ -43,9 +41,7 @@ export function docsMarkdown(origin: string = DOCS_ORIGIN): string {
 
   const limitations = LIMITATIONS.map((l) => `- ${l}`).join('\n');
 
-  const restEndpoints = REST_LIVE_ENDPOINTS.map(([sig, desc]) => `- \`${sig}\`: ${desc}`).join(
-    '\n'
-  );
+  const restEndpoints = REST_ROUTES.map(([sig, desc]) => `- \`${sig}\`: ${desc}`).join('\n');
 
   return `# Agentage Memory - Docs
 
@@ -72,11 +68,9 @@ ${TOOL_SCOPE_NOTE}
 
 ## REST API
 
-An HTTP surface at \`${REST_API_BASE_URL}\`, reads and writes over \`/v1/memories\`. Auth: ${REST_AUTH_NOTE} Rate limited to ${REST_RATE_LIMIT_PER_MIN} requests per minute per IP.
+Base URL: \`${REST_API_BASE_URL}\`. The routes below start there. Auth: ${REST_AUTH_NOTE}
 
 ${restEndpoints}
-
-${REST_VAULTS_ALIAS_NOTE}
 
 Full reference: ${docUrl(origin, 'rest-api')}
 

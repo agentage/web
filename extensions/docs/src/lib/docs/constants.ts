@@ -1,6 +1,7 @@
 // Single source of truth for "how to connect" content, shared by the docs
 // page, llms.txt, llms-full.txt, and the /docs.md mirror.
 
+import settings from './contracts/settings.json' with { type: 'json' };
 import endpoints from './endpoints.json' with { type: 'json' };
 
 export const MCP_ENDPOINT = 'memory.agentage.io/mcp';
@@ -13,37 +14,13 @@ export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 export const MCP_AUTH_NOTE =
   'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser, no API key.';
 
-// --- REST API (v1) --------------------------------------------------------
-// Single source of truth for the REST endpoints (reads and writes) documented
-// at /docs/rest-api. Reuses the same OAuth token as the MCP server.
+// The page of the memory app that makes personal tokens.
+export const CONNECT_URL = endpoints.connect;
 export const REST_API_BASE_URL = endpoints.api;
-export const REST_API_VERSION = 'v1';
-export const REST_RATE_LIMIT_PER_MIN = 60;
-export const REST_AUTH_NOTE =
-  'OAuth 2.1 bearer token - the same token issued when you connect any MCP client. No API key. memory:read gates reads, memory:write gates writes.';
+export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [connect page](${CONNECT_URL}). \`memory:read\` reads; \`memory:write\` reads and writes.`;
 
-// The pre-rename noun still answers as a deprecated alias (RFC 8594 headers), not removed.
-export const REST_VAULTS_ALIAS_SUNSET = 'Sun, 08 Feb 2027 00:00:00 GMT';
-export const REST_VAULTS_ALIAS_NOTE = `\`/v1/vaults/*\` still resolves, as a deprecated alias of \`/v1/memories/*\`, sunsetting ${REST_VAULTS_ALIAS_SUNSET}. It is a path alias, not a shape-compat layer: responses already use the new memories field names. Every response on the alias carries \`Deprecation: true\`, \`Sunset: ${REST_VAULTS_ALIAS_SUNSET}\`, and \`Link: </v1/memories>; rel="successor-version"\`.`;
-
-// The 12 live routes under /v1/memories, for the compact llms-full.txt REST section.
-export const REST_LIVE_ENDPOINTS: ReadonlyArray<readonly [string, string]> = [
-  ['GET /v1/memories', 'List the memories your token can see.'],
-  ['POST /v1/memories', 'Create a memory. Idempotent on an existing name.'],
-  ['GET /v1/memories/{memory}', 'Memory stats: counts, size, rev, last activity.'],
-  ['DELETE /v1/memories/{memory}', 'Retire a memory (recoverable).'],
-  [
-    'GET /v1/memories/{memory}/notes',
-    'List notes and folders, paginated, filterable by folder/type/tags.',
-  ],
-  ['GET /v1/memories/{memory}/notes/{path}', 'Read one note: frontmatter + markdown body.'],
-  ['PUT /v1/memories/{memory}/notes/{path}', 'Create or replace a note.'],
-  ['PATCH /v1/memories/{memory}/notes/{path}', 'Edit a note: replace, append, or str_replace.'],
-  ['DELETE /v1/memories/{memory}/notes/{path}', 'Delete a note (recoverable).'],
-  ['GET /v1/memories/{memory}/search', 'Keyword search, ranked, snippets only.'],
-  ['GET /v1/memories/{memory}/export', 'Stream one memory as a cloneable git bundle.'],
-  ['GET /v1/memories/export', 'Stream every visible memory as one zip.'],
-];
+/** The default limit of memories for one account (the `cap` setting of the Memory extension). */
+export const MEMORY_CAP = settings.cap;
 
 // One-line positioning, shared by the docs page header + the markdown mirrors. Leads with
 // the differentiator: cross-vendor (names the clients) + files-first ownership.
@@ -87,7 +64,7 @@ export const LIMITATIONS: readonly string[] = [
   'list shows the folder tree two levels deep, up to 100 entries per folder - call it again with a subfolder to browse deeper.',
   'edit shallow-merges top-level frontmatter keys and cannot remove a key; use write to fully replace a note.',
   'delete is a recoverable soft-delete (kept in history), not a hard wipe.',
-  'One memory per account; connect the same account in each client to share it. Data is stored in the EU and exportable anytime.',
+  `An account holds up to ${MEMORY_CAP} memories; connect the same account in each client to share them. Data is stored in the EU and exportable anytime.`,
 ];
 
 export const CLAUDE_CODE_COMMAND = `claude mcp add --transport http agentage-memory ${MCP_ENDPOINT_URL}`;
