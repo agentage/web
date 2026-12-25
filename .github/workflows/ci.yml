@@ -23,6 +23,7 @@ jobs:
       docs: ${{ steps.pick.outputs.docs }}
       components: ${{ steps.pick.outputs.components }}
       diffractwd: ${{ steps.pick.outputs.diffractwd }}
+      vreshch: ${{ steps.pick.outputs.vreshch }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -45,6 +46,8 @@ jobs:
           echo "components=$components" | tee -a "$GITHUB_OUTPUT"
           if grep -qE '^(extensions/diffractwd/|\.github/workflows/ci\.yml$)' <<<"$files"; then diffractwd=true; else diffractwd=false; fi
           echo "diffractwd=$diffractwd" | tee -a "$GITHUB_OUTPUT"
+          if grep -qE '^(extensions/vreshch/|\.github/workflows/ci\.yml$)' <<<"$files"; then vreshch=true; else vreshch=false; fi
+          echo "vreshch=$vreshch" | tee -a "$GITHUB_OUTPUT"
 
   verify:
     name: Verify
@@ -366,6 +369,47 @@ jobs:
       - name: Conformance (the kit's rules)
         run: node_modules/.bin/agentage extension check
 
+  vreshch:
+    name: vreshch verify, check and up
+    needs: changes
+    if: needs.changes.outputs.vreshch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extensions/vreshch
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: |
+            extensions/vreshch/package-lock.json
+            extensions/vreshch/site/package-lock.json
+
+      - name: Install
+        run: npm ci && npx playwright install chromium
+
+      - name: Verify (type-check, lint, format, build, test with coverage)
+        run: npm run verify
+
+      - name: Conformance (the kit's rules)
+        run: node_modules/.bin/agentage extension check
+
+      - name: agentage extension up --docker (the release recipes, gateway)
+        run: node_modules/.bin/agentage extension up --docker
+
+      - name: The site in a browser through the local gateway (src/**/*.spec.ts)
+        run: npm run test:e2e
+
+      - name: Logs on failure
+        if: failure() || cancelled()
+        run: docker compose -f .agentage/compose.json logs --no-color --tail 80 || true
+
   versions:
     name: The agentage packages are on one version
     runs-on: ubuntu-latest
@@ -388,7 +432,7 @@ jobs:
   # The one required context: green when every job passed or was skipped.
   ci-required:
     name: ci-required
-    needs: [changes, verify, local, docs-verify, docs-local, components-verify, components-local, diffractwd-verify, versions]
+    needs: [changes, verify, local, docs-verify, docs-local, components-verify, components-local, diffractwd-verify, vreshch, versions]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
