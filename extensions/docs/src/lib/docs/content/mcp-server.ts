@@ -1,5 +1,5 @@
 import type { DocPage } from '../types.js';
-import { MCP_ENDPOINT_URL as ENDPOINT } from '../constants.js';
+import { MCP_ENDPOINT_URL as ENDPOINT, MCPS_URL } from '../constants.js';
 import { MCP_TOOL_GROUPS } from '../tool-contracts.js';
 import { clientLinksMd } from './clients.js';
 
@@ -35,7 +35,7 @@ export const mcpServerDoc: DocPage = {
           type: 'callout',
           variant: 'info',
           title: 'Auth: OAuth 2.1, or a personal token',
-          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](/docs/mcps) gives every source that is on. The same account in every client shares one memory.',
+          md: `Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](${MCPS_URL}) gives every source that is on (see [MCPs](/docs/mcps)). The same account in every client shares one memory.`,
         },
         {
           type: 'p',

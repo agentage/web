@@ -42,7 +42,7 @@ export const restApiDoc: DocPage = {
         },
         {
           type: 'p',
-          md: 'Each route needs one scope: `memory:read` or `memory:write`. A token with `memory:write` can also read. A token reaches only the memories of its own user.',
+          md: 'Each route needs one scope: `memory:read` or `memory:write`. A token with `memory:write` can also read. A token from the MCPs app with **read** access has the rights of `memory:read`, and one with **read and write** has the rights of `memory:write`. A token reaches only the memories of its own user.',
         },
       ],
     },
