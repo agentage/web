@@ -29,7 +29,7 @@ cd site && npm run dev          # the site alone, with reload, on localhost:3000
 ## Publish a post
 
 1. Make `site/src/content/blog/<slug>/article.md` with the front matter of an existing post. Quote the dates.
-2. Put its images in `site/public/blog/<slug>/images/`. An `og.png` of 1200 by 630 there is the share image.
+2. Put its images in `site/public/blog/<slug>/images/`. `python3 scripts/share-images.py <slug>` in `site/` writes the share image `og.png` there (needs Pillow). With no `og.png`, the cover is the share image.
 3. Open a pull request. The merge releases a new version of the site.
 
 **To schedule a post**, use two merges. Add the post with a future `publishAt`: its own address answers, and no list, feed or sitemap has it. On the day, remove the `publishAt` line and merge again.
