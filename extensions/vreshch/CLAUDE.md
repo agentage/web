@@ -1,0 +1,11 @@
+# CLAUDE.md - extensions/vreshch
+
+What it is, how to run it and how to publish a post: [README.md](README.md). The rules of the repo are in the [CLAUDE.md](../../CLAUDE.md) at the top.
+
+- This site keeps its own look. It does not use `@agentage/components`: an exception that the owner accepted (2026-12-25).
+- A post is in the lists when the build runs after its `publishAt`. Nothing refreshes by itself: a new list needs a new build.
+- `ctx.extension.origin` is the app host, not vreshch.com. Redirect targets use the setting `publicOrigin`.
+- Do not copy the `noindex` rule of `extensions/landing`: it would close vreshch.com to crawlers. The host decides about its own trial name.
+- `next/image` uses `site/image-loader.ts`. `site/scripts/images.mjs` writes the files behind it. A GIF, an SVG and an image with `unoptimized` stay as they are.
+- Links on post cards and tags have `prefetch={false}`: `/blog` would load about 50 more files.
+- The personal texts and the posts are the owner's. Do not change their words in a technical pull request.

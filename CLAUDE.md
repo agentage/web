@@ -16,7 +16,7 @@ For an agent that changes this repo. What it is, how to run it and how to releas
 
 Read the file named here before you read `src/`.
 
-The repo is a shared extension repo: the extension `root` (the site agentage.io) lives in `extensions/landing/`. Every path in this file is relative to that folder, except `.github/`, `docs/` and the root `*.md` files. Run the commands below in `extensions/landing/`. The extension `docs` lives in `extensions/docs/`; its rules are in its own `CLAUDE.md`. CI runs it in the jobs `docs-*` of `ci.yml`. The extension `components` (the catalog site) lives in `extensions/components/`; CI runs it in the jobs `components-*` of `ci.yml`. The extension `diffractwd` (the site diffractwd.com, own look, no `@agentage/components`) lives in `extensions/diffractwd/`; its rules are in its `README.md`.
+The repo is a shared extension repo: the extension `root` (the site agentage.io) lives in `extensions/landing/`. Every path in this file is relative to that folder, except `.github/`, `docs/` and the root `*.md` files. Run the commands below in `extensions/landing/`. The extension `docs` lives in `extensions/docs/`; its rules are in its own `CLAUDE.md`. CI runs it in the jobs `docs-*` of `ci.yml`. The extension `components` (the catalog site) lives in `extensions/components/`; CI runs it in the jobs `components-*` of `ci.yml`. The extension `diffractwd` (the site diffractwd.com, own look, no `@agentage/components`) lives in `extensions/diffractwd/`; its rules are in its `README.md`. The extension `vreshch` (the site vreshch.com, own look too) lives in `extensions/vreshch/`; its rules are in its own `CLAUDE.md`. CI runs it in the job `vreshch`.
 
 ## Where things are
 

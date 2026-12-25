@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+package-lock.json
+*.snap
+*.tsbuildinfo
+test-results
+playwright-report
+.agentage
+site/.next
+site/out
+site/public
+site/next-env.d.ts
+# posts are data, kept as written
+site/src/content
