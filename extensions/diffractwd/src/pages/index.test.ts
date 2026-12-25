@@ -36,6 +36,16 @@ describe('the pages', () => {
       expect(site[path], path).toBeUndefined();
   });
 
+  it.each(PAGES)('%s loads the analytics tag and its start file, no inline start code', (path) => {
+    expect(text(path)).toContain('src="https://www.googletagmanager.com/gtag/js?id=G-17SR60QPS0"');
+    expect(text(path)).toContain('src="/ga.js"');
+    expect(text(path)).not.toContain("gtag('config'");
+  });
+
+  it('starts the same property that the tag loads', () => {
+    expect(text('/ga.js')).toContain("gtag('config', 'G-17SR60QPS0')");
+  });
+
   it('links the installer with a plain anchor: a client link would prefetch a 404', () => {
     expect(text('/')).toContain('href="/downloads/diffractwd.exe"');
     const data = Object.keys(site).filter((path) => path.endsWith('.js'));

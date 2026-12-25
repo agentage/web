@@ -25,7 +25,8 @@
     "id": "diffractwd",
     "parts": {
       "pages": true
-    }
+    },
+    "analytics": "ga4"
   },
   "exports": {
     "./agentage-extension.json": "./dist/agentage-extension.json",
@@ -49,12 +50,12 @@
     "prepublishOnly": "npm run verify"
   },
   "dependencies": {
-    "@agentage/extension": "0.30.14",
+    "@agentage/extension": "0.30.15",
     "express": "^5.1.0",
     "zod": "^4.2.0"
   },
   "devDependencies": {
-    "@agentage/cli": "0.83.13",
+    "@agentage/cli": "0.83.14",
     "@types/node": "26.6.11",
     "@typescript-eslint/eslint-plugin": "8.74.0",
     "@typescript-eslint/parser": "8.74.0",

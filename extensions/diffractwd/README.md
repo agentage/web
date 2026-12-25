@@ -18,6 +18,7 @@ npx agentage extension check    # PASS diffractwd <version> conforms
 
 - The site keeps its own look and does not use `@agentage/components`. This is an accepted exception of the owner (2026-12-25).
 - Every absolute address is `https://diffractwd.com`, on every host. The part does not add `noindex`; that is work of the edge.
+- Google Analytics 4: the manifest key `analytics` opens the policy, and `site/public/ga.js` starts the tag. Keep the start code in that file: inline code that a script adds in the browser is refused.
 - Link a file with a plain `<a>`, not with `next/link`: the client router asks for page data that a file does not have.
 
 A merge to master is the release. A pull request in the apphosts repo (private) installs the version.

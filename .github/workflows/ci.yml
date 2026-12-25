@@ -44,7 +44,7 @@ jobs:
           echo "docs=$docs" | tee -a "$GITHUB_OUTPUT"
           if printf '%s' "$files" | grep -q '^extensions/components/' || printf '%s' "$files" | grep -q '^\.github/workflows/ci\.yml$'; then components=true; else components=false; fi
           echo "components=$components" | tee -a "$GITHUB_OUTPUT"
-          if grep -qE '^(extensions/diffractwd/|\.github/workflows/ci\.yml$)' <<<"$files"; then diffractwd=true; else diffractwd=false; fi
+          if [ -z "$files" ] || grep -qE '^(extensions/diffractwd/|\.github/workflows/ci\.yml$)' <<<"$files"; then diffractwd=true; else diffractwd=false; fi
           echo "diffractwd=$diffractwd" | tee -a "$GITHUB_OUTPUT"
           if grep -qE '^(extensions/vreshch/|\.github/workflows/ci\.yml$)' <<<"$files"; then vreshch=true; else vreshch=false; fi
           echo "vreshch=$vreshch" | tee -a "$GITHUB_OUTPUT"
