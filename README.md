@@ -2,15 +2,16 @@
 
 ![agentage.io: a blog post in site/src/content/blog, a merge releases root@version, a release alone does not change the live site: a pull request that changes one line installs it](https://github.com/agentage/web/raw/master/docs/banner.svg)
 
-The three public sites of agentage. Each one is an extension in its own folder, with its own version.
+The public sites of agentage and of its owner. Each one is an extension in its own folder, with its own version.
 
 | Site                                                     | Folder                   | A change there releases | What it is                                                   |
 | -------------------------------------------------------- | ------------------------ | ----------------------- | ------------------------------------------------------------ |
 | [agentage.io](https://agentage.io)                       | `extensions/landing/`    | `root@<version>`        | home page, blog, waitlist and the discovery documents        |
 | [docs.agentage.io](https://docs.agentage.io)             | `extensions/docs/`       | `docs@<version>`        | the documentation of Agentage Memory: MCP tools and REST API |
 | [components.agentage.io](https://components.agentage.io) | `extensions/components/` | `components@<version>`  | the catalog of the shared UI components                      |
+| [diffractwd.com](https://diffractwd.com)                 | `extensions/diffractwd/` | `diffractwd@<version>`  | the site of the DiffractWD software                          |
 
-The packages are private and never go to npm. The folders `docs` and `components` have their own README. The rest of this page is about `extensions/landing/`.
+The packages are private and never go to npm. The folders `docs`, `components` and `diffractwd` have their own README. The rest of this page is about `extensions/landing/`.
 
 ## Quick start
 

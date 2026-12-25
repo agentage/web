@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+package-lock.json
+*.tsbuildinfo
+site/.next
+site/out
+site/public
+site/next-env.d.ts

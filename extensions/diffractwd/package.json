@@ -1,0 +1,73 @@
+{
+  "name": "@agentage/extension-diffractwd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "diffractwd.com: the site of the DiffractWD powder diffraction software, as a pages extension",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentage/web.git",
+    "directory": "extensions/diffractwd"
+  },
+  "homepage": "https://diffractwd.com",
+  "bugs": {
+    "url": "https://github.com/agentage/web/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22",
+    "agentage": "^0.30"
+  },
+  "agentage": {
+    "id": "diffractwd",
+    "parts": {
+      "pages": true
+    }
+  },
+  "exports": {
+    "./agentage-extension.json": "./dist/agentage-extension.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/pages/site"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/export-site.mjs",
+    "type-check": "tsc --noEmit -p tsconfig.eslint.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:site": "npm --prefix site test",
+    "verify": "npm run type-check && npm run lint && npm run format:check && npm run build && npm run test:coverage && npm run test:site",
+    "prepublishOnly": "npm run verify"
+  },
+  "dependencies": {
+    "@agentage/extension": "0.30.14",
+    "express": "^5.1.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@agentage/cli": "0.83.13",
+    "@types/node": "26.6.11",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-prettier": "5.5.7",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "agentage",
+    "agentage-extension"
+  ]
+}

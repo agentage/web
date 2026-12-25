@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: 'npm'
-    directories: ['/extensions/landing', '/extensions/landing/site', '/extensions/docs', '/extensions/components']
+    directories: ['/extensions/landing', '/extensions/landing/site', '/extensions/docs', '/extensions/components', '/extensions/diffractwd', '/extensions/diffractwd/site']
     schedule:
       interval: daily
       time: '01:07'
