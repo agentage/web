@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Card } from '@/components/card';
 import { PageHeader } from '@/components/page-header';
+import { ContactForm } from '@/components/contact-form';
 
 const EMAIL = 'vreshch@gmail.com';
 
@@ -123,6 +124,15 @@ export default function ContactsPage() {
             </div>
           </Card>
         </div>
+
+        <section className="mt-12">
+          <h2 className="mb-6 text-lg font-medium text-heading dark:text-dark-text">
+            Send a message
+          </h2>
+          <Card>
+            <ContactForm />
+          </Card>
+        </section>
       </div>
     </div>
   );

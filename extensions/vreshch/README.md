@@ -1,6 +1,6 @@
 # vreshch
 
-The extension `vreshch`: [vreshch.com](https://vreshch.com), a personal site and blog. It is a static Next.js export that the pages part serves.
+The extension `vreshch`: [vreshch.com](https://vreshch.com), a personal site and blog. The pages part serves a static Next.js export, and the api part sends the messages of the contact form.
 
 ## Quick start
 
@@ -13,7 +13,12 @@ npx agentage extension check    # PASS vreshch <version> conforms
 cd site && npm run dev          # the site alone, with reload, on localhost:3000
 ```
 
-`npx agentage extension up --docker` serves the built site on `localhost:4280`, and `npm run test:e2e` tests it in a browser. `npx agentage extension down` removes the containers.
+```bash
+mkdir -p .agentage && cp secrets.example.json .agentage/secrets.json   # resend "off" sends no mail
+npx agentage extension up --docker                                     # needs Docker
+```
+
+This serves the built site on `localhost:4280`, and `npm run test:e2e` tests it in a browser. `npx agentage extension down` removes the containers.
 
 ## Where things are
 
@@ -25,6 +30,12 @@ cd site && npm run dev          # the site alone, with reload, on localhost:3000
 | `site/scripts/images.mjs` | writes each image in the sizes that the pages name                          |
 | `scripts/export-site.mjs` | builds the site into `dist/pages/site/`                                     |
 | `src/pages/`              | serves the files; answers the old addresses and a slash at the end with 308 |
+| `src/api/`                | `POST /api/vreshch/contact`, 5 messages in 10 minutes from one address      |
+| `openapi.json`            | the contract of the api; generated, never edit by hand                      |
+
+## Contact mail
+
+The api sends with the secret `resend`, from the setting `contactFrom` to the setting `contactTo`. The host gives all three. With the secret `off` or an empty setting the api answers 503, and the form asks the visitor to write a mail. Tests never send a mail.
 
 ## Publish a post
 
