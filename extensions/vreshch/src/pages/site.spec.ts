@@ -1,4 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './test-browser.js';
+
+const TAG = 'https://www.googletagmanager.com/gtag/js?id=G-LKZRLM88BQ';
 
 // A policy refusal and a script fault both land in the console.
 const watch = (page: Page): string[] => {
@@ -45,4 +48,21 @@ test('the theme starts dark and the choice stays after a reload', async ({ page 
   await expect(page.locator('html')).not.toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('html')).not.toHaveClass(/dark/);
+});
+
+test('the analytics tag loads and an outbound click is an event', async ({ page }) => {
+  await page.context().route('https://agentage.io/**', (route) => route.fulfill({ body: '' }));
+  const tag = page.waitForRequest(TAG);
+  await page.goto('/projects');
+  await tag;
+  const calls = () =>
+    page.evaluate(() => {
+      const { dataLayer = [] } = globalThis as unknown as { dataLayer?: ArrayLike<unknown>[] };
+      return dataLayer.map((call) => [call[0], call[1]].map(String).join(' '));
+    });
+  await expect.poll(calls).toContain('config G-LKZRLM88BQ');
+  const popup = page.waitForEvent('popup');
+  await page.locator('main a[target="_blank"]').first().click();
+  await (await popup).close();
+  expect(await calls()).toContain('event outbound_click');
 });
