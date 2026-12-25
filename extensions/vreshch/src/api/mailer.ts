@@ -34,7 +34,7 @@ const post = (key: string, body: object): Promise<Response> =>
 
 // The kit refuses an empty secret, so resend "off" is the no-mail value.
 const configOf = ({ secrets, settings }: PartContext) => {
-  const [to, from] = [String(settings['contactTo']), String(settings['contactFrom'])];
+  const [to, from] = [String(settings['contactTo'] ?? ''), String(settings['contactFrom'] ?? '')];
   const key = secrets.resend;
   return key && key !== 'off' && to && from ? { key, to, from } : undefined;
 };

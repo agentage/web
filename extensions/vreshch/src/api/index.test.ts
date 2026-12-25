@@ -9,7 +9,7 @@ const SETTINGS = { contactTo: 'to@example.test', contactFrom: 'Site <from@exampl
 const VALID = { name: ' Ann ', email: 'ann@example.test', message: 'Hi <b>there</b> & "you"' };
 let server: Server | undefined;
 
-const start = async (resend = 'test-key', settings = SETTINGS) => {
+const start = async (resend = 'test-key', settings: Record<string, string> = SETTINGS) => {
   const ctx = createTestContext({ secrets: { resend }, settings });
   server = await startTestServer({ create, ctx, caller: null });
 };
@@ -96,6 +96,7 @@ describe('POST /api/vreshch/contact', () => {
     ['the secret is off', 'off', SETTINGS],
     ['no receiver is set', 'test-key', { ...SETTINGS, contactTo: '' }],
     ['no sender is set', 'test-key', { ...SETTINGS, contactFrom: '' }],
+    ['the settings are missing', 'test-key', {}],
   ])('answers 503 and calls no mail service when %s', async (_name, secret, settings) => {
     const calls = fakeMail(sent);
     await start(secret, settings);

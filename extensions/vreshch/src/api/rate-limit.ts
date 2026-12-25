@@ -3,7 +3,7 @@ import { fail } from '@agentage/extension';
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX = 5;
 
-// 5 messages in any 10 minutes from one address; addresses with no recent message are dropped.
+// A sliding window, 5 messages in any 10 minutes from one address, as vreshch.com always had.
 export const createRateLimit = (now = () => Date.now()) => {
   const hits = new Map<string, number[]>();
   const sweep = (t: number): void => {
