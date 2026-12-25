@@ -1,12 +1,12 @@
 // The connect facts of the home page and llms.txt. The docs text itself is in extensions/docs.
-export const MCP_ENDPOINT = 'platform.agentage.io/mcp/memory';
+export const MCP_ENDPOINT = 'platform.agentage.io/mcp';
 export const MCP_ENDPOINT_URL = `https://${MCP_ENDPOINT}`;
 
-// The old address is a live alias of the endpoint.
-export const MCP_LEGACY_NOTE = `The earlier address https://memory.agentage.io/mcp still works as an alias.`;
+// The older addresses are live and serve Memory only.
+export const MCP_LEGACY_NOTE = `The earlier addresses https://${MCP_ENDPOINT}/memory and https://memory.agentage.io/mcp still work, for Memory only.`;
 
 export const MCP_AUTH_NOTE =
-  'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser. A client with no browser sign-in sends a personal token from the [connect page](https://platform.agentage.io/memory/connect) as a bearer header.';
+  'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser; this gives Memory only today. For every source that is on, send a token from the [MCPs app](https://platform.agentage.io/mcps) as a bearer header.';
 
 export const CLAUDE_CODE_COMMAND = `claude mcp add --transport http agentage-memory ${MCP_ENDPOINT_URL}`;
 

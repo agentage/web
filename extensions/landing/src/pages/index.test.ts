@@ -94,8 +94,8 @@ describe('the pages site', () => {
       expect(index).toContain(slug ? `${docs}/${slug}.md` : `${docs}/docs.md`);
       expect(map).toContain(`<loc>${slug ? `${docs}/${slug}` : docs}</loc>`);
     }
-    const endpoint = 'https://platform.agentage.io/mcp/memory';
-    expect(index).toContain(`MCP endpoint: ${endpoint}`);
+    const endpoint = 'https://platform.agentage.io/mcp';
+    expect(index).toContain(`MCP endpoint: ${endpoint} (Streamable HTTP)`);
     // The docs part comes first; the blog posts after it may name the alias.
     const docsPart = full.slice(0, full.indexOf('HTML version:'));
     expect(docsPart).toContain(`MCP endpoint: \`${endpoint}\``);
@@ -117,7 +117,7 @@ describe('the pages site', () => {
     const named = [...docsPart.matchAll(/`((?:GET|POST|PUT|PATCH|DELETE) \/[^`]*)`/g)];
     expect(named.map(([, route]) => route).sort()).toEqual(ROUTES);
     for (const auth of [text('/llms.txt', prod), docsPart])
-      expect(auth).toContain('](https://platform.agentage.io/memory/connect) as a bearer header');
+      expect(auth).toContain('](https://platform.agentage.io/mcps) as a bearer header');
     for (const path of ['/llms.txt', '/llms-full.txt', '/sitemap.xml'])
       expect(text(path, prod), path).not.toMatch(/api\.agentage\.io|dashboard\.agentage\.io/);
   });

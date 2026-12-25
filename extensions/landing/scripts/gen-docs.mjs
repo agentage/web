@@ -16,7 +16,7 @@ const load = async (contents, resolveDir, plugins = []) => {
 };
 
 const site = await load(`export * from './mcp-docs.js';`, at('../site/src/lib'));
-// The endpoint of agentage.io is the landing's; the docs extension still names the alias.
+// The endpoint of agentage.io is the landing's, so both sites name one address.
 const endpoint = {
   name: 'endpoint',
   setup: (b) =>

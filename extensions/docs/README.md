@@ -1,7 +1,7 @@
 # docs
 
 The site [docs.agentage.io](https://docs.agentage.io): the documentation of Agentage Memory, as an
-extension (id `docs`). In the docs shell it has 13 pages at `/docs` and `/docs/<slug>` (connect, the six client
+extension (id `docs`). In the docs shell it has 14 pages at `/docs` and `/docs/<slug>` (mcps, connect, the six client
 pages, mcp-server, mcp-tools, prompt-examples, rest-api, troubleshoot). As the primary extension
 of its host it also owns the root of the host: the app pages answer at `/` and `/<page>`, and the
 api part answers the files at the root (`/llms.txt`, `/llms-full.txt`, `/docs.md`,

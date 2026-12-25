@@ -7,6 +7,7 @@ import { getDoc, PAGES } from './registry.js';
 const LIVE_SLUGS = [
   '',
   'mcp-server',
+  'mcps',
   'connect',
   'claude-code',
   'claude',
@@ -21,9 +22,9 @@ const LIVE_SLUGS = [
 ];
 
 describe('the page registry', () => {
-  it('holds the 13 live pages in the live order, each slug once', () => {
+  it('holds the 14 pages in the live order, each slug once', () => {
     expect(PAGES.map((p) => p.slug)).toEqual(LIVE_SLUGS);
-    expect(new Set(LIVE_SLUGS).size).toBe(13);
+    expect(new Set(LIVE_SLUGS).size).toBe(14);
   });
 
   it('every page has a title, a lede and sections with unique ids', () => {
@@ -43,7 +44,7 @@ describe('the page registry', () => {
 describe('the navigation', () => {
   it('has the groups of the live sidebar and no coming-soon group', () => {
     expect(DOC_NAV.map((g) => g.title)).toEqual(['Get started', 'Memory', 'Resources']);
-    expect(DOC_NAV[0]?.items.map((i) => i.label)).toEqual(['Overview', 'MCP server']);
+    expect(DOC_NAV[0]?.items.map((i) => i.label)).toEqual(['Overview', 'MCP server', 'MCPs']);
     expect(DOC_NAV[2]?.items.map((i) => i.label)).toEqual(['Troubleshoot']);
   });
 
@@ -81,7 +82,7 @@ describe('the markdown outputs', () => {
   it('llms.txt links every page mirror and names the endpoint and the tools', () => {
     const txt = llmsTxt(PAGES, 'https://o');
     for (const p of PAGES) expect(txt).toContain(`](${docMdUrl('https://o', p.slug)})`);
-    expect(txt).toContain('MCP endpoint: https://memory.agentage.io/mcp');
+    expect(txt).toContain('MCP endpoint: https://platform.agentage.io/mcp (Streamable HTTP)');
     expect(txt).toContain('memory_delete');
   });
 

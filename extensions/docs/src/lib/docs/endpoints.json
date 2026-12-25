@@ -1,5 +1,8 @@
 {
-  "mcp": "https://memory.agentage.io/mcp",
+  "mcp": "https://platform.agentage.io/mcp",
+  "mcps": "https://platform.agentage.io/mcps",
+  "mcpMemory": "https://platform.agentage.io/mcp/memory",
+  "mcpAlias": "https://memory.agentage.io/mcp",
   "api": "https://platform.agentage.io/api/memory",
   "dashboard": "https://platform.agentage.io/memory",
   "connect": "https://platform.agentage.io/memory/connect",

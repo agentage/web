@@ -42,6 +42,10 @@
             {
               "title": "MCP server",
               "path": "mcp-server"
+            },
+            {
+              "title": "MCPs",
+              "path": "mcps"
             }
           ]
         },

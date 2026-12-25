@@ -1,5 +1,10 @@
 import type { DocPage } from '../types.js';
-import { CONNECT_URL, MCP_ENDPOINT_URL as ENDPOINT, MCP_AUTH_ORIGIN } from '../constants.js';
+import {
+  MCP_AUTH_ORIGIN,
+  MCP_ENDPOINT_URL as ENDPOINT,
+  MCP_LEGACY_NOTE,
+  MCPS_URL,
+} from '../constants.js';
 import { clientLinksMd } from './clients.js';
 
 // Generic "connect any MCP client / agent" guide - vendor-neutral, for clients
@@ -7,7 +12,7 @@ import { clientLinksMd } from './clients.js';
 export const connectDoc: DocPage = {
   slug: 'connect',
   title: 'Connect any MCP client',
-  lede: 'A vendor-neutral guide to wiring any MCP-capable agent to Agentage Memory. The same endpoint and sign-in work everywhere.',
+  lede: 'One address for all your agentage MCP tools. Make a token in the MCPs app, or sign in with OAuth for Memory.',
   keywords: [
     'connect MCP client',
     'add MCP server',
@@ -23,34 +28,34 @@ export const connectDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Any client that speaks the **Model Context Protocol** over **Streamable HTTP** can connect. Three facts are all it takes:',
+          md: 'Any client that speaks the **Model Context Protocol** over **Streamable HTTP** can connect to one address:',
         },
+        { type: 'code', language: 'text', code: ENDPOINT },
         {
           type: 'p',
-          md: `- **Endpoint** - \`${ENDPOINT}\`\n- **Transport** - Streamable HTTP\n- **Auth** - OAuth 2.1 (PKCE + dynamic client registration); sign in once in the browser. A client that cannot open a browser uses a [personal token](#personal-token).`,
+          md: `One token gives your client the tools of every source that is on for you. Today the sources are **Memory** and **Market**. The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
         },
+        { type: 'p', md: MCP_LEGACY_NOTE },
       ],
     },
     {
       id: 'steps',
-      title: 'Connect in four steps',
+      title: 'Connect with the MCPs app',
       blocks: [
         {
           type: 'steps',
           steps: [
             {
-              title: 'Add an HTTP MCP server',
-              body: 'In your client, add a new MCP server of type **http** pointing at the endpoint:',
-              code: ENDPOINT,
-              language: 'text',
+              title: 'Open the MCPs app',
+              body: `Open [MCPs](${MCPS_URL}), sign in and go to the **Connect** tab.`,
             },
             {
-              title: 'Let it register',
-              body: 'On first connect the client runs **Dynamic Client Registration** automatically - nothing to pre-create or paste.',
+              title: 'Pick your client and make a token',
+              body: 'The page shows the token once, inside a config that is ready to copy.',
             },
             {
-              title: 'Sign in',
-              body: `The client opens a browser to **${MCP_AUTH_ORIGIN}**. Approve access (magic-link, or GitHub / Google / Microsoft). No token ever touches the client config.`,
+              title: 'Add the config to your client',
+              body: 'Save it in your user settings. Do not commit a file that holds a token.',
             },
             {
               title: 'Verify',
@@ -66,40 +71,38 @@ export const connectDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Most clients accept a JSON MCP config. The shape is the same everywhere - only the top-level key differs (`mcpServers` for most clients, `servers` for VS Code):',
+          md: 'Most clients accept a JSON MCP config. The top-level key is `mcpServers` for most clients and `servers` for VS Code:',
         },
         {
           type: 'code',
           language: 'json',
           code: `{
   "mcpServers": {
-    "agentage-memory": {
+    "agentage": {
       "type": "http",
-      "url": "${ENDPOINT}"
+      "url": "${ENDPOINT}",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      }
     }
   }
 }`,
         },
-        {
-          type: 'callout',
-          variant: 'info',
-          title: 'No key in the config',
-          md: 'With OAuth there is no key or token to set. The client opens the sign-in on first use, then gets and stores its own token.',
-        },
       ],
     },
     {
-      id: 'personal-token',
-      title: 'Connect with a personal token',
+      id: 'oauth',
+      title: 'Sign in with OAuth',
       blocks: [
         {
           type: 'p',
-          md: `For a client with no browser sign-in, such as a script or a server, open the [connect page](${CONNECT_URL}) and make a token. The page shows it once, inside a config that is ready to copy for Claude Code, Cursor and VS Code. Any other client sends it as a header:`,
+          md: `A client can also sign in by itself. Add the address with no token. The client registers itself (OAuth 2.1 with PKCE and dynamic client registration) and opens a browser to **${MCP_AUTH_ORIGIN}**. Approve access.`,
         },
-        { type: 'code', language: 'text', code: 'Authorization: Bearer <token>' },
         {
-          type: 'p',
-          md: 'The token opens only your memory. It lives 1, 30, 90 or 365 days, and you can revoke it at any time in the memory app. Do not commit a file that holds it.',
+          type: 'callout',
+          variant: 'info',
+          title: 'OAuth gives Memory only today',
+          md: 'A client that signs in with OAuth gets the Memory tools only. For the other sources, use a token.',
         },
       ],
     },
@@ -120,7 +123,7 @@ export const connectDoc: DocPage = {
         {
           type: 'callout',
           variant: 'info',
-          md: 'Once connected, every agent gets the same six `memory_*` tools (search / read / list / write / edit / delete). See the [MCP server](/docs/mcp-server) page for the full tool reference and limitations.',
+          md: 'Memory gives every client the same six `memory_*` tools (search / read / list / write / edit / delete). See the [MCP server](/docs/mcp-server) page for the full tool reference and limitations.',
         },
       ],
     },
