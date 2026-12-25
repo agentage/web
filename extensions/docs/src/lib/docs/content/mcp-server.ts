@@ -35,7 +35,7 @@ export const mcpServerDoc: DocPage = {
           type: 'callout',
           variant: 'info',
           title: 'Auth: OAuth 2.1, or a personal token',
-          md: `Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](${MCPS_URL}) gives every source that is on (see [MCPs](/docs/mcps)). The same account in every client shares one memory.`,
+          md: `Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. Allow the client on the consent page, and it gets every source that is on. A client that asks only for Memory gets Memory. A token from the [MCPs app](${MCPS_URL}) also gives every source that is on (see [MCPs](/docs/mcps)). The same account in every client shares one memory.`,
         },
         {
           type: 'p',
