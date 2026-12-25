@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist.next/
+coverage/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.local
+.agentage/
+.kit/
+site/.next/
+site/out/
+site/next-env.d.ts
+*.tsbuildinfo

@@ -22,6 +22,7 @@ jobs:
     outputs:
       docs: ${{ steps.pick.outputs.docs }}
       components: ${{ steps.pick.outputs.components }}
+      diffractwd: ${{ steps.pick.outputs.diffractwd }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -42,6 +43,8 @@ jobs:
           echo "docs=$docs" | tee -a "$GITHUB_OUTPUT"
           if printf '%s' "$files" | grep -q '^extensions/components/' || printf '%s' "$files" | grep -q '^\.github/workflows/ci\.yml$'; then components=true; else components=false; fi
           echo "components=$components" | tee -a "$GITHUB_OUTPUT"
+          if grep -qE '^(extensions/diffractwd/|\.github/workflows/ci\.yml$)' <<<"$files"; then diffractwd=true; else diffractwd=false; fi
+          echo "diffractwd=$diffractwd" | tee -a "$GITHUB_OUTPUT"
 
   verify:
     name: Verify
@@ -334,6 +337,35 @@ jobs:
         if: failure() || cancelled()
         run: docker compose -f .agentage/compose.json logs --no-color --tail 80 || true
 
+  diffractwd-verify:
+    name: diffractwd verify and check
+    needs: changes
+    if: needs.changes.outputs.diffractwd == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extensions/diffractwd
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: extensions/diffractwd/**/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify (type-check, lint, format, build, tests of the part and of the site)
+        run: npm run verify
+
+      - name: Conformance (the kit's rules)
+        run: node_modules/.bin/agentage extension check
+
   versions:
     name: The agentage packages are on one version
     runs-on: ubuntu-latest
@@ -356,7 +388,7 @@ jobs:
   # The one required context: green when every job passed or was skipped.
   ci-required:
     name: ci-required
-    needs: [changes, verify, local, docs-verify, docs-local, components-verify, components-local, versions]
+    needs: [changes, verify, local, docs-verify, docs-local, components-verify, components-local, diffractwd-verify, versions]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
