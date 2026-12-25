@@ -23,7 +23,9 @@ ${writing}
 
 ## Pages
 
+- [Interests](${ORIGIN}/interests): about, background, and track record.
 - [Projects](${ORIGIN}/projects): open-source and side projects.
+- [Contacts](${ORIGIN}/contacts): ways to get in touch.
 
 ## Projects
 
