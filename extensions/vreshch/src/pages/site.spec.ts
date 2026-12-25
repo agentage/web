@@ -8,7 +8,14 @@ const watch = (page: Page): string[] => {
   return errors;
 };
 
-for (const path of ['/', '/projects', '/blog', '/blog/everything-is-code'])
+for (const path of [
+  '/',
+  '/interests',
+  '/projects',
+  '/blog',
+  '/contacts',
+  '/blog/everything-is-code',
+])
   test(`${path} loads with no console error and no broken image`, async ({ page }) => {
     const errors = watch(page);
     await page.goto(path, { waitUntil: 'networkidle' });

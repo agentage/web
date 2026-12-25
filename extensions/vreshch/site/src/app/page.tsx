@@ -82,6 +82,12 @@ export default async function HomePage() {
                 >
                   Read my writing
                 </Link>
+                <Link
+                  href="/contacts"
+                  className="inline-block rounded-full bg-surface px-8 py-3.5 text-sm font-medium text-heading transition-colors hover:bg-surface-alt dark:bg-dark-surface-alt dark:text-dark-text dark:hover:bg-dark-surface"
+                >
+                  Get in touch
+                </Link>
               </div>
             </div>
             <div className="flex-shrink-0">
@@ -171,6 +177,13 @@ export default async function HomePage() {
               </span>{' '}
               since 2021, previously EPAM and GlobalLogic; a Ph.D. before that.
             </p>
+            <Link
+              href="/interests"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover dark:text-dark-accent dark:hover:text-dark-accent-hover"
+            >
+              More about me
+              <span aria-hidden>&rarr;</span>
+            </Link>
           </Card>
         </div>
       </section>

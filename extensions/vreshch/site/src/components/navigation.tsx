@@ -8,8 +8,10 @@ import { ThemeToggle } from '@/components/theme-toggle';
 
 export const navItems = [
   { href: '/', label: 'Home' },
+  { href: '/interests', label: 'Interests' },
   { href: '/projects', label: 'Projects' },
   { href: '/blog', label: 'Blog' },
+  { href: '/contacts', label: 'Contacts' },
 ];
 
 export function Navigation() {
