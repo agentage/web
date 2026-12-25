@@ -12,7 +12,7 @@ import { clientLinksMd } from './clients.js';
 export const connectDoc: DocPage = {
   slug: 'connect',
   title: 'Connect any MCP client',
-  lede: 'One address for all your agentage MCP tools. Make a token in the MCPs app, or sign in with OAuth for Memory.',
+  lede: 'One address for all your agentage MCP tools. Make a token in the MCPs app, or sign in with OAuth.',
   keywords: [
     'connect MCP client',
     'add MCP server',
@@ -96,13 +96,13 @@ export const connectDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: `A client can also sign in by itself. Add the address with no token. The client registers itself (OAuth 2.1 with PKCE and dynamic client registration) and opens a browser to **${MCP_AUTH_ORIGIN}**. Approve access.`,
+          md: `A client can also sign in by itself. Add the address with no token. The client registers itself (OAuth 2.1 with PKCE and dynamic client registration) and opens a browser to **${MCP_AUTH_ORIGIN}**. Sign in there and allow the client on the consent page.`,
         },
         {
           type: 'callout',
           variant: 'info',
-          title: 'OAuth gives Memory only today',
-          md: 'A client that signs in with OAuth gets the Memory tools only. For the other sources, use a token.',
+          title: 'What a sign-in gets',
+          md: 'After you allow it, the client gets every source that is on and stays signed in. A client that asks only for Memory gets Memory.',
         },
       ],
     },

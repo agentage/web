@@ -69,7 +69,7 @@ Then run \`/mcp\` and complete the OAuth sign-in. A connector you add in [Claude
     nav: 'Claude',
     title: 'Claude (Desktop & claude.ai)',
     lede: 'Add Agentage Memory as a custom connector in Claude Desktop or claude.ai.',
-    setup: `**One-click:** [Add to Claude](${CLAUDE_ADD_URL}) - opens with the server prefilled; review, confirm, and sign in.
+    setup: `**One-click:** [Add to Claude](${CLAUDE_ADD_URL}) - opens with the server prefilled; review, confirm, and sign in when Claude asks. Allow it on the consent page.
 
 **Manual:** Settings → Connectors → Add custom connector, paste \`${ENDPOINT}\`.`,
   },
@@ -115,7 +115,7 @@ ${CURSOR_MCP_JSON}
     lede: 'Add Agentage Memory as a custom connector (paid plans, Developer Mode).',
     setup: `Open [Settings → Apps & Connectors](${CHATGPT_CONNECTORS_URL}) → Advanced settings → enable Developer Mode → Create (paid plans, not Free; ChatGPT has no one-click link, so add it by hand).
 
-Paste \`${ENDPOINT}\` and sign in when prompted.`,
+Paste \`${ENDPOINT}\`, sign in when ChatGPT asks, and allow it on the consent page.`,
   },
   {
     slug: 'grok',
@@ -152,7 +152,7 @@ export const clientDocs: DocPage[] = CLIENTS.map((c) => ({
         {
           type: 'callout',
           variant: 'info',
-          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits. An OAuth sign-in gives Memory only today; for your other sources, see [Connect a client](/docs/connect).`,
+          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits. After you allow an OAuth sign-in on the consent page, the client gets every source that is on. A client that asks only for Memory gets Memory. See [Connect a client](/docs/connect).`,
         },
       ],
     },
