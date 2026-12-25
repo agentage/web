@@ -16,12 +16,11 @@ export const MCP_LEGACY_NOTE = `The older addresses \`${endpoints.mcpMemory}\` a
 // environment - not derived from the landing site's FQDN).
 export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 
-// The page of the memory app that makes personal tokens for the REST API.
-export const CONNECT_URL = endpoints.connect;
+export const TOKENS_URL = `${MCPS_URL}?tab=tokens`;
 export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser; this gives Memory only today. For every source that is on, send a token from the [MCPs app](${MCPS_URL}) as a bearer header.`;
 
 export const REST_API_BASE_URL = endpoints.api;
-export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [connect page](${CONNECT_URL}). \`memory:read\` reads; \`memory:write\` reads and writes.`;
+export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [Tokens tab](${TOKENS_URL}) of the MCPs app. \`memory:read\` reads; \`memory:write\` reads and writes.`;
 
 /** The default limit of memories for one account (the `cap` setting of the Memory extension). */
 export const MEMORY_CAP = settings.cap;
@@ -71,13 +70,13 @@ export const LIMITATIONS: readonly string[] = [
   `An account holds up to ${MEMORY_CAP} memories; connect the same account in each client to share them. Data is stored in the EU and exportable anytime.`,
 ];
 
-export const CLAUDE_CODE_COMMAND = `claude mcp add --transport http agentage-memory ${MCP_ENDPOINT_URL}`;
+export const CLAUDE_CODE_COMMAND = `claude mcp add --transport http agentage ${MCP_ENDPOINT_URL}`;
 
 // Project-scoped .mcp.json variant (checked into the repo root). Same shape as
 // the generic MCP config; Claude Code accepts `type: http` here.
 export const CLAUDE_CODE_MCP_JSON = `{
   "mcpServers": {
-    "agentage-memory": {
+    "agentage": {
       "type": "http",
       "url": "${MCP_ENDPOINT_URL}"
     }
@@ -90,7 +89,7 @@ export const CHATGPT_CONNECTORS_URL = 'https://chatgpt.com/#settings/Connectors'
 
 export const VSCODE_MCP_JSON = `{
   "servers": {
-    "agentage-memory": {
+    "agentage": {
       "type": "http",
       "url": "${MCP_ENDPOINT_URL}"
     }
@@ -100,7 +99,7 @@ export const VSCODE_MCP_JSON = `{
 // Cursor's ~/.cursor/mcp.json - the mcpServers map, url only (no type needed).
 export const CURSOR_MCP_JSON = `{
   "mcpServers": {
-    "agentage-memory": {
+    "agentage": {
       "url": "${MCP_ENDPOINT_URL}"
     }
   }
@@ -109,16 +108,16 @@ export const CURSOR_MCP_JSON = `{
 // One-click "Add to <client>" deeplinks - prefill the server, then the user
 // confirms and signs in (one step shorter than the manual paste).
 export const CLAUDE_ADD_URL = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(
-  'Agentage Memory'
+  'agentage'
 )}&connectorUrl=${encodeURIComponent(MCP_ENDPOINT_URL)}`;
 
 export const VSCODE_ADD_URL = `vscode:mcp/install?${encodeURIComponent(
-  JSON.stringify({ name: 'agentage-memory', type: 'http', url: MCP_ENDPOINT_URL })
+  JSON.stringify({ name: 'agentage', type: 'http', url: MCP_ENDPOINT_URL })
 )}`;
 
 // Cursor encodes the server config as base64 JSON in its deeplink.
 const CURSOR_CONFIG_B64 = btoa(JSON.stringify({ url: MCP_ENDPOINT_URL }));
-export const CURSOR_ADD_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=agentage-memory&config=${CURSOR_CONFIG_B64}`;
+export const CURSOR_ADD_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=agentage&config=${CURSOR_CONFIG_B64}`;
 
 export const CLIENT_GUIDES: ReadonlyArray<{
   client: string;

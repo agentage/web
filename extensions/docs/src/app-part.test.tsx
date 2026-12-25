@@ -96,7 +96,7 @@ describe('the docs app', () => {
     act(() => root?.unmount());
     const client = await mount('claude-code');
     expect(client.el.querySelector('[role="tab"]')?.textContent).toBe('Command');
-    expect(client.el.textContent).toContain('claude mcp add --transport http agentage-memory');
+    expect(client.el.textContent).toContain('claude mcp add --transport http agentage https://');
   });
 
   it('an internal link navigates inside the shell; an external one opens a new tab', async () => {
@@ -151,6 +151,12 @@ describe('the docs app', () => {
     expect(open?.textContent).toContain('409 PENDING');
     expect(open?.querySelector('p code')?.textContent).toBe('memory_edit');
     expect(open?.textContent).not.toContain('`');
+  });
+
+  it('the REST page sends the reader to the Tokens tab of the MCPs app', async () => {
+    const { el } = await mount('rest-api');
+    const auth = [...el.querySelectorAll('a')].find((a) => a.textContent === 'Tokens tab');
+    expect(auth?.getAttribute('href')).toBe('https://platform.agentage.io/mcps?tab=tokens');
   });
 
   it('the connect page shows the exact live endpoint', async () => {

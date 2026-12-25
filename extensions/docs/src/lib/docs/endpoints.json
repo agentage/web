@@ -5,7 +5,6 @@
   "mcpAlias": "https://memory.agentage.io/mcp",
   "api": "https://platform.agentage.io/api/memory",
   "dashboard": "https://platform.agentage.io/memory",
-  "connect": "https://platform.agentage.io/memory/connect",
   "docs": "https://docs.agentage.io",
   "site": "https://agentage.io/llms.txt",
   "sitemap": "https://agentage.io/sitemap.xml"

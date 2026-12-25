@@ -47,7 +47,7 @@ export const connectDoc: DocPage = {
           steps: [
             {
               title: 'Open the MCPs app',
-              body: `Open [MCPs](${MCPS_URL}), sign in and go to the **Connect** tab.`,
+              body: `Open [MCPs](${MCPS_URL}?tab=connect), sign in and go to the **Connect** tab.`,
             },
             {
               title: 'Pick your client and make a token',

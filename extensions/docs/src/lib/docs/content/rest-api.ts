@@ -1,5 +1,5 @@
 import type { DocPage } from '../types.js';
-import { CONNECT_URL, MCP_AUTH_ORIGIN, MEMORY_CAP, REST_API_BASE_URL } from '../constants.js';
+import { MCP_AUTH_ORIGIN, MEMORY_CAP, REST_API_BASE_URL, TOKENS_URL } from '../constants.js';
 import { API_ENDPOINTS } from '../api-endpoints.js';
 
 // The REST reference: the routes come from the contract through api-endpoints.ts.
@@ -36,7 +36,7 @@ export const restApiDoc: DocPage = {
         {
           type: 'p',
           md: [
-            `- **Personal token** - for scripts. Sign in, open the [connect page](${CONNECT_URL}), make a token and copy it: it is shown once. It lives 1, 30, 90 or 365 days, and you can revoke it at any time.`,
+            `- **Personal token** - for scripts. Sign in, open the [Tokens tab](${TOKENS_URL}) of the MCPs app, make a token and copy it: it is shown once. It lives 1, 30, 90 or 365 days, and you can revoke it at any time.`,
             `- **OAuth 2.1 token** - for apps. It is the token an MCP client gets at sign-in (PKCE, sign-in at ${MCP_AUTH_ORIGIN}).`,
           ].join('\n'),
         },

@@ -1,11 +1,7 @@
 import { SITE_NAME, getDocsUrl, getSiteUrl } from '../../lib/site';
 import { getAllPosts } from '../../lib/blog';
-import { docMdUrl, docPages, docTools, docUrl, legacyNote } from '../../lib/docs';
-import {
-  MCP_AUTH_NOTE,
-  MCP_ENDPOINT_URL,
-  CLAUDE_CODE_COMMAND,
-} from '../../lib/mcp-docs';
+import { docMdUrl, docPages, docTools, docUrl, authNote, legacyNote } from '../../lib/docs';
+import { MCP_ENDPOINT_URL, CLAUDE_CODE_COMMAND } from '../../lib/mcp-docs';
 
 // llms.txt (https://llmstxt.org) - dynamic so the runtime SITE_FQDN is read per request.
 export const dynamic = 'force-static';
@@ -39,7 +35,7 @@ ${SITE_NAME} is the shared memory layer for AI tools. The canonical store is you
 
 - MCP endpoint: ${MCP_ENDPOINT_URL} (Streamable HTTP)
 - ${legacyNote()}
-- Auth: ${MCP_AUTH_NOTE}
+- Auth: ${authNote()}
 - Claude Code: \`${CLAUDE_CODE_COMMAND}\`
 - Other clients (Claude, ChatGPT, VS Code): add a custom connector pointing at the endpoint; see [Docs](${docUrl(DOCS, '')}).
 - Tools exposed once connected:

@@ -99,6 +99,10 @@ describe('the markdown outputs', () => {
     for (const p of PAGES) expect(full).toContain(`Source: ${docUrl('https://o', p.slug)}\n`);
   });
 
+  it('names the server of the one address agentage in every command and config', () => {
+    expect(fullMarkdown(PAGES)).not.toContain('agentage-memory');
+  });
+
   it('the compact summary has the connect guides, tools, examples and limits', () => {
     const md = docsMarkdown('https://o');
     for (const h of ['## Connect', '## MCP tools', '## Example prompts', '## REST API']) {

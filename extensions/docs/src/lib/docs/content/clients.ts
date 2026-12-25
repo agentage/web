@@ -85,7 +85,7 @@ Then run \`/mcp\` and complete the OAuth sign-in. A connector you add in [Claude
 \`\`\`json
 {
   "servers": {
-    "agentage-memory": {
+    "agentage": {
       "type": "http",
       "url": "${ENDPOINT}"
     }
