@@ -32,7 +32,7 @@ const CLIENTS: ClientDef[] = [
     slug: 'claude-code',
     nav: 'Claude Code',
     title: 'Claude Code',
-    lede: 'Add the memory server from the terminal, then sign in with OAuth.',
+    lede: 'Add the agentage server from the terminal, then sign in with OAuth.',
     setup: `Run:
 
 \`\`\`bash
@@ -77,7 +77,7 @@ Then run \`/mcp\` and complete the OAuth sign-in. A connector you add in [Claude
     slug: 'vs-code',
     nav: 'VS Code',
     title: 'VS Code',
-    lede: 'Install the memory server in VS Code with one click or a small config file.',
+    lede: 'Install the agentage server in VS Code with one click or a small config file.',
     setup: `**One-click:** [Install in VS Code](${VSCODE_ADD_URL})
 
 **Manual:** add the server to \`.vscode/mcp.json\` (or run the \`MCP: Add Server\` command):
@@ -99,7 +99,7 @@ VS Code opens the browser for the OAuth sign-in on first use.`,
     slug: 'cursor',
     nav: 'Cursor',
     title: 'Cursor',
-    lede: 'Add the memory server to Cursor with a deeplink or its MCP config.',
+    lede: 'Add the agentage server to Cursor with a deeplink or its MCP config.',
     setup: `**One-click:** [Add to Cursor](${CURSOR_ADD_URL}), then sign in when prompted.
 
 **Manual:** add the server to \`~/.cursor/mcp.json\`:

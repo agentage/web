@@ -10,6 +10,8 @@ export const MCP_ENDPOINT = MCP_ENDPOINT_URL.replace('https://', '');
 // The app that makes tokens and turns sources and tools on or off.
 export const MCPS_URL = endpoints.mcps;
 
+export const MCP_MEMORY_URL = endpoints.mcpMemory;
+export const MCP_ALIAS_URL = endpoints.mcpAlias;
 export const MCP_LEGACY_NOTE = `The older addresses \`${endpoints.mcpMemory}\` and \`${endpoints.mcpAlias}\` still work, for Memory only.`;
 
 // OAuth AS host the client opens on first connect (fixed service, same in every
@@ -20,7 +22,7 @@ export const TOKENS_URL = `${MCPS_URL}?tab=tokens`;
 export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser; this gives Memory only today. For every source that is on, send a token from the [MCPs app](${MCPS_URL}) as a bearer header.`;
 
 export const REST_API_BASE_URL = endpoints.api;
-export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [Tokens tab](${TOKENS_URL}) of the MCPs app. \`memory:read\` reads; \`memory:write\` reads and writes.`;
+export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [Tokens tab](${TOKENS_URL}) of the MCPs app. \`memory:read\` reads; \`memory:write\` reads and writes. On the Tokens tab, **read** gives the rights of \`memory:read\`, and **read and write** gives the rights of \`memory:write\`.`;
 
 /** The default limit of memories for one account (the `cap` setting of the Memory extension). */
 export const MEMORY_CAP = settings.cap;

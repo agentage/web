@@ -1,5 +1,11 @@
 import type { DocPage } from '../types.js';
-import { CONTACT_EMAIL, DASHBOARD_URL, MCP_ENDPOINT_URL, MCP_AUTH_ORIGIN } from '../constants.js';
+import {
+  CONTACT_EMAIL,
+  DASHBOARD_URL,
+  MCP_ENDPOINT_URL,
+  MCP_AUTH_ORIGIN,
+  MCPS_URL,
+} from '../constants.js';
 
 // Symptom-first troubleshooting. Deliberately generic: clients word their errors
 // differently, so this describes causes and checks, never invented messages.
@@ -40,6 +46,7 @@ export const troubleshootDoc: DocPage = {
             '- **Restart the client** after any change to its MCP config. This fixes most "the server is there but the tools are not" cases.',
             "- **Check the server is enabled** in the client's MCP server list, and that it reports a connected state rather than an error.",
             '- **Check the transport** - the server is HTTP, not a local command. A config with a `command` entry instead of a `url` will never connect.',
+            `- **A source or a tool is switched off** - look at the [Sources tab](${MCPS_URL}?tab=sources). A tool that is off is not in the list.`,
             '- **Agent mode** - some clients only expose tools to an agent or agent-mode chat, not to a plain chat.',
           ].join('\n'),
         },
