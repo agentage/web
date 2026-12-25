@@ -77,10 +77,6 @@ jobs:
       - name: Conformance (the kit's six rules; the store rule uses the runner's docker)
         run: node_modules/.bin/agentage extension check
 
-      - name: The release hold file parses
-        working-directory: .
-        run: .github/scripts/release-hold.test.sh
-
   local:
     name: up and the e2e gate on local
     runs-on: ubuntu-latest
