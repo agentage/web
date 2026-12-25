@@ -2,9 +2,6 @@
 export const MCP_ENDPOINT = 'platform.agentage.io/mcp';
 export const MCP_ENDPOINT_URL = `https://${MCP_ENDPOINT}`;
 
-// The older addresses are live and serve Memory only.
-export const MCP_LEGACY_NOTE = `The earlier addresses https://${MCP_ENDPOINT}/memory and https://memory.agentage.io/mcp still work, for Memory only.`;
-
 export const MCP_AUTH_NOTE =
   'OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser; this gives Memory only today. For every source that is on, send a token from the [MCPs app](https://platform.agentage.io/mcps) as a bearer header.';
 
