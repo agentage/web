@@ -4,6 +4,7 @@ import generated from '../generated/docs.json';
 export const docPages = () => generated.pages;
 export const docTools = () => generated.tools;
 export const legacyNote = () => generated.legacyNote;
+export const authNote = () => generated.authNote;
 
 export const getDocsMarkdown = (docsBase: string): string =>
   generated.markdown.replaceAll('__DOCS_ORIGIN__', docsBase);
