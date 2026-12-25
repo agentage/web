@@ -401,7 +401,7 @@ jobs:
         run: node_modules/.bin/agentage extension check
 
       - name: agentage extension up --docker (the release recipes, gateway)
-        run: node_modules/.bin/agentage extension up --docker
+        run: mkdir -p .agentage && cp secrets.example.json .agentage/secrets.json && node_modules/.bin/agentage extension up --docker
 
       - name: The site in a browser through the local gateway (src/**/*.spec.ts)
         run: npm run test:e2e

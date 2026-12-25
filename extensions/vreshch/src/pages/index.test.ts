@@ -33,9 +33,9 @@ const locs = [...text('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
 
 describe('the pages of vreshch.com', () => {
   it('has a page for each post and each sitemap entry', () => {
-    expect(slugs.length).toBeGreaterThanOrEqual(2);
+    expect(slugs.length).toBeGreaterThanOrEqual(13);
     for (const slug of slugs) expect(text(`/blog/${slug}`)).toContain('"@type":"BlogPosting"');
-    expect(locs.length).toBeGreaterThanOrEqual(9);
+    expect(locs.length).toBeGreaterThanOrEqual(49);
     for (const path of locs) expect(text(path)).toContain('<h1');
   });
 
@@ -61,7 +61,7 @@ describe('the pages of vreshch.com', () => {
   it('types the feed and lists the posts in it and in llms.txt', () => {
     const feed = site['/rss.xml'] as { type: string; body: string };
     expect(feed.type).toBe('application/rss+xml');
-    expect(feed.body.match(/<item>/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(feed.body.match(/<item>/g)?.length).toBeGreaterThanOrEqual(13);
     expect(text('/llms.txt')).toContain(`${SITE}/blog/everything-is-code`);
     expect(JSON.parse(text('/manifest.webmanifest'))).toMatchObject({ short_name: 'Vreshch' });
   });
@@ -73,19 +73,19 @@ describe('the files behind the pages', () => {
       ...named(/(\/_img\/[^"\s,]+\.webp)/g),
       ...named(/(?:src|href)="(\/[^"?#]+\.[a-z0-9]+)(?:\?[^"]*)?"/g),
     ];
-    expect(files.length).toBeGreaterThan(40);
+    expect(files.length).toBeGreaterThan(100);
     expect(files.filter((path) => site[path] === undefined)).toEqual([]);
   });
 
   it('links no page that does not exist', () => {
     const links = [...named(/href="(\/[^"?#.]*)"/g)];
-    expect(links.length).toBeGreaterThan(8);
+    expect(links.length).toBeGreaterThan(30);
     expect(links.filter((path) => site[path] === undefined)).toEqual([]);
   });
 
   it('has each share image', () => {
     const images = [...named(/property="og:image" content="https:\/\/vreshch\.com([^"]+)"/g)];
-    expect(images.length).toBeGreaterThan(1);
+    expect(images.length).toBeGreaterThan(10);
     expect(images.filter((path) => !existsSync(`site/public${path}`))).toEqual([]);
   });
 });
@@ -117,7 +117,7 @@ describe('the redirects', () => {
 
   it('follows the publicOrigin setting', () => {
     const local = Object.values(siteWith('http://localhost:4280')).filter(isRedirect);
-    expect(local.length).toBeGreaterThan(15);
+    expect(local.length).toBeGreaterThan(50);
     expect(local.every((e) => e.redirect.startsWith('http://localhost:4280/'))).toBe(true);
   });
 });

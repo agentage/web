@@ -21,16 +21,34 @@
   "agentage": {
     "id": "vreshch",
     "parts": {
-      "pages": true
+      "pages": true,
+      "api": true
     },
     "settings": {
       "publicOrigin": {
         "type": "string",
         "default": "https://vreshch.com",
         "description": "The public origin of the site, the target of its redirects"
+      },
+      "contactTo": {
+        "type": "string",
+        "default": "",
+        "description": "The receiver of the contact form; empty answers 503"
+      },
+      "contactFrom": {
+        "type": "string",
+        "default": "",
+        "description": "The From of the contact mail; empty answers 503"
       }
     },
-    "secrets": []
+    "secrets": [
+      {
+        "name": "resend",
+        "parts": [
+          "api"
+        ]
+      }
+    ]
   },
   "exports": {
     "./agentage-extension.json": "./dist/agentage-extension.json",
@@ -55,7 +73,8 @@
   },
   "dependencies": {
     "@agentage/extension": "0.30.14",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "zod": "^4.2.0"
   },
   "devDependencies": {
     "@agentage/cli": "0.83.13",
