@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import { MCP_ENDPOINT } from '../../lib/docs/constants.js';
 import { EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
 
 // The OAuth 2.1 connect flow for the MCP server: the client hits the resource
@@ -38,7 +39,7 @@ export function McpAuthFlow(): React.JSX.Element {
           MCP resource server
         </text>
         <text {...M} x="366" y="68" textAnchor="middle">
-          memory.agentage.io/mcp
+          {MCP_ENDPOINT}
         </text>
         <text {...S} x="366" y="86" textAnchor="middle">
           Streamable HTTP
