@@ -4,16 +4,21 @@
 import settings from './contracts/settings.json' with { type: 'json' };
 import endpoints from './endpoints.json' with { type: 'json' };
 
-export const MCP_ENDPOINT = 'memory.agentage.io/mcp';
 export const MCP_ENDPOINT_URL = endpoints.mcp;
+export const MCP_ENDPOINT = MCP_ENDPOINT_URL.replace('https://', '');
+
+// The app that makes tokens and turns sources and tools on or off.
+export const MCPS_URL = endpoints.mcps;
+
+export const MCP_LEGACY_NOTE = `The older addresses \`${endpoints.mcpMemory}\` and \`${endpoints.mcpAlias}\` still work, for Memory only.`;
 
 // OAuth AS host the client opens on first connect (fixed service, same in every
 // environment - not derived from the landing site's FQDN).
 export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 
-// The page of the memory app that makes personal tokens.
+// The page of the memory app that makes personal tokens for the REST API.
 export const CONNECT_URL = endpoints.connect;
-export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser. A client with no browser sign-in sends a personal token from the [connect page](${CONNECT_URL}) as a bearer header.`;
+export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser; this gives Memory only today. For every source that is on, send a token from the [MCPs app](${MCPS_URL}) as a bearer header.`;
 
 export const REST_API_BASE_URL = endpoints.api;
 export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [connect page](${CONNECT_URL}). \`memory:read\` reads; \`memory:write\` reads and writes.`;

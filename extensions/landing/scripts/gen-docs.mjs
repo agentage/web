@@ -16,7 +16,7 @@ const load = async (contents, resolveDir, plugins = []) => {
 };
 
 const site = await load(`export * from './mcp-docs.js';`, at('../site/src/lib'));
-// The endpoint of agentage.io is the landing's; the docs extension still names the alias.
+// The endpoint of agentage.io is the landing's, so both sites name one address.
 const endpoint = {
   name: 'endpoint',
   setup: (b) =>
@@ -26,7 +26,7 @@ const endpoint = {
     }),
 };
 const docs = await load(
-  `export { PAGES } from './registry.js'; export { docsMarkdown } from './markdown.js'; export { MCP_TOOLS } from './tool-contracts.js';`,
+  `export { PAGES } from './registry.js'; export { docsMarkdown } from './markdown.js'; export { MCP_TOOLS } from './tool-contracts.js'; export { MCP_LEGACY_NOTE } from './constants.js';`,
   at('../../docs/src/lib/docs'),
   [endpoint]
 );
@@ -34,9 +34,9 @@ const docs = await load(
 const pages = docs.PAGES.map(({ slug, title, lede }) => ({ slug, title, lede }));
 const markdown = docs
   .docsMarkdown(ORIGIN)
-  .replace('\n- Auth: ', `\n- ${site.MCP_LEGACY_NOTE}\n- Auth: `);
+  .replace('\n- Auth: ', `\n- ${docs.MCP_LEGACY_NOTE}\n- Auth: `);
 mkdirSync(at('../site/src/generated'), { recursive: true });
 writeFileSync(
   at('../site/src/generated/docs.json'),
-  `${JSON.stringify({ pages, tools: docs.MCP_TOOLS, markdown }, null, 2)}\n`
+  `${JSON.stringify({ pages, tools: docs.MCP_TOOLS, legacyNote: docs.MCP_LEGACY_NOTE, markdown }, null, 2)}\n`
 );

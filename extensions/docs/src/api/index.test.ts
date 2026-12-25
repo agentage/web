@@ -41,7 +41,7 @@ describe('the docs api', () => {
     const { res, body } = await get('/md/mcp-server');
     expect(res.headers.get('content-type')).toContain('text/markdown');
     expect(body).toMatch(/^# MCP server/);
-    expect(PAGES.filter((p) => p.slug !== '')).toHaveLength(12);
+    expect(PAGES.filter((p) => p.slug !== '')).toHaveLength(13);
   });
 
   it('an unknown page is 404', async () => {
@@ -55,11 +55,11 @@ describe('the docs api', () => {
     expect(body).toContain('Sitemap: https://agentage.io/sitemap.xml');
   });
 
-  it('serves the sitemap of the docs pages as xml, 13 addresses in the old host form', async () => {
+  it('serves the sitemap of the docs pages as xml, 14 addresses in the old host form', async () => {
     const { res, body } = await get('/sitemap.xml');
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('application/xml');
-    expect(body.match(/<loc>/g)).toHaveLength(13);
+    expect(body.match(/<loc>/g)).toHaveLength(14);
     expect(body).toContain('<loc>https://docs.agentage.io</loc>');
     expect(body).toContain('<loc>https://docs.agentage.io/mcp-server</loc>');
     expect(body).not.toContain('agentage.io/blog');

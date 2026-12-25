@@ -1,9 +1,8 @@
 import { SITE_NAME, getDocsUrl, getSiteUrl } from '../../lib/site';
 import { getAllPosts } from '../../lib/blog';
-import { docMdUrl, docPages, docTools, docUrl } from '../../lib/docs';
+import { docMdUrl, docPages, docTools, docUrl, legacyNote } from '../../lib/docs';
 import {
   MCP_AUTH_NOTE,
-  MCP_LEGACY_NOTE,
   MCP_ENDPOINT_URL,
   CLAUDE_CODE_COMMAND,
 } from '../../lib/mcp-docs';
@@ -39,7 +38,7 @@ ${SITE_NAME} is the shared memory layer for AI tools. The canonical store is you
 ## Connect
 
 - MCP endpoint: ${MCP_ENDPOINT_URL} (Streamable HTTP)
-- ${MCP_LEGACY_NOTE}
+- ${legacyNote()}
 - Auth: ${MCP_AUTH_NOTE}
 - Claude Code: \`${CLAUDE_CODE_COMMAND}\`
 - Other clients (Claude, ChatGPT, VS Code): add a custom connector pointing at the endpoint; see [Docs](${docUrl(DOCS, '')}).

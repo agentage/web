@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { REST_API_BASE_URL } from '../../lib/docs/constants.js';
+import { MCP_ENDPOINT, REST_API_BASE_URL } from '../../lib/docs/constants.js';
 import { Chip, EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
 
 // Horizontal flow - actors left, surfaces mid, memory panel right.
@@ -50,7 +50,7 @@ export function MemoryMap(): React.JSX.Element {
           MCP server
         </text>
         <text {...M} x="515" y="105" textAnchor="middle">
-          memory.agentage.io/mcp
+          {MCP_ENDPOINT}
         </text>
         <text {...S} x="515" y="122" textAnchor="middle">
           where your AIs connect

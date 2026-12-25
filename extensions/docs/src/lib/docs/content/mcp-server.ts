@@ -24,7 +24,7 @@ export const mcpServerDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Agentage Memory exposes a single MCP endpoint over **Streamable HTTP**:',
+          md: 'Agentage has one MCP endpoint over **Streamable HTTP**, for Memory and your other sources:',
         },
         {
           type: 'code',
@@ -35,7 +35,7 @@ export const mcpServerDoc: DocPage = {
           type: 'callout',
           variant: 'info',
           title: 'Auth: OAuth 2.1, or a personal token',
-          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. A client that cannot open a browser uses a [personal token](/docs/connect). The same account in every client shares one memory.',
+          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](/docs/mcps) gives every source that is on. The same account in every client shares one memory.',
         },
         {
           type: 'p',
@@ -63,7 +63,7 @@ export const mcpServerDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Once connected, every client gets the same six memory operations. Click a tool to expand its contract - arguments, an example call, and the JSON it returns (also at the [MCP tools reference](/docs/mcp-tools)):',
+          md: 'Memory gives every client the same six operations. Other sources add their own tools, see [MCPs](/docs/mcps). Click a tool to expand its contract - arguments, an example call, and the JSON it returns (also at the [MCP tools reference](/docs/mcp-tools)):',
         },
         {
           type: 'tools',

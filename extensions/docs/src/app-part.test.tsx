@@ -155,6 +155,6 @@ describe('the docs app', () => {
 
   it('the connect page shows the exact live endpoint', async () => {
     const { el } = await mount('connect');
-    expect(el.textContent).toContain('https://memory.agentage.io/mcp');
+    expect(el.textContent).toContain('https://platform.agentage.io/mcp');
   });
 });

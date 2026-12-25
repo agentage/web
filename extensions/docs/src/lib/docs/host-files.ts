@@ -68,7 +68,7 @@ Disallow: /dashboard/
 Sitemap: ${endpoints.sitemap}
 `;
 
-/** The docs sitemap: the 13 docs pages in the platform form. The site pages and the blog
+/** The docs sitemap: the 14 docs pages in the platform form. The site pages and the blog
  * entries of the live file belong to the root extension. No lastmod: the live file stamps
  * it per request, and a static mirror must not carry a false last-modified. */
 export const sitemapXml = (pages: DocPage[]): string => {

@@ -3,6 +3,7 @@ import generated from '../generated/docs.json';
 // The docs text comes from extensions/docs at build time (scripts/gen-docs.mjs).
 export const docPages = () => generated.pages;
 export const docTools = () => generated.tools;
+export const legacyNote = () => generated.legacyNote;
 
 export const getDocsMarkdown = (docsBase: string): string =>
   generated.markdown.replaceAll('__DOCS_ORIGIN__', docsBase);
