@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { test } from './test-browser.js';
 
 const API = '/api/vreshch/contact';
 const THANKS = 'Thanks - your message is on its way.';
