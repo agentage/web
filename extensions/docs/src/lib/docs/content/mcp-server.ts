@@ -35,7 +35,7 @@ export const mcpServerDoc: DocPage = {
           type: 'callout',
           variant: 'info',
           title: 'Auth: OAuth 2.1, or a personal token',
-          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](/docs/connect) gives every source that is on. The same account in every client shares one memory.',
+          md: 'Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. OAuth gives Memory only today. A token from the [MCPs app](/docs/mcps) gives every source that is on. The same account in every client shares one memory.',
         },
         {
           type: 'p',
