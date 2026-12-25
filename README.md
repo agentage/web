@@ -10,8 +10,9 @@ The public sites of agentage and of its owner. Each one is an extension in its o
 | [docs.agentage.io](https://docs.agentage.io)             | `extensions/docs/`       | `docs@<version>`        | the documentation of Agentage Memory: MCP tools and REST API |
 | [components.agentage.io](https://components.agentage.io) | `extensions/components/` | `components@<version>`  | the catalog of the shared UI components                      |
 | [diffractwd.com](https://diffractwd.com)                 | `extensions/diffractwd/` | `diffractwd@<version>`  | the site of the DiffractWD software                          |
+| [vreshch.com](https://vreshch.com)                       | `extensions/vreshch/`    | `vreshch@<version>`     | the personal site and blog of the owner                      |
 
-The packages are private and never go to npm. The folders `docs`, `components` and `diffractwd` have their own README. The rest of this page is about `extensions/landing/`.
+The packages are private and never go to npm. The folders `docs`, `components`, `diffractwd` and `vreshch` have their own README. The rest of this page is about `extensions/landing/`.
 
 ## Quick start
 
