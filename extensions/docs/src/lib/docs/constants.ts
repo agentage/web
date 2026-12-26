@@ -19,7 +19,7 @@ export const MCP_LEGACY_NOTE = `The older addresses \`${endpoints.mcpMemory}\` a
 export const MCP_AUTH_ORIGIN = 'auth.agentage.io';
 
 export const TOKENS_URL = `${MCPS_URL}?tab=tokens`;
-export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser and allow the client on the consent page; it then gets every source that is on. A client that asks only for Memory gets Memory. You can also send a token from the [MCPs app](${MCPS_URL}) as a bearer header.`;
+export const MCP_AUTH_NOTE = `OAuth 2.1 with PKCE and dynamic client registration - sign in once in the browser and allow the client on the consent page; it then gets every source that is on, but no connector. A client that asks only for Memory gets Memory. You can also send a token from the [MCPs app](${MCPS_URL}) as a bearer header.`;
 
 export const REST_API_BASE_URL = endpoints.api;
 export const REST_AUTH_NOTE = `a bearer token - the OAuth token of an MCP client, or a personal token that you make on the [Tokens tab](${TOKENS_URL}) of the MCPs app. \`memory:read\` reads; \`memory:write\` reads and writes. On the Tokens tab, **read** gives the rights of \`memory:read\`, and **read and write** gives the rights of \`memory:write\`.`;

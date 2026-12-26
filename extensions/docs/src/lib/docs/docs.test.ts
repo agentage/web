@@ -8,6 +8,7 @@ const LIVE_SLUGS = [
   '',
   'mcp-server',
   'mcps',
+  'connectors',
   'connect',
   'claude-code',
   'claude',
@@ -22,9 +23,9 @@ const LIVE_SLUGS = [
 ];
 
 describe('the page registry', () => {
-  it('holds the 14 pages in the live order, each slug once', () => {
+  it('holds the 15 pages in the live order, each slug once', () => {
     expect(PAGES.map((p) => p.slug)).toEqual(LIVE_SLUGS);
-    expect(new Set(LIVE_SLUGS).size).toBe(14);
+    expect(new Set(LIVE_SLUGS).size).toBe(15);
   });
 
   it('every page has a title, a lede and sections with unique ids', () => {
@@ -44,7 +45,12 @@ describe('the page registry', () => {
 describe('the navigation', () => {
   it('has the groups of the live sidebar and no coming-soon group', () => {
     expect(DOC_NAV.map((g) => g.title)).toEqual(['Get started', 'Memory', 'Resources']);
-    expect(DOC_NAV[0]?.items.map((i) => i.label)).toEqual(['Overview', 'MCP server', 'MCPs']);
+    expect(DOC_NAV[0]?.items.map((i) => i.label)).toEqual([
+      'Overview',
+      'MCP server',
+      'MCPs',
+      'Connectors',
+    ]);
     expect(DOC_NAV[2]?.items.map((i) => i.label)).toEqual(['Troubleshoot']);
   });
 

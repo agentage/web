@@ -1,6 +1,7 @@
 import type { DocPage } from './types.js';
 import { clientDocs } from './content/clients.js';
 import { connectDoc } from './content/connect.js';
+import { connectorsDoc } from './content/connectors.js';
 import { mcpServerDoc } from './content/mcp-server.js';
 import { mcpsDoc } from './content/mcps.js';
 import { mcpToolsDoc } from './content/mcp-tools.js';
@@ -14,6 +15,7 @@ export const PAGES: DocPage[] = [
   overviewDoc,
   mcpServerDoc,
   mcpsDoc,
+  connectorsDoc,
   connectDoc,
   ...clientDocs,
   promptExamplesDoc,

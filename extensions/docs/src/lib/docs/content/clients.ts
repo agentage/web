@@ -152,7 +152,7 @@ export const clientDocs: DocPage[] = CLIENTS.map((c) => ({
         {
           type: 'callout',
           variant: 'info',
-          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits. After you allow an OAuth sign-in on the consent page, the client gets every source that is on. A client that asks only for Memory gets Memory. See [Connect a client](/docs/connect).`,
+          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits. After you allow an OAuth sign-in on the consent page, the client gets every source that is on, but no [connector](/docs/connectors). A client that asks only for Memory gets Memory. See [Connect a client](/docs/connect).`,
         },
       ],
     },
