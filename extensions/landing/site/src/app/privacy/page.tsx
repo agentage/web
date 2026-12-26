@@ -112,6 +112,14 @@ export default function PrivacyPage() {
             rel="noopener noreferrer"
           >
             Upstash privacy policy
+          </a>{' '}
+          and the{' '}
+          <a
+            href="https://upstash.com/trust/context7addendum.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Context7 addendum
           </a>
           .
         </li>
