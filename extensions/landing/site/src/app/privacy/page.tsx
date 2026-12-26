@@ -119,7 +119,7 @@ export default function PrivacyPage() {
       <p>
         We store your key encrypted and never show it again. We delete it when you remove the
         connector. When your account is deleted, we remove it from our store with your other data.
-        Backups can hold the encrypted key for up to about 7 months. We keep a record of each tool
+        Backups can hold the encrypted key until they age out. We keep a record of each tool
         call: who made it, which tool, how it ended, when, how long it took and how large it was.
         This record does not hold your key, the arguments or the answer.
       </p>
