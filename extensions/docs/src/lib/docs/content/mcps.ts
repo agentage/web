@@ -47,11 +47,19 @@ export const mcpsDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: `The [Tokens tab](${TOKENS_URL}) lists your tokens. For a new token you choose the access (read, or read and write), how long it lives and which sources it shows. A token never gets more than your account has. You can revoke a token at any time.`,
+          md: `The [Tokens tab](${TOKENS_URL}) lists your tokens. For a new token you choose the access (read, or read and write), how long it lives and which sources it opens. A token never gets more than your account has. You can revoke a token at any time.`,
         },
         {
           type: 'p',
-          md: `The sources of a token decide what it shows at \`${MCP_ENDPOINT_URL}\`. They are not an access limit: the same token still opens Memory at \`${MCP_MEMORY_URL}\` and on the [REST API](/docs/rest-api). To remove the right to write, use a read-only token. To stop a token fully, revoke it.`,
+          md: `The sources of a new token from the MCPs app are a hard limit. A token with picked sources opens only those, at \`${MCP_ENDPOINT_URL}\`, at \`${MCP_MEMORY_URL}\`, at \`${MCP_ALIAS_URL}\` and on the [REST API](/docs/rest-api). A token for All sources opens every source that your account can open, also a source added later.`,
+        },
+        {
+          type: 'p',
+          md: 'Pick sources in the MCPs app in a browser. The desktop app and a cli sign-in can make a token for all sources only.',
+        },
+        {
+          type: 'p',
+          md: 'An older token with picked sources shows "Limited by the view only. Make a new token for a hard limit." Its pick only hides tools at the one address. Revoke it and make a new one. To remove the right to write, use a read-only token. To stop a token fully, revoke it.',
         },
       ],
     },
