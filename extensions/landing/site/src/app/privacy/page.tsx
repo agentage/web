@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="29 May 2026">
+    <LegalShell title="Privacy Policy" updated="26 December 2026">
       <p>
         Agentage Memory is the shared memory layer for your AI tools. This policy explains what we
         collect, why, where it lives, and the control you keep over it. Our guiding principle is
@@ -76,6 +76,53 @@ export default function PrivacyPage() {
           <strong>Google (US)</strong> - Google Analytics, to measure marketing-site usage.
         </li>
       </ul>
+
+      <h2>Connectors</h2>
+      <p>
+        A connector is an MCP server of another company that you add with your own key. The first
+        two are Firecrawl and Context7. A connector works only after an admin turns it on and you
+        add it.
+      </p>
+      <p>
+        When your AI client calls a tool of a connector, we send the arguments of that call to the
+        service that you chose, with your key. The call is under the terms and the privacy policy of
+        that service, and the service can process it outside the EU. Your AI client writes the
+        arguments, so they can hold text from your memory or your chat. We do not send your memory
+        or other data to the service by itself. When you test a key, we make one real call with a
+        fixed sample query.
+      </p>
+      <ul>
+        <li>
+          <strong>Firecrawl</strong> - web search and web pages. Each call also sends the goal of the
+          task in one sentence. Firecrawl says that it uses it to improve its results.{' '}
+          <a
+            href="https://www.firecrawl.dev/privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Firecrawl privacy policy
+          </a>
+          .
+        </li>
+        <li>
+          <strong>Context7</strong> - documentation of software libraries, a service of Upstash.{' '}
+          <a
+            href="https://upstash.com/trust/privacy.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Upstash privacy policy
+          </a>
+          .
+        </li>
+      </ul>
+      <p>
+        We store your key encrypted and never show it again. We delete it when you remove the
+        connector. When your account is deleted, we remove it from our store with your other data.
+        Backups can hold the encrypted key for up to about 7 months. We keep a record of each tool
+        call: who made it, which tool, how it ended, when, how long it took and how large it was.
+        This record does not hold your key, the arguments or the answer.
+      </p>
 
       <h2>Google API Services</h2>
       <p>
