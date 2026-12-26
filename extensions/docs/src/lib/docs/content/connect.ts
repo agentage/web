@@ -33,7 +33,7 @@ export const connectDoc: DocPage = {
         { type: 'code', language: 'text', code: ENDPOINT },
         {
           type: 'p',
-          md: `One token gives your client the tools of every source that is on for you. Today the sources are **Memory** and **Market**. The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
+          md: `A token for All sources gives your client the tools of every source that is on for you. A token with picked sources opens only those. Today the sources are **Memory** and **Market**. The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
         },
         { type: 'p', md: MCP_LEGACY_NOTE },
       ],
