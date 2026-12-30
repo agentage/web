@@ -12,8 +12,8 @@ export const TABS: PageLink[] = [
   { title: 'Getting started', path: 'install' },
 ];
 
-// The internal review category is not listed: its pages stay out of the manifest.
-export const HIDDEN = new Set(['review']);
+// Categories that stay out of the manifest, by slug.
+export const HIDDEN = new Set<string>();
 
 const GUIDES: NavSection = {
   title: 'Guides',

@@ -387,6 +387,10 @@
               "path": "display/time-chart"
             },
             {
+              "title": "Graph3D",
+              "path": "display/graph-3d"
+            },
+            {
               "title": "LatencyRange",
               "path": "display/latency-range"
             },
