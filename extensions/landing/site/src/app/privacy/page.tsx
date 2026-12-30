@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="26 December 2026">
+    <LegalShell title="Privacy Policy" updated="30 December 2026">
       <p>
         Agentage Memory is the shared memory layer for your AI tools. This policy explains what we
         collect, why, where it lives, and the control you keep over it. Our guiding principle is
