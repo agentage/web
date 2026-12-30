@@ -114,7 +114,7 @@ export const connectorsDoc: DocPage = {
           md: [
             '- A token for **All sources** gets the tools of a connector as soon as you add it. This is also true for a token that you made before. A read-only token can call these tools too, and a call can cost credits.',
             '- A token with picked sources opens only those.',
-            '- An older token with picked sources shows "Limited by the view only. Make a new token for a hard limit." in the Tokens tab. Replace it: for Memory and Market, its pick only hides tools.',
+            '- An older token with picked sources shows "Limited by the view only. Make a new token for a hard limit." in the Tokens tab. Replace it: for Memory and Market, its pick only hides tools. It can call the tools of a connector only if that connector is in its pick.',
           ].join('\n'),
         },
       ],
