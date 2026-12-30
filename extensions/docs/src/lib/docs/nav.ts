@@ -18,6 +18,7 @@ export const DOC_NAV: DocNavGroup[] = [
       { label: 'Overview', slug: '' },
       { label: 'MCP server', slug: 'mcp-server' },
       { label: 'MCPs', slug: 'mcps' },
+      { label: 'Connectors', slug: 'connectors' },
     ],
   },
   {

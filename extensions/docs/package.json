@@ -46,6 +46,10 @@
             {
               "title": "MCPs",
               "path": "mcps"
+            },
+            {
+              "title": "Connectors",
+              "path": "connectors"
             }
           ]
         },

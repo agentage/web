@@ -33,7 +33,7 @@ export const connectDoc: DocPage = {
         { type: 'code', language: 'text', code: ENDPOINT },
         {
           type: 'p',
-          md: `A token for All sources gives your client the tools of every source that is on for you. A token with picked sources opens only those. Today the sources are **Memory** and **Market**. The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
+          md: `A token for All sources gives your client the tools of every source that is on for you. A token with picked sources opens only those. Today the sources are **Memory** and **Market**, and you can add [connectors](/docs/connectors). The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
         },
         { type: 'p', md: MCP_LEGACY_NOTE },
       ],
@@ -102,7 +102,7 @@ export const connectDoc: DocPage = {
           type: 'callout',
           variant: 'info',
           title: 'What a sign-in gets',
-          md: 'After you allow it, the client gets every source that is on and stays signed in. A client that asks only for Memory gets Memory.',
+          md: 'After you allow it, the client gets every source that is on, but no [connector](/docs/connectors), and stays signed in. A client that asks only for Memory gets Memory.',
         },
       ],
     },

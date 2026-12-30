@@ -19,7 +19,7 @@ export const mcpsDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: `A source is a set of tools behind the one address. Today the sources are **Memory** (the \`memory_*\` tools) and **Market** (the \`market_*\` tools). Open the [MCPs app](${MCPS_URL}) to see yours.`,
+          md: `A source is a set of tools behind the one address. Today the sources are **Memory** (the \`memory_*\` tools) and **Market** (the \`market_*\` tools). You can also add [connectors](/docs/connectors): MCP servers of other companies, used with your own key. Open the [MCPs app](${MCPS_URL}) to see yours.`,
         },
       ],
     },
@@ -33,7 +33,7 @@ export const mcpsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: `A switch acts only for a client at \`${MCP_ENDPOINT_URL}\` that uses a token made in the MCPs app. There, a call to a tool that is off fails. A switch does not act at \`${MCP_MEMORY_URL}\` or \`${MCP_ALIAS_URL}\`. It also does not act for a token or an OAuth sign-in that has only memory rights. In these cases, every memory tool that the rights allow still runs.`,
+          md: `A switch acts only for a client at \`${MCP_ENDPOINT_URL}\` that uses a token made in the MCPs app. There, a call to a tool that is off fails. A switch does not act at \`${MCP_MEMORY_URL}\` or \`${MCP_ALIAS_URL}\`. It also does not act for a token or an OAuth sign-in that has only memory rights. In these cases, every memory tool that the rights allow still runs. The switch of a [connector](/docs/connectors) acts on each call.`,
         },
         {
           type: 'p',
@@ -51,7 +51,7 @@ export const mcpsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: `The sources of a new token from the MCPs app are a hard limit. A token with picked sources opens only those, at \`${MCP_ENDPOINT_URL}\`, at \`${MCP_MEMORY_URL}\`, at \`${MCP_ALIAS_URL}\` and on the [REST API](/docs/rest-api). A token for All sources opens every source that your account can open, also a source added later.`,
+          md: `The sources of a new token from the MCPs app are a hard limit. A token with picked sources opens only those, at \`${MCP_ENDPOINT_URL}\`, at \`${MCP_MEMORY_URL}\`, at \`${MCP_ALIAS_URL}\` and on the [REST API](/docs/rest-api). A token for All sources opens every source that your account can open, also a [connector](/docs/connectors) that you add later.`,
         },
         {
           type: 'p',
@@ -59,7 +59,7 @@ export const mcpsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: 'An older token with picked sources shows "Limited by the view only. Make a new token for a hard limit." Its pick only hides tools at the one address. Revoke it and make a new one. To remove the right to write, use a read-only token. To stop a token fully, revoke it.',
+          md: 'An older token with picked sources shows "Limited by the view only. Make a new token for a hard limit." For Memory and Market, its pick only hides tools at the one address. Revoke it and make a new one. To remove the right to write, use a read-only token. To stop a token fully, revoke it.',
         },
       ],
     },
