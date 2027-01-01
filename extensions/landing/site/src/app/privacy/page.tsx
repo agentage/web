@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="30 December 2026">
+    <LegalShell title="Privacy Policy" updated="1 January 2027">
       <p>
         Agentage Memory is the shared memory layer for your AI tools. This policy explains what we
         collect, why, where it lives, and the control you keep over it. Our guiding principle is
@@ -130,6 +130,36 @@ export default function PrivacyPage() {
         Backups can hold the encrypted key until they age out. We keep a record of each tool
         call: who made it, which tool, how it ended, when, how long it took and how large it was.
         This record does not hold your key, the arguments or the answer.
+      </p>
+
+      <h2>Custom servers</h2>
+      <p>
+        A custom server is an MCP server that you add by its address. It works only on a host where
+        an admin turned it on. We did not review it. Its tools and texts can change at any time. Add
+        only servers that you trust.
+      </p>
+      <p>
+        We store the name and the address of the server, your key in encrypted form, the names of its
+        tools, the result of the last test, your on/off switch, whether an admin added it, and the
+        times when you saved and tested it.
+      </p>
+      <p>
+        When your AI client calls the server, we pass the request on to the address that you gave,
+        with your key, and pass the answer back. We do not store the requests or the answers. Your AI
+        client writes the requests, so they can hold text from your memory or your chat. The operator
+        of the server gets them and handles them under its own terms, possibly outside the EU. We do
+        not send your agentage token to the server. When you test a server, we connect to it with
+        your key and read the list of its tools.
+      </p>
+      <p>
+        For each call we log your user id, the token id, the id of the server, the host name of its
+        address, the method, the result, the time, the duration and the size of the data. This log
+        does not hold your key, a tool argument, an answer or the full address.
+      </p>
+      <p>
+        To delete a custom server, remove it in the MCPs app. We then delete its name, address, key
+        and tool names. A token that had this server picked keeps only its random id. Lines in the
+        log stay. Backups can hold the deleted data, with the key encrypted, until they age out.
       </p>
 
       <h2>Google API Services</h2>

@@ -10,6 +10,7 @@ export const MCP_ENDPOINT = MCP_ENDPOINT_URL.replace('https://', '');
 // The app that makes tokens and turns sources and tools on or off.
 export const MCPS_URL = endpoints.mcps;
 
+export const MCP_CUSTOM_URL = endpoints.mcpCustom;
 export const MCP_MEMORY_URL = endpoints.mcpMemory;
 export const MCP_ALIAS_URL = endpoints.mcpAlias;
 export const MCP_LEGACY_NOTE = `The older addresses \`${endpoints.mcpMemory}\` and \`${endpoints.mcpAlias}\` still work, for Memory only.`;
