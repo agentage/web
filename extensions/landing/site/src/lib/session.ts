@@ -43,12 +43,15 @@ export function sessionFrom(body: unknown): SessionResponse | null {
 
 export const displayName = (user: SessionUser): string => user.name || user.email || user.id;
 
-// Replaces `next` so the AS returns the visitor to the open page, not the site root.
-export function signInHref(base: string, here?: string): string {
-  if (!here) return base;
-  const url = new URL(base, here);
-  url.searchParams.set('next', here);
-  return url.href;
+// Stands in for the origin of a relative base (the local app host), which must stay relative.
+const RELATIVE = 'http://relative.invalid';
+
+// Replaces `next` so the AS returns the visitor to the return address, not the site root.
+export function signInHref(base: string, returnTo?: string): string {
+  if (!returnTo) return base;
+  const url = new URL(base, RELATIVE);
+  url.searchParams.set('next', returnTo);
+  return url.origin === RELATIVE ? `${url.pathname}${url.search}` : url.href;
 }
 
 // The MCP catalog favorites page lives on the sibling catalog host under /mcp.

@@ -179,7 +179,7 @@ const { signedOutSession, sessionFrom, signInHref, sameOriginPath, displayName }
   SESSION
 )) as {
   sessionFrom: (body: unknown) => Session | null;
-  signInHref: (base: string, here?: string) => string;
+  signInHref: (base: string, returnTo?: string) => string;
   sameOriginPath: (value: unknown) => string | undefined;
   displayName: (user: { id: string; email?: string; name?: string }) => string;
   signedOutSession: (get: typeof fetch) => Promise<Session>;
@@ -239,11 +239,26 @@ describe('the account menu with the app host session', () => {
     expect(displayName({ id: 'u1' })).toBe('u1');
   });
 
-  it('replaces next with the open page', () => {
-    const here = 'https://example.test/blog?a=1#b';
-    const url = new URL(signInHref(signIn, here));
-    expect(url.searchParams.getAll('next')).toEqual([here]);
+  const dashboard = 'https://platform.agentage.io/memory';
+
+  it('replaces the next of the host answer with the dashboard address', () => {
+    const url = new URL(signInHref(sessionFrom({ signIn, user: null })!.signInUrl, dashboard));
+    expect(url.origin + url.pathname).toBe('https://auth.example.test/sign-in');
+    expect(url.searchParams.getAll('next')).toEqual([dashboard]);
     expect(signInHref(signIn)).toBe(signIn);
+  });
+
+  it('adds the dashboard address as next to the discovery fallback', async () => {
+    const { signInUrl } = await signedOutSession(answering(404, {}) as typeof fetch);
+    const url = new URL(signInHref(signInUrl, dashboard));
+    expect(url.origin + url.pathname).toBe('https://auth.agentage.io/sign-in');
+    expect(url.searchParams.getAll('next')).toEqual([dashboard]);
+  });
+
+  it('keeps the relative sign-in of a local app host on its own origin', () => {
+    expect(signInHref('/shell/sign-in', dashboard)).toBe(
+      `/shell/sign-in?next=${encodeURIComponent(dashboard)}`
+    );
   });
 
   it('accepts only a same-origin sign-out path', () => {
