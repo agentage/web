@@ -172,11 +172,11 @@ export const connectorsDoc: DocPage = {
           steps: [
             {
               title: 'Add the server',
-              body: `In the [MCPs app](${MCPS_URL}), open the **Custom** tab and click **Add server**. Enter a name, the address of the server and its key, if it needs one. The test reads the list of tools. It does not prove that the key works for each call.`,
+              body: `In the [MCPs app](${MCPS_URL}), open the **Custom** tab and click **Add server**. Enter a name, the address of the server and its key, if it needs one. Then click **Save and test**. The test reads the list of tools. It does not prove that the key works for each call.`,
             },
             {
               title: 'Make a token',
-              body: `On the [Tokens tab](${TOKENS_URL}), make a token with **Read and write**, for **All sources** or with this server picked.`,
+              body: `On the [Tokens tab](${TOKENS_URL}), click **New token**. Pick **Read and write**, and **All sources** or this server.`,
             },
             {
               title: 'Add one entry to your client',
@@ -251,7 +251,7 @@ export const connectorsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: 'Custom servers have their own setting: off, admins only or all users. It is off until you change it. When it is off, no custom server answers. Each user can still see and remove their own servers.',
+          md: 'Custom servers have their own setting, **Who can add servers**: **Off**, **Admins** or **All users**. It is off until you change it. When it is off, no custom server answers. Each user can still see and remove their own servers.',
         },
       ],
     },
