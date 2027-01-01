@@ -1,13 +1,15 @@
 import type { DocPage } from '../types.js';
-import { MCPS_URL, MCP_ENDPOINT_URL, TOKENS_URL } from '../constants.js';
+import { MCPS_URL, MCP_CUSTOM_URL, MCP_ENDPOINT_URL, TOKENS_URL } from '../constants.js';
 
 const SOURCES_URL = `${MCPS_URL}?tab=sources`;
+const CUSTOM_ADDRESS = `${MCP_CUSTOM_URL}/{name}/mcp`;
+const CUSTOM_EXAMPLE = `claude mcp add --transport http --scope user my-server ${MCP_CUSTOM_URL}/my-server/mcp --header "Authorization: Bearer <your token>"`;
 
 export const connectorsDoc: DocPage = {
   slug: 'connectors',
   title: 'Connectors',
   lede: 'MCP servers of other companies at your one MCP address, used with your own key.',
-  keywords: ['MCP connectors', 'Firecrawl MCP', 'Context7 MCP', 'own API key'],
+  keywords: ['MCP connectors', 'Firecrawl MCP', 'Context7 MCP', 'custom MCP server', 'own API key'],
   sections: [
     {
       id: 'what',
@@ -15,7 +17,7 @@ export const connectorsDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'A connector is an MCP server of another company. agentage offers only the connectors on its reviewed list. You use a connector with your own key, so each call counts on your account at that service and is under its terms.',
+          md: 'A connector is an MCP server of another company. agentage offers only the connectors on its reviewed list. You use a connector with your own key, so each call counts on your account at that service and is under its terms. To use a server that is not on the list, see **Custom servers** below.',
         },
         {
           type: 'p',
@@ -143,6 +145,99 @@ export const connectorsDoc: DocPage = {
       ],
     },
     {
+      id: 'custom',
+      title: 'Custom servers',
+      blocks: [
+        {
+          type: 'p',
+          md: 'A custom server is an MCP server that you add by its address. agentage gives you an own address for it and passes the requests of your client on to the server. Your client sees the real tools of the server. This works only on a host where an admin turned it on, for admins only or for all users.',
+        },
+        {
+          type: 'callout',
+          variant: 'warning',
+          title: 'Add only servers that you trust',
+          md: [
+            'agentage did not review your custom server. Its tools and texts can change at any time. Add only servers that you trust.',
+            'The server sees everything that your AI sends to it. Its texts can try to steer your AI. Your AI can read your notes with one entry and send them to this server with another.',
+          ].join('\n\n'),
+        },
+      ],
+    },
+    {
+      id: 'custom-add',
+      title: 'Add a custom server',
+      blocks: [
+        {
+          type: 'steps',
+          steps: [
+            {
+              title: 'Add the server',
+              body: `In the [MCPs app](${MCPS_URL}), open the **Custom** tab and click **Add server**. Enter a name, the address of the server and its key, if it needs one. Then click **Save and test**. The test reads the list of tools. It does not prove that the key works for each call.`,
+            },
+            {
+              title: 'Make a token',
+              body: `On the [Tokens tab](${TOKENS_URL}), click **New token**. Pick **Read and write**, and **All sources** or this server.`,
+            },
+            {
+              title: 'Add one entry to your client',
+              body: `Each custom server has its own address, \`${CUSTOM_ADDRESS}\`, and needs its own entry in your client. Send the token as a Bearer header. For example, in Claude Code:`,
+              code: CUSTOM_EXAMPLE,
+              language: 'bash',
+            },
+          ],
+        },
+        {
+          type: 'p',
+          md: `A sign-in does not work at this address, and a read-only token is refused. The tools of a custom server do not show at \`${MCP_ENDPOINT_URL}\`.`,
+        },
+      ],
+    },
+    {
+      id: 'custom-limits',
+      title: 'Limits of custom servers',
+      blocks: [
+        {
+          type: 'p',
+          md: [
+            '- The address must use https, a public domain name (not an IP address) and port 443. It can have no user name, no `?` part and no `#` part. An address of agentage itself is refused.',
+            '- The server must need no key, or take its key as a Bearer token. A server that needs an OAuth sign-in does not work.',
+            '- agentage does not follow a redirect.',
+            '- You can add 10 servers. To change an address, remove the server and add it again.',
+            '- For each user, over all custom servers together: 30 a minute and 4 at once for tool calls, resource reads, prompt reads and completions. 120 a minute and 20 at once for all other messages. 5 tests a minute.',
+            '- A request and an answer can each be 1 MB at most. A call ends after 50 seconds.',
+            '- There is no stream: each request gets one answer, with no progress messages. The server cannot send messages on its own.',
+            '- Tools, resources, prompts, completion, ping and the log level work. agentage refuses all other MCP methods, for example resource subscriptions.',
+          ].join('\n'),
+        },
+      ],
+    },
+    {
+      id: 'custom-data',
+      title: 'What agentage keeps for a custom server',
+      blocks: [
+        {
+          type: 'p',
+          md: 'agentage stores the name and the address of the server, your key in encrypted form, the names of its tools, the result of the last test, your on/off switch, whether an admin added it, and the times when you saved and tested it. No page shows the key again.',
+        },
+        {
+          type: 'p',
+          md: 'Your requests and the answers of the server pass through agentage and are not stored. The request goes to the server at the address that you gave, with your key. Your agentage token is not sent to it. If the server repeats your key in an answer, agentage removes it. It cannot find a key that the server changed or encoded.',
+        },
+        {
+          type: 'p',
+          md: 'For each call agentage logs your user id, the token id, the id of the server, the host name of its address, the method, the result, the time, the duration and the size of the data. This log never holds the key, a tool argument, an answer or the full address.',
+        },
+        {
+          type: 'p',
+          md: 'To delete a custom server, remove it in the **Custom** tab. This deletes its name, address, key and tool names. Your token choices and your on/off switch can keep its random id, and a new server does not get that id. Lines in the log are not deleted with the server: the log store deletes them after 30 days. Backups can hold the deleted data, with the key encrypted, until they age out.',
+        },
+        {
+          type: 'p',
+          md: 'Only the signed-in page can add, change, test or delete a custom server. An app on the same host could change your custom servers. It cannot read your saved key.',
+        },
+      ],
+    },
+    {
       id: 'admins',
       title: 'For admins',
       blocks: [
@@ -153,6 +248,10 @@ export const connectorsDoc: DocPage = {
         {
           type: 'p',
           md: '**List version** is the number of the reviewed list of a connector: its tools, their descriptions and their arguments. A tool that the service changes or adds does not change your list until agentage reviews it and releases a new version.',
+        },
+        {
+          type: 'p',
+          md: 'Custom servers have their own setting, **Who can add servers**: **Off**, **Admins** or **All users**. It is off until you change it. When it is off, no custom server answers. Each user can still see and remove their own servers.',
         },
       ],
     },
