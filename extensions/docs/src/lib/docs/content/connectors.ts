@@ -229,7 +229,7 @@ export const connectorsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: 'To delete a custom server, remove it in the **Custom** tab. This deletes its name, address, key and tool names. Your token choices and your on/off switch can keep its random id, and a new server does not get that id. Lines in the log are not deleted with the server: the log store deletes them after 30 days.',
+          md: 'To delete a custom server, remove it in the **Custom** tab. This deletes its name, address, key and tool names. Your token choices and your on/off switch can keep its random id, and a new server does not get that id. Lines in the log are not deleted with the server: the log store deletes them after 30 days. Backups can hold the deleted data, with the key encrypted, until they age out.',
         },
         {
           type: 'p',
