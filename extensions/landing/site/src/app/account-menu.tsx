@@ -1,26 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { Heart, LogOut } from 'lucide-react';
 import { cn } from '@agentage/design-system/utils';
 import {
   SESSION_API,
-  SIGN_OUT_API,
   catalogFavoritesUrl,
+  displayName,
+  sessionFrom,
   signedOutSession,
   signInHref,
   type SessionResponse,
   type SessionUser,
 } from '@/lib/session';
 
-// Client-only account slot. Fetches the BFF session on mount so the SSR HTML stays
+// Client-only account slot. Fetches the app host session on mount so the SSR HTML stays
 // anonymous (no per-user content in view-source) and marketing pages stay static; a
-// transient 503/network error keeps the neutral slot rather than flashing signed-out.
+// transient 5xx/network error keeps the neutral slot rather than flashing signed-out.
 type State = { status: 'loading' } | { status: 'ready'; data: SessionResponse };
 
-// Avatar initials: up to two letters from the name, else the email local-part.
+// Avatar initials: up to two letters of the shown name.
 function initials(user: SessionUser): string {
-  const source = (user.name ?? user.email).trim();
+  const source = displayName(user).trim();
   const parts = source.split(/[\s@._-]+/).filter(Boolean);
   const letters = parts.slice(0, 2).map((p) => p[0]);
   return (letters.join('') || source[0] || '?').toUpperCase();
@@ -38,13 +39,11 @@ export function AccountMenu({ className }: { className?: string }) {
         headers: { accept: 'application/json' },
         cache: 'no-store',
       });
-      if (res.status === 404) {
-        setState({ status: 'ready', data: await signedOutSession(fetch) });
-        return;
-      }
-      // 503/non-ok = transient: keep the loading slot, never flash signed-out.
-      if (!res.ok) return;
-      setState({ status: 'ready', data: (await res.json()) as SessionResponse });
+      // Other non-ok = transient: keep the loading slot, never flash signed-out.
+      if (!res.ok && res.status !== 404) return;
+      // A 404 or a non-JSON answer is a server with no app host (next dev).
+      const data = res.ok ? sessionFrom(await res.json().catch(() => null)) : null;
+      setState({ status: 'ready', data: data ?? (await signedOutSession(fetch)) });
     } catch {
       // Blip: leave the slot; the next navigation re-fetches.
     }
@@ -70,10 +69,10 @@ export function AccountMenu({ className }: { className?: string }) {
     };
   }, [open]);
 
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (path: string) => {
     setSigningOut(true);
     try {
-      await fetch(SIGN_OUT_API, { method: 'POST', headers: { accept: 'application/json' } });
+      await fetch(path, { method: 'POST', headers: { accept: 'application/json' } });
     } catch {
       // Ignore - the reload reflects the true state either way.
     }
@@ -83,12 +82,19 @@ export function AccountMenu({ className }: { className?: string }) {
   // Fixed-width neutral slot while loading/transient: no layout shift, no flash.
   if (state.status === 'loading') return <div className={cn('h-9 w-9', className)} aria-hidden />;
 
-  const { user, signInUrl } = state.data;
+  const { user, signInUrl, signOut: signOutPath } = state.data;
 
   if (!user) {
+    // Set on use: a client navigation renders before the address bar changes.
+    const returnHere = (e: SyntheticEvent<HTMLAnchorElement>) => {
+      e.currentTarget.href = signInHref(signInUrl, window.location.href);
+    };
     return (
       <a
-        href={signInHref(signInUrl)}
+        href={signInUrl}
+        onFocus={returnHere}
+        onPointerDown={returnHere}
+        onClick={returnHere}
         className={cn(
           'rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground',
           className
@@ -110,6 +116,7 @@ export function AccountMenu({ className }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
+        title={displayName(user)}
         className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary/25"
       >
         {initials(user)}
@@ -119,12 +126,14 @@ export function AccountMenu({ className }: { className?: string }) {
           role="menu"
           className="absolute right-0 top-11 z-50 w-56 overflow-hidden rounded-xl border border-border bg-background shadow-lg"
         >
-          <div
-            className="truncate border-b border-border px-4 py-3 text-sm text-muted-foreground"
-            title={user.email}
-          >
-            {user.email}
-          </div>
+          {user.email && (
+            <div
+              className="truncate border-b border-border px-4 py-3 text-sm text-muted-foreground"
+              title={user.email}
+            >
+              {user.email}
+            </div>
+          )}
           <a
             role="menuitem"
             href={favoritesUrl}
@@ -133,19 +142,21 @@ export function AccountMenu({ className }: { className?: string }) {
             <Heart className="h-4 w-4" />
             Favorites
           </a>
-          <button
-            role="menuitem"
-            type="button"
-            onClick={signOut}
-            disabled={signingOut}
-            className={cn(
-              'flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-foreground transition-colors duration-200 hover:bg-muted',
-              signingOut && 'opacity-50'
-            )}
-          >
-            <LogOut className="h-4 w-4" />
-            Sign out
-          </button>
+          {signOutPath && (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={() => signOut(signOutPath)}
+              disabled={signingOut}
+              className={cn(
+                'flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-foreground transition-colors duration-200 hover:bg-muted',
+                signingOut && 'opacity-50'
+              )}
+            >
+              <LogOut className="h-4 w-4" />
+              Sign out
+            </button>
+          )}
         </div>
       )}
     </div>

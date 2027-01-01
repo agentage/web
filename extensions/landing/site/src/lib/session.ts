@@ -1,29 +1,54 @@
-// Client-safe session contract shared by the /api/session route, its unit tests,
-// and the AccountMenu island. Types + pure helpers only (no server imports), so the
-// client bundle can import it. Landing has no basePath, so fetch URLs are bare.
-export const SESSION_API = '/api/session';
-export const SIGN_OUT_API = '/api/session/sign-out';
+// Pure helpers only: the client bundle and the node tests both import this file.
+export const SESSION_API = '/shell/session';
 export const DISCOVERY = '/.well-known/agentage.json';
 
 export interface SessionUser {
-  email: string;
+  id: string;
+  email?: string;
   name?: string;
 }
 
-// The BFF session envelope. `user` null = signed-out; `signInUrl` is the runtime
-// AS sign-in base (SITE_FQDN -> auth.<domain>/sign-in) resolved by the route handler
-// (the one always-dynamic surface with runtime env); the client appends `?next=`.
 export interface SessionResponse {
   user: SessionUser | null;
   signInUrl: string;
+  signOut?: string;
 }
 
-// Append the current URL as `?next=` so the AS returns the user here post-login;
-// SSR-safe (no window) - it just yields the bare base until hydrated.
-export function signInHref(base: string): string {
-  if (typeof window === 'undefined') return base;
-  const sep = base.includes('?') ? '&' : '?';
-  return `${base}${sep}next=${encodeURIComponent(window.location.href)}`;
+const textOf = (value: unknown): string | undefined =>
+  typeof value === 'string' && value ? value : undefined;
+
+const recordOf = (value: unknown): Record<string, unknown> | null =>
+  typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : null;
+
+// Browsers read `\` as `/` and drop tabs and newlines, so both can leave the origin.
+export const sameOriginPath = (value: unknown): string | undefined =>
+  typeof value === 'string' && /^\/(?![/\\])[^\t\n\r]*$/.test(value) ? value : undefined;
+
+const userOf = (value: unknown): SessionUser | null => {
+  const user = recordOf(value);
+  const id = textOf(user?.['id']);
+  if (!id) return null;
+  return { id, email: textOf(user?.['email']), name: textOf(user?.['name']) };
+};
+
+// null: not a usable session answer, so the caller falls back to the discovery issuer.
+export function sessionFrom(body: unknown): SessionResponse | null {
+  const answer = recordOf(body);
+  if (!answer) return null;
+  const user = userOf(answer['user']);
+  const signInUrl = textOf(answer['signIn']) ?? '';
+  if (user) return { user, signInUrl, signOut: sameOriginPath(answer['signOut']) };
+  return answer['user'] === null && signInUrl ? { user: null, signInUrl } : null;
+}
+
+export const displayName = (user: SessionUser): string => user.name || user.email || user.id;
+
+// Replaces `next` so the AS returns the visitor to the open page, not the site root.
+export function signInHref(base: string, here?: string): string {
+  if (!here) return base;
+  const url = new URL(base, here);
+  url.searchParams.set('next', here);
+  return url.href;
 }
 
 // The MCP catalog favorites page lives on the sibling catalog host under /mcp.

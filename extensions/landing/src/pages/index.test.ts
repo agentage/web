@@ -174,8 +174,14 @@ describe('the pages site', () => {
 
 // The site's own file: a variable specifier keeps its DOM types out of this tsconfig.
 const SESSION = '../../site/src/lib/session.ts';
-type Session = { user: null; signInUrl: string };
-const { signedOutSession } = (await import(SESSION)) as {
+type Session = { user: object | null; signInUrl: string; signOut?: string };
+const { signedOutSession, sessionFrom, signInHref, sameOriginPath, displayName } = (await import(
+  SESSION
+)) as {
+  sessionFrom: (body: unknown) => Session | null;
+  signInHref: (base: string, here?: string) => string;
+  sameOriginPath: (value: unknown) => string | undefined;
+  displayName: (user: { id: string; email?: string; name?: string }) => string;
   signedOutSession: (get: typeof fetch) => Promise<Session>;
 };
 const answering = (status: number, body: unknown) => async () =>
@@ -199,5 +205,51 @@ describe('the account menu without a session route', () => {
       user: null,
       signInUrl: 'https://auth.agentage.io/sign-in',
     });
+  });
+});
+
+describe('the account menu with the app host session', () => {
+  const signIn = 'https://auth.example.test/sign-in?next=https%3A%2F%2Fexample.test%2F';
+
+  it('maps a signed-out answer to the sign-in link', () => {
+    const body = { host: { kind: 'cloud' }, signIn, signOut: null, user: null };
+    expect(sessionFrom(body)).toEqual({ user: null, signInUrl: signIn });
+  });
+
+  it('maps a signed-in answer to the user and the sign-out path', () => {
+    const user = { id: 'u1', email: 'a@example.test', role: 'admin' };
+    const body = { signIn: null, signOut: '/shell/sign-out', user };
+    expect(sessionFrom(body)).toEqual({
+      user: { id: 'u1', email: 'a@example.test' },
+      signInUrl: '',
+      signOut: '/shell/sign-out',
+    });
+  });
+
+  it.each([null, 'text', {}, { user: null, signIn: null }, { user: {}, signIn: null }])(
+    'reads %j as no session answer',
+    (body) => {
+      expect(sessionFrom(body)).toBeNull();
+    }
+  );
+
+  it('names the user by name, else email, else id', () => {
+    expect(displayName({ id: 'u1', name: 'Ann', email: 'a@example.test' })).toBe('Ann');
+    expect(displayName({ id: 'u1', email: 'a@example.test' })).toBe('a@example.test');
+    expect(displayName({ id: 'u1' })).toBe('u1');
+  });
+
+  it('replaces next with the open page', () => {
+    const here = 'https://example.test/blog?a=1#b';
+    const url = new URL(signInHref(signIn, here));
+    expect(url.searchParams.getAll('next')).toEqual([here]);
+    expect(signInHref(signIn)).toBe(signIn);
+  });
+
+  it('accepts only a same-origin sign-out path', () => {
+    expect(sameOriginPath('/shell/sign-out')).toBe('/shell/sign-out');
+    for (const value of ['//x.test', '/\\x.test', '/\t/x.test', 'https://x.test', '', null]) {
+      expect(sameOriginPath(value)).toBeUndefined();
+    }
   });
 });
