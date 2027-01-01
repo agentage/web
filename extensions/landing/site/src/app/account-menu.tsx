@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Heart, LogOut } from 'lucide-react';
 import { cn } from '@agentage/design-system/utils';
 import {
@@ -13,6 +13,7 @@ import {
   type SessionResponse,
   type SessionUser,
 } from '@/lib/session';
+import { DASHBOARD_URL } from '@/lib/site';
 
 // Client-only account slot. Fetches the app host session on mount so the SSR HTML stays
 // anonymous (no per-user content in view-source) and marketing pages stay static; a
@@ -85,16 +86,9 @@ export function AccountMenu({ className }: { className?: string }) {
   const { user, signInUrl, signOut: signOutPath } = state.data;
 
   if (!user) {
-    // Set on use: a client navigation renders before the address bar changes.
-    const returnHere = (e: SyntheticEvent<HTMLAnchorElement>) => {
-      e.currentTarget.href = signInHref(signInUrl, window.location.href);
-    };
     return (
       <a
-        href={signInUrl}
-        onFocus={returnHere}
-        onPointerDown={returnHere}
-        onClick={returnHere}
+        href={signInHref(signInUrl, DASHBOARD_URL)}
         className={cn(
           'rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground',
           className
