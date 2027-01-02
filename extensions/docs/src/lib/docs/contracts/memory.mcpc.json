@@ -1,8 +1,4 @@
 {
-  "serverInfo": {
-    "name": "agentage-memory",
-    "version": "0.2.0"
-  },
   "tools": [
     {
       "annotations": {
@@ -47,7 +43,9 @@
             "type": "array"
           }
         },
-        "required": ["query"],
+        "required": [
+          "query"
+        ],
         "type": "object"
       },
       "name": "memory_search",
@@ -78,15 +76,24 @@
                   "type": "string"
                 }
               },
-              "required": ["path", "title", "snippet", "score", "updated"],
+              "required": [
+                "path",
+                "title",
+                "snippet",
+                "score",
+                "updated"
+              ],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": ["results"],
+        "required": [
+          "results"
+        ],
         "type": "object"
       },
+      "scope": "memory:read",
       "title": "Search memory"
     },
     {
@@ -107,7 +114,9 @@
             "type": "string"
           }
         },
-        "required": ["path"],
+        "required": [
+          "path"
+        ],
         "type": "object"
       },
       "name": "memory_read",
@@ -144,9 +153,18 @@
             "type": "string"
           }
         },
-        "required": ["path", "title", "frontmatter", "body", "tags", "updated", "deleted"],
+        "required": [
+          "path",
+          "title",
+          "frontmatter",
+          "body",
+          "tags",
+          "updated",
+          "deleted"
+        ],
         "type": "object"
       },
+      "scope": "memory:read",
       "title": "Read memory"
     },
     {
@@ -209,7 +227,12 @@
                       "type": "string"
                     }
                   },
-                  "required": ["type", "path", "title", "updated"],
+                  "required": [
+                    "type",
+                    "path",
+                    "title",
+                    "updated"
+                  ],
                   "type": "object"
                 },
                 {
@@ -236,7 +259,12 @@
                                 "type": "string"
                               }
                             },
-                            "required": ["type", "path", "title", "updated"],
+                            "required": [
+                              "type",
+                              "path",
+                              "title",
+                              "updated"
+                            ],
                             "type": "object"
                           },
                           {
@@ -258,7 +286,11 @@
                                 "type": "string"
                               }
                             },
-                            "required": ["type", "path", "files"],
+                            "required": [
+                              "type",
+                              "path",
+                              "files"
+                            ],
                             "type": "object"
                           }
                         ]
@@ -281,7 +313,11 @@
                       "type": "string"
                     }
                   },
-                  "required": ["type", "path", "files"],
+                  "required": [
+                    "type",
+                    "path",
+                    "files"
+                  ],
                   "type": "object"
                 }
               ]
@@ -301,9 +337,15 @@
             "type": "boolean"
           }
         },
-        "required": ["folder", "entries", "truncated", "files"],
+        "required": [
+          "folder",
+          "entries",
+          "truncated",
+          "files"
+        ],
         "type": "object"
       },
+      "scope": "memory:read",
       "title": "Browse memory"
     },
     {
@@ -337,7 +379,10 @@
             "type": "string"
           }
         },
-        "required": ["path", "body"],
+        "required": [
+          "path",
+          "body"
+        ],
         "type": "object"
       },
       "name": "memory_write",
@@ -352,9 +397,13 @@
             "type": "string"
           }
         },
-        "required": ["path", "updated"],
+        "required": [
+          "path",
+          "updated"
+        ],
         "type": "object"
       },
+      "scope": "memory:write",
       "title": "Save to your memory"
     },
     {
@@ -383,7 +432,11 @@
           },
           "mode": {
             "description": "Optional. \"str_replace\" swaps old_str for new_str in place; \"append\" adds body to the end; omit or \"replace\" overwrites the whole body. Frontmatter always shallow-merges regardless.",
-            "enum": ["replace", "append", "str_replace"],
+            "enum": [
+              "replace",
+              "append",
+              "str_replace"
+            ],
             "type": "string"
           },
           "new_str": {
@@ -402,7 +455,9 @@
             "type": "string"
           }
         },
-        "required": ["path"],
+        "required": [
+          "path"
+        ],
         "type": "object"
       },
       "name": "memory_edit",
@@ -417,9 +472,13 @@
             "type": "string"
           }
         },
-        "required": ["path", "updated"],
+        "required": [
+          "path",
+          "updated"
+        ],
         "type": "object"
       },
+      "scope": "memory:write",
       "title": "Edit memory"
     },
     {
@@ -441,7 +500,9 @@
             "type": "string"
           }
         },
-        "required": ["path"],
+        "required": [
+          "path"
+        ],
         "type": "object"
       },
       "name": "memory_delete",
@@ -457,9 +518,13 @@
             "type": "string"
           }
         },
-        "required": ["path", "deleted"],
+        "required": [
+          "path",
+          "deleted"
+        ],
         "type": "object"
       },
+      "scope": "memory:write",
       "title": "Delete memory"
     }
   ]

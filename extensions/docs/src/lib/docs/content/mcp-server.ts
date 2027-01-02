@@ -1,14 +1,11 @@
+import { MCP_ENDPOINT_URL as ENDPOINT, SIGN_IN_STEP, TOKENS_URL } from '../constants.js';
 import type { DocPage } from '../types.js';
-import { MCP_ENDPOINT_URL as ENDPOINT, MCPS_URL } from '../constants.js';
-import { MCP_TOOL_GROUPS } from '../tool-contracts.js';
-import { clientLinksMd } from './clients.js';
 
-// MCP server page - the hub: endpoint, how to pick a client, tools, limitations.
-// Per-client setup lives on the dedicated client pages (see content/clients.ts).
+// The address and how the sign-in works; the steps of each client are on its own page.
 export const mcpServerDoc: DocPage = {
   slug: 'mcp-server',
   title: 'MCP server',
-  lede: 'One cloud endpoint that every AI tool connects to over the Model Context Protocol. Sign in with OAuth, then read and write your memory through six tools.',
+  lede: 'One address for every AI client, over the Model Context Protocol (MCP).',
   keywords: [
     'MCP server',
     'MCP endpoint',
@@ -20,92 +17,34 @@ export const mcpServerDoc: DocPage = {
   sections: [
     {
       id: 'endpoint',
-      title: 'The endpoint',
+      title: 'The address',
+      blocks: [
+        { type: 'code', language: 'text', code: ENDPOINT },
+        { type: 'p', md: 'The transport is **Streamable HTTP**.' },
+      ],
+    },
+    {
+      id: 'sign-in',
+      title: 'How the sign-in works',
       blocks: [
         {
           type: 'p',
-          md: 'Agentage has one MCP endpoint over **Streamable HTTP**, for Memory and your other sources:',
+          md: `Your client finds the sign-in page by itself and opens it. ${SIGN_IN_STEP} There is no key to copy.`,
         },
-        {
-          type: 'code',
-          language: 'text',
-          code: ENDPOINT,
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          title: 'Auth: OAuth 2.1, or a personal token',
-          md: `Clients authenticate with **OAuth 2.1** (PKCE + dynamic client registration) - sign in once in the browser, with no key to copy. Allow the client on the consent page, and it gets every source that is on, but no [connector](/docs/connectors). A client that asks only for Memory gets Memory. A token from the [MCPs app](${MCPS_URL}) for All sources also gives every source that is on, also your connectors. A token with picked sources opens only those (see [MCPs](/docs/mcps)). The same account in every client shares one memory.`,
-        },
+        { type: 'diagram', name: 'mcp-auth-flow' },
         {
           type: 'p',
-          md: 'The client discovers it needs auth from the endpoint itself, sends you to sign in at the authorization server, then reconnects with the token it gets back - no key to paste:',
-        },
-        {
-          type: 'diagram',
-          name: 'mcp-auth-flow',
+          md: `For developers: this is OAuth 2.1 with PKCE and dynamic client registration. The client gets every source that is on, but no [connector](/docs/connectors). A client that asks only for Memory gets Memory. You can also send a token from the [Tokens tab](${TOKENS_URL}) as a bearer header; a token for all sources opens your connectors too.`,
         },
       ],
     },
     {
-      id: 'connect-your-client',
-      title: 'Connect your client',
+      id: 'more',
+      title: 'What is next',
       blocks: [
         {
           type: 'p',
-          md: `The same endpoint works across every MCP client. Pick yours - each has a one-click install and a manual config:\n\n${clientLinksMd}`,
-        },
-      ],
-    },
-    {
-      id: 'tools',
-      title: 'Tools',
-      blocks: [
-        {
-          type: 'p',
-          md: 'Memory gives every client the same six operations. Other sources add their own tools, see [MCPs](/docs/mcps). Click a tool to expand its contract - arguments, an example call, and the JSON it returns (also at the [MCP tools reference](/docs/mcp-tools)):',
-        },
-        {
-          type: 'tools',
-          groups: MCP_TOOL_GROUPS,
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          md: 'The memory tools run only when your request is about your notes - everyday questions like facts, math, or writing are answered normally, without touching your memory.',
-        },
-      ],
-    },
-    {
-      id: 'try-it',
-      title: 'Try it',
-      blocks: [
-        {
-          type: 'steps',
-          steps: [
-            {
-              title: 'Search and read',
-              body: '_"Search my memory for postgres and read the top result."_ → ranks notes by match count, then returns the top note in full. (`memory_search → memory_read`)',
-            },
-            {
-              title: 'Write a note',
-              body: '_"Save a note at projects/acme/stack.md: we use Postgres for full-text search."_ → creates the note; readable from every AI on the same account. (`memory_write`)',
-            },
-            {
-              title: 'List and tag',
-              body: '_"List everything under projects/ and tag the roadmap note as launched."_ → shows the folder tree, then merges a tag into the note frontmatter. (`memory_list → memory_edit`)',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'limitations',
-      title: 'Limitations',
-      blocks: [
-        {
-          type: 'p',
-          md: '- Notes are plain markdown addressed by **path** (e.g. `work/tasks/foo.md`), not by title or ID.\n- Search is literal keyword/substring matching - not semantic or vector search; search one distinctive keyword, not a phrase.\n- `search` returns ranked paths + snippets, never full bodies - use `read` for the whole note.\n- `list` shows the folder tree two levels deep, up to 100 entries per folder - call it again with a subfolder to go deeper.\n- `edit` shallow-merges top-level frontmatter keys and cannot remove a key; use `write` to fully replace a note.\n- `delete` is a recoverable soft-delete (kept in history), not a hard wipe.',
+          md: '- [Other clients](/docs/connect): add the address to any client.\n- [MCP tools](/docs/mcp-tools): the contract of each memory tool, and the limits.',
         },
       ],
     },

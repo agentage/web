@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "description": "The estate: each app host with the extension versions of its installation, the nodes, the last deploy and drift check; with at, as it was then. Examples: \"Which version of my-extension runs on the example host?\", \"Did the last deploy pass?\", \"What ran yesterday at 10:00?\"",
+      "name": "cloud_state",
+      "scope": "cloud:admin"
+    },
+    {
+      "description": "What changed in the estate, newest first, every type in one list (deploy, check, host, estate; version and proposal in the older rows), each row with from, to, a one-line diff and the PR or run url. Examples: \"What changed in the last 7 days?\", \"What happened just before the deploy failed?\", \"When…",
+      "name": "cloud_changes",
+      "scope": "cloud:admin"
+    },
+    {
+      "description": "Propose a deploy of the estate: it starts nothing and answers a proposal with the link to the deploy workflow, which a human runs. Examples: \"Redeploy the estate now?\", \"Can you start a deploy?\", \"Apply the estate again?\"",
+      "name": "cloud_apply",
+      "scope": "cloud:admin"
+    }
+  ]
+}

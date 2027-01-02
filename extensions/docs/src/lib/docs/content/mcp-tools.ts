@@ -1,22 +1,12 @@
 import type { DocPage } from '../types.js';
-import {
-  EXAMPLE_PROMPTS,
-  MCP_AUTH_ORIGIN,
-  MCP_ENDPOINT,
-  MCP_ENDPOINT_URL,
-  TOOL_SCOPE_NOTE,
-} from '../constants.js';
+import { MCP_ENDPOINT_URL, TOKENS_URL, TOOL_SCOPE_NOTE } from '../constants.js';
 import { MCP_TOOL_GROUPS, MCP_TOOLS } from '../tool-contracts.js';
 
 // The reference of the six MCP tools: the rows come from the contract through tool-contracts.ts.
-const tryItMd = EXAMPLE_PROMPTS.slice(0, 3)
-  .map(({ prompt, outcome, tools }) => `- "${prompt}" - ${outcome} (\`${tools}\`)`)
-  .join('\n');
-
 export const mcpToolsDoc: DocPage = {
   slug: 'mcp-tools',
   title: 'MCP tools',
-  lede: 'The six memory operations every connected client gets - each with its exact arguments, an example call, and the JSON it returns. The tool contract is frozen.',
+  lede: 'The six memory tools that every connected client gets. We can add a field to a tool, but we do not rename or remove one.',
   keywords: [
     'MCP tools',
     ...MCP_TOOLS.map(([name]) => name),
@@ -26,21 +16,16 @@ export const mcpToolsDoc: DocPage = {
   sections: [
     {
       id: 'overview',
-      title: 'Six tools, one memory',
+      title: 'The address and the limits',
       blocks: [
+        { type: 'code', language: 'text', code: MCP_ENDPOINT_URL },
         {
-          type: 'code',
-          language: 'text',
-          code: `POST ${MCP_ENDPOINT_URL}`,
+          type: 'p',
+          md: `Connect over Streamable HTTP. Sign in with OAuth 2.1, or send a token from the [Tokens tab](${TOKENS_URL}) as \`Authorization: Bearer <token>\`.`,
         },
         {
           type: 'p',
-          md: `Connect any MCP client to the single endpoint \`${MCP_ENDPOINT}\` (Streamable HTTP, OAuth 2.1 with PKCE, sign-in at ${MCP_AUTH_ORIGIN}) and it gets these six \`memory_*\` tools. They read and write one shared markdown memory - the same notes across every AI you connect. New here? Start with the [MCP server](/docs/mcp-server) guide; for the HTTP surface over the same memory see the [REST API](/docs/rest-api).`,
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          md: TOOL_SCOPE_NOTE,
+          md: '- A note has a **path**, such as `work/tasks/foo.md`, and no other id.\n- Search finds literal text. Use one distinctive keyword, not a phrase. It gives paths and snippets; `memory_read` gives the whole note.\n- `memory_list` shows two folder levels and up to 100 entries for each folder.\n- `memory_edit` cannot remove a frontmatter key. `memory_write` replaces the whole note.\n- `memory_delete` keeps the note in the history, so you can recover it.',
         },
       ],
     },
@@ -48,65 +33,31 @@ export const mcpToolsDoc: DocPage = {
       id: 'tools',
       title: 'The tools',
       blocks: [
-        {
-          type: 'p',
-          md: 'Grouped by read and write. Click a row to expand its contract - description, arguments, an example input, the JSON result, and behavior notes. All six are live; the schema is CI-frozen, so fields are only ever added, never renamed or removed.',
-        },
-        {
-          type: 'tools',
-          groups: MCP_TOOL_GROUPS,
-        },
+        { type: 'p', md: TOOL_SCOPE_NOTE },
+        { type: 'tools', groups: MCP_TOOL_GROUPS },
       ],
     },
     {
       id: 'addressing',
-      title: 'Addressing multiple memories',
+      title: 'More than one memory',
       blocks: [
         {
           type: 'p',
-          md: 'Own more than one vault? The first path segment, prefixed with `@`, is the vault name: `@<vault-name>/<path>`. It lives inside the existing `path` and `folder` arguments, so the six tool schemas are unchanged. Find your vault names with `memory_list` (no folder).',
+          md: 'An account can have more than one memory, and each memory has a name. To work in one of them, start the path with `@` and its name, as in `@work/notes/plan.md`. A path with no `@` goes to your default memory. The name is a part of the normal `path` and `folder` arguments, so the tools stay the same.',
         },
         {
           type: 'code',
           language: 'json',
-          code: `memory_write { "path": "@<vault-name>/notes/plan.md", "body": "..." }
-memory_read  { "path": "@<vault-name>/notes/plan.md" }
-
-memory_write { "path": "@work/notes/plan.md", "body": "..." }`,
-          caption:
-            'The first segment after @ is the vault name; the rest is the path inside that vault. The last line shows a vault named work. Returned paths come back @-prefixed so they round-trip.',
-        },
-        {
-          type: 'code',
-          language: 'json',
-          code: `memory_search { "query": "roadmap", "folder": "@<vault-name>" }
+          code: `memory_write { "path": "@work/notes/plan.md", "body": "..." }
+memory_read  { "path": "@work/notes/plan.md" }
 
 memory_search { "query": "roadmap", "folder": "@work" }`,
           caption:
-            'folder: "@<vault-name>" scopes a search or list to one whole vault; hits come back @-prefixed.',
+            'These calls use a memory with the name work. The returned paths also start with @work, so you can use them in the next call.',
         },
         {
           type: 'p',
-          md: '- A bare path (no `@`) addresses your default memory, unchanged.\n- With two or more vaults, `memory_list` with no folder lists each of them as an `@<vault>/` root folder.\n- A bare `@<vault>` names a vault, not a file: `memory_read` / `write` / `edit` / `delete` reject it, while `memory_search` / `list` treat it as whole-vault scope.\n- Vault names are 1-64 characters from `A-Z a-z 0-9 _ -` and start with a letter or a digit.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          md: 'An unscoped `memory_search` (no `@`) covers your default memory only. To search another vault, scope it with `folder: "@<vault>"`.',
-        },
-      ],
-    },
-    {
-      id: 'try-it',
-      title: 'Try it',
-      blocks: [
-        {
-          type: 'p',
-          md: 'Once connected, ask your assistant in plain language - it picks the right tools and chains them for you:',
-        },
-        {
-          type: 'p',
-          md: tryItMd,
+          md: '- With two or more memories, `memory_list` with no folder shows each of them as a root folder. Use it to find the names.\n- `memory_search` with no `folder` covers your default memory only.\n- `@work` alone is a whole memory, not a note. `memory_search` and `memory_list` accept it as a `folder`; `memory_read`, `memory_write`, `memory_edit` and `memory_delete` refuse it as a `path`.\n- A name has 1 to 64 characters from `A-Z a-z 0-9 _ -` and starts with a letter or a digit.',
         },
       ],
     },

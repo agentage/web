@@ -4,24 +4,35 @@ import { REST_API_BASE_URL } from './constants.js';
 import contract from './contracts/memory.mcpc.json' with { type: 'json' };
 import openapi from './contracts/openapi.json' with { type: 'json' };
 import { ENDPOINT_TEXTS } from './endpoint-texts.js';
-import { docsMarkdown, fullMarkdown, llmsTxt } from './markdown.js';
-import { PAGES } from './registry.js';
-import { MCP_TOOL_GROUPS } from './tool-contracts.js';
+import { GUIDES } from './registry.js';
+import { llmsTxt } from './llms-txt.js';
+import { docsMarkdown, fullMarkdown } from './markdown.js';
+import { mcpToolsDoc } from './content/mcp-tools.js';
+import { restApiDoc } from './content/rest-api.js';
+import { pageMarkdown } from './page-markdown.js';
+import { hintsOf, MCP_TOOL_GROUPS } from './tool-contracts.js';
 
 interface Schema {
   properties: Record<string, unknown>;
   required?: string[];
 }
-type Tool = { name: string; inputSchema: Schema; outputSchema: Schema };
+type Tool = {
+  name: string;
+  scope: string;
+  annotations: { readOnlyHint: boolean; destructiveHint: boolean };
+  inputSchema: Schema;
+  outputSchema: Schema;
+};
 const TOOLS = contract.tools as unknown as Tool[];
 const NAMES = TOOLS.map((t) => t.name);
 
-// Every text a reader or a crawler gets, except the drawings (app-part.test.tsx reads those).
+// Every text that a person writes, except the drawings (app-part.test.tsx reads those).
 const TEXT = [
-  fullMarkdown(PAGES),
+  fullMarkdown(GUIDES),
+  pageMarkdown(restApiDoc),
   docsMarkdown(),
-  llmsTxt(PAGES),
-  ...PAGES.flatMap((p) => p.keywords ?? []),
+  llmsTxt(GUIDES),
+  ...GUIDES.flatMap((p) => p.keywords ?? []),
 ].join('\n');
 
 // `memory_*` names the family; any other memory_ word must be a tool of the contract.
@@ -51,8 +62,28 @@ describe('the docs text against the MCP contract', () => {
     fits(row.result, tool.outputSchema);
   });
 
+  it.each(TOOLS)('$name: the scope and the hints are on the page and in the mirror', (tool) => {
+    const row = rows.find((r) => r.name === tool.name)!;
+    const { readOnlyHint, destructiveHint } = tool.annotations;
+    expect([row.scope, row.readOnly, row.destructive]).toEqual([
+      tool.scope,
+      readOnlyHint,
+      destructiveHint,
+    ]);
+    const part = pageMarkdown(mcpToolsDoc).split(`#### \`${tool.name}\``)[1]?.split('\n#### ')[0];
+    for (const text of [hintsOf(row), `When to use: ${row.when}`, `Errors: ${row.errors}`])
+      expect(part).toContain(text);
+  });
+
   it('names no tool that is not in the contract', () => {
     expect(strayTools(TEXT)).toEqual([]);
+  });
+
+  it('the check in llms.txt sends arguments that fit the contract', () => {
+    const calls = [...llmsTxt(GUIDES).matchAll(/`(memory_\w+)` with `(\{.*?\})`/g)];
+    expect(calls.map(([, name]) => name)).toEqual(['memory_write', 'memory_read']);
+    for (const [, name, args = ''] of calls)
+      fits(args, TOOLS.find((t) => t.name === name)!.inputSchema);
   });
 
   it('the scan finds a wrong name', () => {
@@ -123,7 +154,8 @@ describe('the docs text against the REST contract', () => {
   });
 
   it('names no route, scope or address that is not in the contract', () => {
-    expect(callsIn(TEXT)).toHaveLength(rows.filter((r) => r.curl).length);
+    // The first call of the REST page is in its mirror and in the full file.
+    expect(callsIn(TEXT)).toHaveLength(rows.filter((r) => r.curl).length + 2);
     expect(strayRoutes(TEXT)).toEqual([]);
     expect(TEXT.match(/\bmemory:\w+/g)?.filter((s) => !SCOPES.has(s))).toEqual([]);
     expect(TEXT).not.toMatch(/api\.agentage\.io|\/v1\b|If-Match|UNAUTHENTICATED/);

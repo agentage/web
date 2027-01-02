@@ -1,18 +1,18 @@
 import { Markdown } from '@agentage/components/markdown';
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
-import { PAGES } from '../../lib/docs/registry.js';
+import { GUIDES } from '../../lib/docs/registry.js';
 
 // Markdown table cells wrap; a table still too wide scrolls in its own box (min-w-0 column).
-// The copy button of a code box shows at all times, in its language bar.
+// The copy button of a code box is in its language bar. A link that starts a list row is 24 px high.
 export const PROSE =
-  'min-w-0 [&_td]:py-2 [&_td]:align-top [&_td]:whitespace-normal [&_td:first-child]:whitespace-nowrap [&_[data-slot=code-block]>button]:top-1 [&_[data-slot=code-block]>button]:opacity-100';
+  'min-w-0 [&_td]:py-2 [&_td]:align-top [&_td]:whitespace-normal [&_td:first-child]:whitespace-nowrap [&_li>a:first-child]:inline-block [&_li>a:first-child]:py-0.5';
 
 // A link to a docs page in either form: the id form /docs and /docs/<slug>, or the primary
 // form /<slug> (the page slugs only; the other root paths are the files of the host). The
 // shell gives the app its route path, so a plain click navigates inside the app either way.
 // The bare / is left out on purpose: on a host where the docs are not the primary extension
 // it is the site home, and a page text carries no link to it.
-const ROOT_SLUGS = PAGES.filter((p) => p.slug !== '')
+const ROOT_SLUGS = GUIDES.filter((p) => p.slug !== '')
   .map((p) => p.slug)
   .join('|');
 const DOC_LINK = new RegExp(`^(?:/docs(?:/([a-z0-9-]+))?|/(${ROOT_SLUGS}))/?$`);

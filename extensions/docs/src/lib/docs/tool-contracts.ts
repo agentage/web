@@ -13,7 +13,8 @@ interface Schema {
 }
 interface Tool {
   name: string;
-  annotations: { readOnlyHint: boolean };
+  scope: string;
+  annotations: { readOnlyHint: boolean; destructiveHint: boolean };
   inputSchema: { properties: Record<string, Schema>; required?: string[] };
 }
 
@@ -43,7 +44,22 @@ const toolOf = (tool: Tool): ToolContract => {
   const text = TOOL_TEXTS[tool.name];
   if (!text) throw new Error(`tool-texts.ts has no text for ${tool.name}`);
   const verb = tool.name.replace(/^memory_/, '');
-  return { name: tool.name, verb, color: COLORS[verb] ?? 'read', args: argsOf(tool), ...text };
+  return {
+    name: tool.name,
+    verb,
+    color: COLORS[verb] ?? 'read',
+    scope: tool.scope,
+    readOnly: tool.annotations.readOnlyHint,
+    destructive: tool.annotations.destructiveHint,
+    args: argsOf(tool),
+    ...text,
+  };
+};
+
+/** What a client may know before a call: the scope and the hints of the contract. */
+export const hintsOf = ({ scope, readOnly, destructive }: ToolContract): string => {
+  const kind = readOnly ? 'Read-only' : destructive ? 'Destructive' : 'Writes, not destructive';
+  return `Scope \`${scope}\`. ${kind}.`;
 };
 
 const groupOf = (group: string, readOnly: boolean): ToolGroup => ({

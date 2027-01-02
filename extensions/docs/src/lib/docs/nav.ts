@@ -1,8 +1,10 @@
 import { clientNavItems } from './content/clients.js';
+import { connectDoc } from './content/connect.js';
+import { PAGES } from './registry.js';
 
-// The groups of the live sidebar, minus the coming-soon ones; slugs are app paths.
 export interface DocNavEntry {
   label: string;
+  /** The app path of the page; '' is the overview. */
   slug: string;
 }
 
@@ -11,25 +13,55 @@ export interface DocNavGroup {
   items: DocNavEntry[];
 }
 
-export const DOC_NAV: DocNavGroup[] = [
+const GROUPS: DocNavGroup[] = [
+  { title: 'Get started', items: [{ label: 'Overview', slug: '' }] },
   {
-    title: 'Get started',
+    title: 'Connect to platform',
     items: [
-      { label: 'Overview', slug: '' },
-      { label: 'MCP server', slug: 'mcp-server' },
-      { label: 'MCPs', slug: 'mcps' },
-      { label: 'Connectors', slug: 'connectors' },
+      ...clientNavItems.map(({ label, slug = '' }) => ({ label, slug })),
+      { label: connectDoc.title, slug: connectDoc.slug },
     ],
   },
+  { title: 'Use your memory', items: [{ label: 'Prompt examples', slug: 'prompt-examples' }] },
+  { title: 'Help', items: [{ label: 'Troubleshoot', slug: 'troubleshoot' }] },
   {
-    title: 'Memory',
+    title: 'API',
     items: [
-      { label: 'Connect a client', slug: 'connect' },
-      ...clientNavItems.map(({ label, slug = '' }) => ({ label, slug })),
-      { label: 'Prompt examples', slug: 'prompt-examples' },
       { label: 'MCP tools', slug: 'mcp-tools' },
       { label: 'REST API', slug: 'rest-api' },
     ],
   },
-  { title: 'Resources', items: [{ label: 'Troubleshoot', slug: 'troubleshoot' }] },
 ];
+
+/** The guides with no row in the menu, each with the menu page that leads to it. */
+export const UNLISTED: (DocNavEntry & { parent: string })[] = [
+  { label: 'MCP server', slug: 'mcp-server', parent: 'mcp-tools' },
+  { label: 'MCPs', slug: 'mcps', parent: 'connect' },
+  { label: 'Connectors', slug: 'connectors', parent: 'connect' },
+];
+
+const isPublic = ({ slug }: DocNavEntry): boolean => PAGES.some((p) => p.slug === slug);
+const has = (slug: string) => (g: DocNavGroup) => g.items.some((i) => i.slug === slug);
+
+const WITH_UNLISTED = GROUPS.map((g) => ({
+  ...g,
+  items: [...g.items, ...UNLISTED.filter((u) => has(u.parent)(g))],
+}));
+
+const keep = (groups: DocNavGroup[], test: (item: DocNavEntry) => boolean): DocNavGroup[] =>
+  groups.map((g) => ({ ...g, items: g.items.filter(test) })).filter((g) => g.items.length > 0);
+
+/** The groups that every reader sees; package.json has a copy. */
+export const DOC_NAV = keep(GROUPS, isPublic);
+
+/** The guides with `audience: 'admin'`: rows under the switch of the admin. */
+export const ADMIN_NAV = keep(WITH_UNLISTED, (item) => !isPublic(item));
+
+/** The title of the group of a guide, also of one with no row. */
+export const groupOf = (slug: string): string | undefined => WITH_UNLISTED.find(has(slug))?.title;
+
+/** The menu page above a guide that has no row of its own. */
+export const parentOf = (slug: string): DocNavEntry | undefined => {
+  const parent = UNLISTED.find((u) => u.slug === slug)?.parent;
+  return GROUPS.flatMap((g) => g.items).find((i) => i.slug === parent);
+};

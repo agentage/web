@@ -1,142 +1,40 @@
 import type * as React from 'react';
-import { MCP_ENDPOINT, REST_API_BASE_URL } from '../../lib/docs/constants.js';
-import { Chip, EDGE, GridWrap, HOT, LBL, M, MapDefs, NODE, S, T } from './shared.js';
+import { MCP_ENDPOINT } from '../../lib/docs/constants.js';
+import { CLIENTS } from '../../lib/docs/content/client-defs.js';
+import { ClientIcon } from './client-icon.js';
+import { Address, Arrow, Drawing, Part } from './shared.js';
 
-// Horizontal flow - actors left, surfaces mid, memory panel right.
+const FILES = ['work/plan.md', 'home/recipes.md', 'ideas.md'];
 
-const P = 'mmd2';
+const Clients = () => (
+  <div className="flex flex-col gap-2">
+    {CLIENTS.map((c) => (
+      <span key={c.slug} className="flex items-center gap-2 text-sm whitespace-nowrap">
+        <ClientIcon slug={c.slug} />
+        {c.nav}
+      </span>
+    ))}
+  </div>
+);
 
-export function MemoryMap(): React.JSX.Element {
-  return (
-    <GridWrap>
-      <svg
-        viewBox="0 0 940 520"
-        width="100%"
-        style={{ maxWidth: 940 }}
-        fontFamily="var(--font-sans, system-ui, sans-serif)"
-        role="img"
-        aria-label="Left to right: your tools, the doors in, the one memory behind them"
-      >
-        <MapDefs idp={P} />
-
-        <rect {...NODE} x="40" y="40" width="250" height="130" rx="10" />
-        <text {...T} x="165" y="63" textAnchor="middle" fontSize="11.5">
-          Your AI assistants
-        </text>
-        <Chip idp={P} x={56} y={76} w={80} icon="claude" label="Claude" iconScale={0.5} />
-        <Chip idp={P} x={142} y={76} w={86} icon="gpt" label="ChatGPT" />
-        <Chip idp={P} x={56} y={104} w={80} icon="cursor" label="Cursor" />
-        <Chip idp={P} x={142} y={104} w={86} icon="vscode" label="VS Code" />
-        <Chip idp={P} x={56} y={132} w={80} icon="grok" label="Grok" iconScale={0.5} />
-        <Chip idp={P} x={142} y={132} w={86} icon="claude" label="Code" iconScale={0.42} />
-
-        <rect {...NODE} x="40" y="210" width="250" height="66" rx="10" />
-        <text {...T} x="165" y="234" textAnchor="middle" fontSize="11.5">
-          Your scripts &amp; CI
-        </text>
-        <Chip idp={P} x={103} y={244} w={124} icon="term" label="curl · pipelines" />
-
-        <rect {...NODE} x="40" y="316" width="250" height="90" rx="10" />
-        <text {...T} x="165" y="340" textAnchor="middle" fontSize="11.5">
-          Your files
-        </text>
-        <Chip idp={P} x={118} y={352} w={94} icon="obsidian" label="Obsidian" />
-        <text {...S} x="165" y="394" textAnchor="middle">
-          plain .md on your disk
-        </text>
-
-        <rect {...HOT} x="400" y="60" width="230" height="86" rx="10" />
-        <text {...T} x="515" y="88" textAnchor="middle">
-          MCP server
-        </text>
-        <text {...M} x="515" y="105" textAnchor="middle">
-          {MCP_ENDPOINT}
-        </text>
-        <text {...S} x="515" y="122" textAnchor="middle">
-          where your AIs connect
-        </text>
-
-        <rect {...HOT} x="400" y="212" width="230" height="66" rx="10" />
-        <text {...T} x="515" y="238" textAnchor="middle">
-          REST API
-        </text>
-        <text {...M} x="515" y="255" textAnchor="middle">
-          {REST_API_BASE_URL.replace('https://', '')}
-        </text>
-
-        <rect {...HOT} x="400" y="322" width="230" height="80" rx="10" />
-        <text {...T} x="515" y="348" textAnchor="middle">
-          Sync
-        </text>
-        <text {...S} x="515" y="366" textAnchor="middle">
-          keeps every device up to date
-        </text>
-        <text {...S} x="515" y="381" textAnchor="middle">
-          works offline
-        </text>
-
-        <rect
-          x="720"
-          y="60"
-          width="180"
-          height="342"
-          rx="14"
-          fill="var(--color-primary)"
-          fillOpacity="0.09"
-          stroke="var(--color-primary)"
-          strokeOpacity="0.5"
-          strokeWidth="1.4"
-        />
-        <path
-          d="M 810 174 C 806.5 167 796 168 796 176 C 796 183 803 187.5 810 193 C 817 187.5 824 183 824 176 C 824 168 813.5 167 810 174 Z"
-          fill="var(--color-primary)"
-        />
-        <text {...T} x="810" y="215" textAnchor="middle" fontSize="15">
-          Your memory
-        </text>
-        <text {...S} x="810" y="238" textAnchor="middle">
-          every note, one place
-        </text>
-        <text {...S} x="810" y="262" textAnchor="middle">
-          plain markdown
-        </text>
-        <text {...S} x="810" y="280" textAnchor="middle">
-          EU-hosted
-        </text>
-        <text {...S} x="810" y="298" textAnchor="middle">
-          export anytime
-        </text>
-
-        <path {...EDGE} d="M290 105 H 396" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="306" y="91">
-          chat - read
-          <tspan x="306" dy="11">
-            &amp; write notes
-          </tspan>
-        </text>
-        <path {...EDGE} d="M290 244 H 396" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="316" y="236">
-          HTTPS + token
-        </text>
-        <path {...EDGE} d="M290 355 H 396" markerEnd={`url(#${P}-ar)`} />
-        <path {...EDGE} d="M396 370 H 290" markerEnd={`url(#${P}-ar)`} />
-        <text {...LBL} x="308" y="347">
-          syncs both ways
-        </text>
-
-        <path {...EDGE} d="M630 103 H 716" markerEnd={`url(#${P}-ar)`} />
-        <path {...EDGE} d="M630 245 H 716" markerEnd={`url(#${P}-ar)`} />
-        <path {...EDGE} d="M630 362 H 716" markerEnd={`url(#${P}-ar)`} />
-
-        <rect {...NODE} x="400" y="440" width="230" height="50" rx="10" strokeDasharray="5 4" />
-        <text {...T} x="515" y="461" textAnchor="middle" fontSize="11">
-          One sign-in for everything
-        </text>
-        <text {...S} x="515" y="477" textAnchor="middle">
-          OAuth 2.1 · personal tokens
-        </text>
-        <path {...EDGE} d="M515 440 V 406" strokeDasharray="4 4" markerEnd={`url(#${P}-ar)`} />
-      </svg>
-    </GridWrap>
-  );
-}
+/** The AI clients, the one address and the memory: left to right, or top to bottom on a phone. */
+export const MemoryMap = (): React.JSX.Element => (
+  <Drawing label="Your AI clients connect to one address, and behind it is your memory: markdown files that you own.">
+    <Part title="Your AI">
+      <Clients />
+    </Part>
+    <Arrow />
+    <Part title="One address" hot>
+      <Address value={MCP_ENDPOINT} />
+    </Part>
+    <Arrow />
+    <Part title="Your memory">
+      <div className="flex flex-col gap-2 font-mono text-sm">
+        {FILES.map((f) => (
+          <span key={f}>{f}</span>
+        ))}
+      </div>
+      <span className="text-sm text-muted-foreground">Markdown files you own</span>
+    </Part>
+  </Drawing>
+);

@@ -30,7 +30,13 @@
       "title": "Docs",
       "icon": "book",
       "order": 40,
-      "pages": [],
+      "pages": [
+        "/mcp-server",
+        "/mcps",
+        "/connectors",
+        "/reference",
+        "/reference/*"
+      ],
       "nav": [
         {
           "title": "Get started",
@@ -38,56 +44,71 @@
             {
               "title": "Overview",
               "path": ""
-            },
-            {
-              "title": "MCP server",
-              "path": "mcp-server"
-            },
-            {
-              "title": "MCPs",
-              "path": "mcps"
-            },
-            {
-              "title": "Connectors",
-              "path": "connectors"
             }
           ]
         },
         {
-          "title": "Memory",
+          "title": "Connect to platform",
           "items": [
             {
-              "title": "Connect a client",
-              "path": "connect"
+              "title": "Claude",
+              "path": "claude"
             },
             {
               "title": "Claude Code",
               "path": "claude-code"
             },
             {
-              "title": "Claude",
-              "path": "claude"
+              "title": "ChatGPT",
+              "path": "chatgpt"
+            },
+            {
+              "title": "Grok Build (Cursor)",
+              "path": "cursor"
             },
             {
               "title": "VS Code",
               "path": "vs-code"
             },
             {
-              "title": "Cursor",
-              "path": "cursor"
+              "title": "GitHub Copilot",
+              "path": "github-copilot"
             },
             {
-              "title": "ChatGPT",
-              "path": "chatgpt"
+              "title": "GitHub Copilot app",
+              "path": "github-copilot-app"
             },
             {
               "title": "Grok",
               "path": "grok"
             },
             {
+              "title": "Other clients",
+              "path": "connect"
+            }
+          ]
+        },
+        {
+          "title": "Use your memory",
+          "items": [
+            {
               "title": "Prompt examples",
               "path": "prompt-examples"
-            },
+            }
+          ]
+        },
+        {
+          "title": "Help",
+          "items": [
+            {
+              "title": "Troubleshoot",
+              "path": "troubleshoot"
+            }
+          ]
+        },
+        {
+          "title": "API",
+          "items": [
             {
               "title": "MCP tools",
               "path": "mcp-tools"
@@ -95,15 +116,6 @@
             {
               "title": "REST API",
               "path": "rest-api"
-            }
-          ]
-        },
-        {
-          "title": "Resources",
-          "items": [
-            {
-              "title": "Troubleshoot",
-              "path": "troubleshoot"
             }
           ]
         }

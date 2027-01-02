@@ -1,8 +1,11 @@
 import { download, fail, type ApiContext } from '@agentage/extension';
 import { FAVICON_BASE64 } from '../lib/docs/assets/favicon.js';
-import { docsMarkdown, fullMarkdown, llmsTxt, pageMarkdown } from '../lib/docs/markdown.js';
+import { mirrorOf } from '../lib/docs/doc-urls.js';
+import { llmsTxt } from '../lib/docs/llms-txt.js';
+import { docsMarkdown, fullMarkdown } from '../lib/docs/markdown.js';
+import { pageMarkdown } from '../lib/docs/page-markdown.js';
 import { robotsTxt, sitemapXml } from '../lib/docs/host-files.js';
-import { getDoc, PAGES } from '../lib/docs/registry.js';
+import { PAGES } from '../lib/docs/registry.js';
 
 const MARKDOWN = 'text/markdown';
 const PLAIN = 'text/plain';
@@ -25,7 +28,7 @@ export function create({ route, rootRoute }: ApiContext) {
   const llmsFull = () => text(fullMarkdown(PAGES), `${PLAIN}; charset=utf-8`);
   const docsMd = () => text(docsMarkdown(), `${MARKDOWN}; charset=utf-8`);
   const onePage = (slug: string) => {
-    const page = slug === 'index' ? undefined : getDoc(slug);
+    const page = PAGES.find((p) => mirrorOf(p.slug) === slug);
     if (!page) throw fail('NOT_FOUND', `No page ${slug}`);
     return text(pageMarkdown(page), `${MARKDOWN}; charset=utf-8`);
   };
@@ -48,9 +51,9 @@ export function create({ route, rootRoute }: ApiContext) {
   rootRoute('/sitemap.xml', root('The sitemap of the docs pages', XML), sitemap);
   rootRoute('/favicon.ico', root('The favicon of the docs host', ICON), favicon);
   for (const p of PAGES) {
-    if (p.slug === '') continue;
+    const slug = mirrorOf(p.slug);
     const md = root(`The ${p.title} page as markdown`, MARKDOWN);
-    rootRoute(`/${p.slug}.md`, md, () => onePage(p.slug));
-    rootRoute(`/docs/${p.slug}.md`, md, () => onePage(p.slug));
+    rootRoute(`/${slug}.md`, md, () => onePage(slug));
+    rootRoute(`/docs/${slug}.md`, md, () => onePage(slug));
   }
 }

@@ -1,6 +1,7 @@
 import type { DocPage } from '../types.js';
 import {
   MCPS_URL,
+  SWITCH_NOTE,
   MCP_ALIAS_URL,
   MCP_ENDPOINT_URL,
   MCP_MEMORY_URL,
@@ -33,7 +34,7 @@ export const mcpsDoc: DocPage = {
         },
         {
           type: 'p',
-          md: `A switch acts only for a client at \`${MCP_ENDPOINT_URL}\` that uses a token made in the MCPs app. There, a call to a tool that is off fails. A switch does not act at \`${MCP_MEMORY_URL}\` or \`${MCP_ALIAS_URL}\`. It also does not act for a token or an OAuth sign-in that has only memory rights. In these cases, every memory tool that the rights allow still runs. The switch of a [connector](/docs/connectors) acts on each call.`,
+          md: `${SWITCH_NOTE} The one address is \`${MCP_ENDPOINT_URL}\`. There, a call to a tool that is off fails. A switch also does not act at \`${MCP_MEMORY_URL}\` or \`${MCP_ALIAS_URL}\`. Where no switch acts, every memory tool that the rights allow still runs. The switch of a [connector](/docs/connectors) acts on each call.`,
         },
         {
           type: 'p',

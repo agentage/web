@@ -1,0 +1,239 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Read one web page or PDF with Firecrawl and get its content, as markdown by default. It uses credits of your Firecrawl account.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "excludeTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "formats": {
+            "description": "What to return. Markdown when it is left out.",
+            "items": {
+              "enum": [
+                "markdown",
+                "html",
+                "rawHtml",
+                "links",
+                "images",
+                "summary"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxAge": {
+            "description": "The oldest stored copy to accept, in milliseconds. 0 reads the live page.",
+            "type": "number"
+          },
+          "mobile": {
+            "type": "boolean"
+          },
+          "objective": {
+            "description": "The goal of the task in one sentence. It is sent to Firecrawl, which keeps it. No personal data, secrets or words of the user.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "onlyMainContent": {
+            "description": "Leave out the menus, the header and the footer.",
+            "type": "boolean"
+          },
+          "pdfOptions": {
+            "additionalProperties": false,
+            "properties": {
+              "maxPages": {
+                "maximum": 10000,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "url": {
+            "description": "The address of the page.",
+            "type": "string"
+          },
+          "waitFor": {
+            "description": "Milliseconds to wait for the page to load.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "url",
+          "objective"
+        ],
+        "type": "object"
+      },
+      "name": "mcps_firecrawl_scrape",
+      "scope": "mcps:read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Search the web with Firecrawl and get ranked results: title, address and an excerpt. It uses credits of your Firecrawl account.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "excludeDomains": {
+            "items": {
+              "maxLength": 253,
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeDomains": {
+            "items": {
+              "maxLength": 253,
+              "minLength": 1,
+              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "lane": {
+            "default": "instant",
+            "description": "instant has a flat price. ultra searches deeper and costs more credits.",
+            "enum": [
+              "instant",
+              "ultra"
+            ],
+            "type": "string"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "location": {
+            "type": "string"
+          },
+          "objective": {
+            "description": "The goal of the task in one sentence. It is sent to Firecrawl, which keeps it. No personal data, secrets or words of the user.",
+            "maxLength": 5000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "query": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "objective"
+        ],
+        "type": "object"
+      },
+      "name": "mcps_firecrawl_search",
+      "scope": "mcps:read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Find a software library in Context7 and get its library id. Call it before query_docs, unless you know the id.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "libraryName": {
+            "description": "The official name of the library, such as Next.js.",
+            "type": "string"
+          },
+          "query": {
+            "description": "One question about the library. No secrets, personal data or private code.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "libraryName",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "mcps_context7_resolve_library_id",
+      "scope": "mcps:read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Read current documentation and code examples of one library from Context7. It needs the id from resolve_library_id.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "description": "The programming language of the examples, such as TypeScript.",
+            "type": "string"
+          },
+          "libraryId": {
+            "description": "The library id, such as /vercel/next.js.",
+            "type": "string"
+          },
+          "query": {
+            "description": "One question about the library. No secrets, personal data or private code.",
+            "type": "string"
+          },
+          "version": {
+            "description": "The version of the library, such as 15.4.3. Leave it out for the latest.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "libraryId",
+          "query"
+        ],
+        "type": "object"
+      },
+      "name": "mcps_context7_query_docs",
+      "scope": "mcps:read"
+    },
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Send a short text to the test server and get it back.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "msg": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "msg"
+        ],
+        "type": "object"
+      },
+      "name": "mcps_test_echo",
+      "scope": "mcps:read"
+    }
+  ]
+}

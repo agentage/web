@@ -1,0 +1,1782 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "infrastructure",
+    "version": "2027.102.1"
+  },
+  "components": {
+    "securitySchemes": {
+      "pat": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              },
+              "agcid": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "agcid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "paths": {
+    "/api/infrastructure/ping": {
+      "get": {
+        "summary": "Answer pong",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "msg"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/stats": {
+      "get": {
+        "summary": "Host or container samples, grouped as the logs api groups them",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "host",
+                "container"
+              ]
+            }
+          },
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "host",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][\\w.-]{0,127}$"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][\\w.-]{0,127}$"
+            }
+          },
+          {
+            "name": "bucket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1m",
+                "5m",
+                "1h",
+                "1d"
+              ]
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{1,4}[mhd]$"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "host",
+                "name",
+                "cpu",
+                "cpu_avg",
+                "cpu_max",
+                "mem",
+                "mem_max",
+                "disk",
+                "disk_max",
+                "load1",
+                "cores",
+                "mem_bytes",
+                "mem_total",
+                "disk_bytes",
+                "disk_total",
+                "load5",
+                "load15",
+                "iowait",
+                "iowait_max",
+                "net_rx",
+                "net_tx",
+                "net_rx_max",
+                "net_tx_max",
+                "containers",
+                "limit",
+                "at"
+              ]
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {}
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/usage": {
+      "get": {
+        "summary": "The usage numbers of one named view: a fixed read of the logs api of core",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "day",
+                "tests",
+                "week",
+                "week-trend",
+                "day-trend",
+                "hosts-day",
+                "hosts-week",
+                "routers",
+                "router-trend",
+                "health",
+                "checks",
+                "size",
+                "last",
+                "series",
+                "routes",
+                "month",
+                "types",
+                "clients",
+                "callers",
+                "errors",
+                "error-places",
+                "jobs",
+                "levels",
+                "versions",
+                "router-series"
+              ]
+            }
+          },
+          {
+            "name": "apphost",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          },
+          {
+            "name": "extension",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "apphost": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "extension": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "bucket": {
+                                "description": "the start of the time step",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "requests": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "failed": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "availability": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "users": {
+                                "description": "distinct callers",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p50": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p90": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p95": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "p99": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "lastSeen": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "kind": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "route": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "method": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "user_type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "client": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "version": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "level": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "type": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "count": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "where": {
+                                "description": "the route, tool or job that failed, masked",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "firstSeen": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "job": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "runs": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "part": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "to": {
+                                "description": "ok, degraded or unavailable",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "check": {
+                                "description": "the check that moved, masked",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "at": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "worst": {
+                                "description": "the worst state of the checks of a part",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "checks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "state": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "state"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "name": {
+                                "description": "the name of a database, as in /apphosts",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "bytes": {
+                                "description": "the newest size of a database",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "caller": {
+                                "description": "a short opaque id, anonymous or other",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "message": {
+                                "description": "one error of the group, masked, at most 200 characters",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "trace": {
+                                "description": "the trace id of one error of the group",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "truncated": {
+                          "type": "boolean",
+                          "description": "true: more groups exist than the answer has; never with last"
+                        },
+                        "from": {
+                          "description": "last and month: the oldest day that is known; null: 29 days back",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "rows",
+                        "truncated"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/lines": {
+      "get": {
+        "summary": "The newest log lines, the slowest or slow requests or the newest errors of one extension, masked",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "list",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "slowest",
+                "slow",
+                "errors"
+              ]
+            }
+          },
+          {
+            "name": "apphost",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          },
+          {
+            "name": "extension",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "only with the list errors: the lines of one error",
+              "type": "string",
+              "pattern": "^[A-Za-z_$][\\w$.]{0,79}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "at": {
+                                "type": "string"
+                              },
+                              "level": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "part": {
+                                "type": "string"
+                              },
+                              "message": {
+                                "type": "string",
+                                "description": "at most 200 characters; an email, a token or an IP address is [hidden]"
+                              },
+                              "method": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "route": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "status": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "ms": {
+                                "description": "null on a line that measures no time",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "ownMs": {
+                                "description": "slow: ms is the time at the host router, this the time in the extension",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "ownFast": {
+                                "description": "slow: the time in the extension was under 1 s",
+                                "type": "boolean"
+                              },
+                              "trace": {
+                                "description": "the trace id",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "at",
+                              "level",
+                              "kind",
+                              "part",
+                              "message",
+                              "method",
+                              "route",
+                              "status",
+                              "ms",
+                              "trace"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "cut": {
+                          "type": "boolean",
+                          "description": "one error or slow: the read ended before it had all of them"
+                        },
+                        "total": {
+                          "description": "slow: the slow requests that were read",
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "rows",
+                        "cut"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/apphosts": {
+      "get": {
+        "summary": "The hostname, extensions, stores, databases and setting names of each app host, from the estate state of core (GET /api/cloud/state)",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "the app host id of estate.yaml, as in a container name apphost-<id>_"
+                          },
+                          "host": {
+                            "type": "string",
+                            "description": "its hostname, from the url core reads for it"
+                          },
+                          "extensions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "version": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "version"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "the extensions of its installation.json with their release; none when unknown"
+                          },
+                          "purpose": {
+                            "description": "what the estate has the host for",
+                            "type": "string",
+                            "enum": [
+                              "user",
+                              "admin",
+                              "test"
+                            ]
+                          },
+                          "purposeNote": {
+                            "description": "a short text of the estate beside it",
+                            "type": "string",
+                            "maxLength": 80
+                          },
+                          "program": {
+                            "description": "the pinned version of the app host program",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "access": {
+                            "description": "the role a person needs to open the host; null: everyone",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "stores": {
+                            "description": "the store kind of each extension that has one",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "extension": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "extension",
+                                "kind"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "databases": {
+                            "description": "the databases in its data service",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "extension": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "extension",
+                                "name",
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "settings": {
+                            "description": "the names of the settings that it sets",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "extension": {
+                                  "type": "string"
+                                },
+                                "names": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "extension",
+                                "names"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "host",
+                          "extensions"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/history": {
+      "get": {
+        "summary": "The pins and deploys of the last 30 days, for one app host or one extension of it",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apphost",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          },
+          {
+            "name": "extension",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "leaves out the program changes",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "pins": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "at": {
+                                    "type": "string",
+                                    "description": "when core saw the change, not the time of the deploy"
+                                  },
+                                  "apphost": {
+                                    "type": "string"
+                                  },
+                                  "extension": {
+                                    "description": "null for a program change",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "pin",
+                                      "added",
+                                      "removed",
+                                      "program"
+                                    ]
+                                  },
+                                  "from": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "to": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "at",
+                                  "apphost",
+                                  "extension",
+                                  "type",
+                                  "from",
+                                  "to"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "newest first; null: not read"
+                        },
+                        "deploys": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "at": {
+                                    "type": "string",
+                                    "description": "when core saw the result"
+                                  },
+                                  "result": {
+                                    "type": "string",
+                                    "description": "pass, fail, held or rerun"
+                                  },
+                                  "commit": {
+                                    "description": "the short estate commit",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "at",
+                                  "result",
+                                  "commit"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "newest first, of the whole estate, as core names no app host; null: not read"
+                        },
+                        "note": {
+                          "description": "which part was not read; cut at 200 changes: older deploys can be missing",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "truncated": {
+                          "type": "boolean",
+                          "description": "true: older rows were cut"
+                        }
+                      },
+                      "required": [
+                        "pins",
+                        "deploys",
+                        "note",
+                        "truncated"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/host-docs": {
+      "get": {
+        "summary": "What each app host says about itself in its public document, kept for 60 seconds",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "the app host id, as in GET /apphosts"
+                          },
+                          "answered": {
+                            "type": "boolean",
+                            "description": "false: the host gave no readable answer"
+                          },
+                          "program": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "the version of the app host program; null when not told"
+                          },
+                          "shell": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "the version of its app shell; null when it has none"
+                          },
+                          "primary": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "the extension at the root of the host"
+                          },
+                          "extensions": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                "version": {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                "state": {
+                                  "type": "string",
+                                  "enum": [
+                                    "running",
+                                    "starting",
+                                    "failed",
+                                    "disabled",
+                                    "down"
+                                  ]
+                                },
+                                "parts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  }
+                                },
+                                "app": {
+                                  "type": "boolean",
+                                  "description": "true: it has a UI in the shell"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "version",
+                                "state",
+                                "parts",
+                                "app"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "answered",
+                          "program",
+                          "shell",
+                          "primary",
+                          "extensions"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/infrastructure/record": {
+      "get": {
+        "summary": "The parts, tools and routes of one extension, from its public record",
+        "security": [
+          {
+            "pat": [
+              "infrastructure:admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apphost",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          },
+          {
+            "name": "extension",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,47}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "record": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "version": {
+                                  "type": "string",
+                                  "maxLength": 200
+                                },
+                                "builtAt": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 200
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "parts": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "description": "the part kinds: api, mcp, worker, app, pages, ui, store"
+                                },
+                                "pages": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "title": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "path": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      }
+                                    },
+                                    "required": [
+                                      "title",
+                                      "path"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "tools": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      "scope": {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "scope"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "widgets": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  }
+                                },
+                                "commands": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  }
+                                },
+                                "store": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        "migrations": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "kind"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "its kind only: a database name is never in the record"
+                                },
+                                "hasApi": {
+                                  "type": "boolean",
+                                  "description": "true when the record names an openapi document"
+                                }
+                              },
+                              "required": [
+                                "version",
+                                "builtAt",
+                                "parts",
+                                "pages",
+                                "tools",
+                                "widgets",
+                                "commands",
+                                "store",
+                                "hasApi"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "null: no public record was read"
+                        },
+                        "routes": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "method": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "path": {
+                                    "type": "string",
+                                    "maxLength": 200
+                                  },
+                                  "summary": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "scope": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "maxLength": 200
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "description": "public, or the scope the route needs; null when not told"
+                                  }
+                                },
+                                "required": [
+                                  "method",
+                                  "path",
+                                  "summary",
+                                  "scope"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "the routes of its openapi document; [] with no api, null when it was not read"
+                        }
+                      },
+                      "required": [
+                        "record",
+                        "routes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

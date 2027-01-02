@@ -8,5 +8,7 @@
   "dashboard": "https://platform.agentage.io/memory",
   "docs": "https://docs.agentage.io",
   "site": "https://agentage.io/llms.txt",
+  "privacy": "https://agentage.io/privacy",
+  "terms": "https://agentage.io/terms",
   "sitemap": "https://agentage.io/sitemap.xml"
 }
