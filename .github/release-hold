@@ -1,1 +1,2 @@
 # One line per extension folder that a merge must not release yet: the folder name, then why.
+docs the API reference and the new guides land in a series of pull requests; the last one removes this line
