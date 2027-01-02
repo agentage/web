@@ -1,3 +1,4 @@
+import { isText } from './body-text.js';
 import type { RefExtension, RefField, RefRoute } from './reference.types.js';
 
 /** What a reader typed: the path and query fields by name, and the JSON body as text. */
@@ -45,8 +46,6 @@ export const requestPath = (route: RefRoute, values: RequestValues): string => {
 
 export const needsToken = ({ scope }: RefRoute): boolean =>
   scope !== 'public' && scope !== 'optional';
-
-const isText = (type = '') => /json|^text\/|xml/.test(type);
 
 const quoted = (text: string) => `'${text.replaceAll("'", `'\\''`)}'`;
 

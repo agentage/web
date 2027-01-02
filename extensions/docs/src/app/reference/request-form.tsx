@@ -2,6 +2,7 @@ import { Button } from '@agentage/components/button';
 import { FormField } from '@agentage/components/form-field';
 import { Input, Textarea } from '@agentage/components/input';
 import { useState } from 'react';
+import { parseJson } from '../../lib/docs/reference/body-text.js';
 import type { RefField, RefRoute } from '../../lib/docs/reference/reference.types.js';
 import {
   fieldValue,
@@ -36,14 +37,7 @@ const Field = ({ field, focus, values, onChange }: FieldProps) => (
   </FormField>
 );
 
-export const isJson = (text: string): boolean => {
-  try {
-    JSON.parse(text);
-    return true;
-  } catch {
-    return false;
-  }
-};
+export const isJson = (text: string): boolean => parseJson(text) !== undefined;
 
 const Body = ({ values, onChange }: Omit<Props, 'route'>) => {
   const valid = isJson(values.body);

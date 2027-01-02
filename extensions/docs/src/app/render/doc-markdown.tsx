@@ -1,6 +1,7 @@
 import { Markdown } from '@agentage/components/markdown';
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { GUIDES } from '../../lib/docs/registry.js';
+import { isPlainClick } from '../plain-click.js';
 
 // Markdown table cells wrap; a table still too wide scrolls in its own box (min-w-0 column).
 // The copy button of a code box is in its language bar. A link that starts a list row is 24 px high.
@@ -51,7 +52,7 @@ export const DocMarkdown = ({ children, go, className }: Props) => {
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     const href = (e.target as HTMLElement).closest('a')?.getAttribute('href');
     const path = href ? docPathOf(href) : null;
-    if (path === null || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (path === null || !isPlainClick(e)) return;
     e.preventDefault();
     go(path);
   };

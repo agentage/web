@@ -1,8 +1,8 @@
 import { NavHeading, NavItem, NavList } from '@agentage/components/nav-list';
-import type { MouseEvent } from 'react';
 import { ADMIN_NAV, type DocNavEntry, type DocNavGroup } from '../../lib/docs/nav.js';
 import { REFERENCE_SLUG } from '../../lib/docs/reference/slug.js';
 import { referenceSlug, SOURCES } from '../../lib/docs/reference/sources.js';
+import { isPlainClick } from '../plain-click.js';
 import { LockIcon } from './badges.js';
 
 const rowsOf = (admin: boolean): DocNavEntry[] =>
@@ -24,8 +24,6 @@ const GROUPS: (DocNavGroup & { locked?: boolean })[] = [
 ];
 
 type Go = (path: string) => void;
-
-const isPlainClick = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0);
 
 const Row = ({ item, slug, go }: { item: DocNavEntry; slug: string; go: Go }) => (
   <NavItem

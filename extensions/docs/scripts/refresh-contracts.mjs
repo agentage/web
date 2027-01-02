@@ -1,5 +1,5 @@
 // Copies the public contracts of reference/sources.json from the live hosts; --check writes nothing.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const DOCS = new URL('../src/lib/docs/', import.meta.url);
 const OUT = new URL('contracts/', DOCS);
@@ -98,5 +98,6 @@ if (process.argv.includes('--check')) {
     mkdirSync(new URL('.', new URL(name, OUT)), { recursive: true });
     writeFileSync(new URL(name, OUT), textOf(name));
   }
+  for (const name of gone) rmSync(new URL(name, OUT));
   console.log(changed.length ? `wrote ${changed.join(', ')}` : 'no change');
 }

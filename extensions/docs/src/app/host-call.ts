@@ -1,3 +1,5 @@
+import { isText } from '../lib/docs/reference/body-text.js';
+
 // The one place that calls past `/api/docs`, which is all that `useAppHost().api` reaches.
 const TIMEOUT_MS = 30_000;
 
@@ -16,8 +18,6 @@ export interface HostAnswer {
   text: string | null;
   size: number;
 }
-
-const isText = (type: string) => /json|^text\/|xml|javascript/.test(type);
 
 const answerOf = async (res: Response, started: number): Promise<HostAnswer> => {
   const data = await res.arrayBuffer();

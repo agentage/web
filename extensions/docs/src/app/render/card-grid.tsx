@@ -1,5 +1,6 @@
 import { Card, CardDescription, CardHeader, CardTitle } from '@agentage/components/card';
 import type { DocCard } from '../../lib/docs/types.js';
+import { isPlainClick } from '../plain-click.js';
 
 type Go = (path: string) => void;
 
@@ -9,7 +10,7 @@ const PageLink = ({ card, go }: { card: DocCard; go: Go }) => (
     data-card-activator
     className="text-inherit no-underline outline-none after:absolute after:inset-0"
     onClick={(e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (!isPlainClick(e)) return;
       e.preventDefault();
       go(card.slug);
     }}
