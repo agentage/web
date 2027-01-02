@@ -1,10 +1,5 @@
 import { Badge } from '@agentage/components/badge';
 import { CodeBlock } from '@agentage/components/code-block';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@agentage/components/collapsible';
 import { Table, TableBody, TableCell, TableRow } from '@agentage/components/table';
 import type { ReactNode } from 'react';
 import type {
@@ -16,10 +11,13 @@ import type {
   ToolBadgeColor,
   ToolGroup,
 } from '../../lib/docs/types.js';
+import { hintsOf } from '../../lib/docs/tool-contracts.js';
+import { HiddenHead } from './hidden-head.js';
+import { Row } from './row.js';
 
 type Variant = 'success' | 'info' | 'warning' | 'secondary' | 'destructive';
 
-const METHOD: Record<HttpMethod, Variant> = {
+export const METHOD: Record<HttpMethod, Variant> = {
   GET: 'success',
   POST: 'info',
   PUT: 'warning',
@@ -33,14 +31,14 @@ const VERB: Record<ToolBadgeColor, Variant> = {
   delete: 'destructive',
 };
 
-const Label = ({ children }: { children: ReactNode }) => (
+export const Label = ({ children }: { children: ReactNode }) => (
   <p className="mt-4 mb-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
     {children}
   </p>
 );
 
 // The texts of a row are one line of markdown: only `code` is used.
-const Inline = ({ text }: { text: string }) =>
+export const Inline = ({ text }: { text: string }) =>
   text.split('`').map((part, i) =>
     i % 2 ? (
       <code key={i} className="font-mono">
@@ -51,7 +49,7 @@ const Inline = ({ text }: { text: string }) =>
     )
   );
 
-const Cells = ({ cells }: { cells: ReactNode[] }) => (
+export const Cells = ({ cells }: { cells: ReactNode[] }) => (
   <TableRow>
     {cells.map((c, i) => (
       <TableCell key={i} className={i < 2 ? 'font-mono text-xs whitespace-nowrap' : 'text-xs'}>
@@ -61,46 +59,41 @@ const Cells = ({ cells }: { cells: ReactNode[] }) => (
   </TableRow>
 );
 
+// The type and the text go under each other, so a phone has room for both.
+const ArgRow = ({ arg }: { arg: EndpointArg | ToolArg }) => (
+  <TableRow>
+    <TableCell className="w-28 py-2 align-top font-mono text-xs [overflow-wrap:anywhere] whitespace-normal sm:w-40">
+      {arg.name}
+    </TableCell>
+    <TableCell className="py-2 align-top text-xs [overflow-wrap:anywhere] whitespace-normal">
+      <span className="font-mono text-muted-foreground">
+        {'required' in arg ? `${arg.type}, ${arg.required}` : arg.type}
+      </span>
+      <p className="m-0 mt-1">
+        <Inline text={arg.description} />
+      </p>
+    </TableCell>
+  </TableRow>
+);
+
 const ArgTable = ({ rows }: { rows: (EndpointArg | ToolArg)[] }) => (
   <Table>
+    <HiddenHead names={['Name', 'Type and description']} />
     <TableBody>
       {rows.map((r) => (
-        <Cells
-          key={r.name}
-          cells={[
-            r.name,
-            r.type,
-            ...('required' in r ? [r.required] : []),
-            <Inline key="d" text={r.description} />,
-          ]}
-        />
+        <ArgRow key={r.name} arg={r} />
       ))}
     </TableBody>
   </Table>
 );
 
-type RowProps = {
-  badge: ReactNode;
-  name: string;
-  summary: string;
-  status: string;
-  children: ReactNode;
-};
-
-const Row = ({ badge, name, summary, status, children }: RowProps) => (
-  <Collapsible className="rounded-lg border border-border bg-card">
-    <CollapsibleTrigger className="w-full px-4 py-3 text-left">
-      <span className="flex min-w-0 flex-1 items-center gap-3">
-        {badge}
-        <span className="font-mono text-sm">{name}</span>
-        <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:inline">
-          {summary}
-        </span>
-        <Badge variant="outline">{status}</Badge>
-      </span>
-    </CollapsibleTrigger>
-    <CollapsibleContent className="border-t border-border px-4 py-4">{children}</CollapsibleContent>
-  </Collapsible>
+const Note = ({ label, text }: { label: string; text: string }) => (
+  <>
+    <Label>{label}</Label>
+    <p className="m-0 text-xs text-muted-foreground">
+      <Inline text={text} />
+    </p>
+  </>
 );
 
 const Group = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -132,7 +125,7 @@ export const EndpointList = ({ groups }: { groups: EndpointGroup[] }) => (
             badge={<Badge variant={METHOD[e.method]}>{e.method}</Badge>}
             name={e.path}
             summary={e.summary}
-            status={e.scope}
+            status={<Badge variant="outline">{e.scope}</Badge>}
           >
             <p className="m-0 text-sm text-muted-foreground">
               <Inline text={e.description} />
@@ -174,23 +167,21 @@ export const ToolList = ({ groups }: { groups: ToolGroup[] }) => (
             badge={<Badge variant={VERB[t.color]}>{t.verb}</Badge>}
             name={t.name}
             summary={t.summary}
-            status="Live · frozen"
+            status={<Badge variant="outline">{t.scope}</Badge>}
           >
             <p className="m-0 text-sm text-muted-foreground">
               <Inline text={t.description} />
             </p>
+            <Note label="Scope and hints" text={hintsOf(t)} />
+            <Note label="When to use" text={t.when} />
+            <Note label="Errors" text={t.errors} />
             <Label>Arguments</Label>
             <ArgTable rows={t.args} />
             <Label>Example input</Label>
             <CodeBlock code={t.input} language="json" />
             <Label>Result</Label>
             <CodeBlock code={t.result} language="json" />
-            {t.behavior && (
-              <>
-                <Label>Behavior</Label>
-                <p className="m-0 text-xs text-muted-foreground">{t.behavior}</p>
-              </>
-            )}
+            {t.behavior && <Note label="Behavior" text={t.behavior} />}
           </Row>
         ))}
       </Group>

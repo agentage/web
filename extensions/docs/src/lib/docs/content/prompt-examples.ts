@@ -1,4 +1,5 @@
 import type { DocPage } from '../types.js';
+import { everydaySection, standingSection } from './prompt-sections.js';
 
 // Task-based prompt library: one section per job, each with a copy-ready prompt
 // and the tools it lands on. Tool names + behavior mirror lib/mcp-docs.ts.
@@ -15,21 +16,7 @@ export const promptExamplesDoc: DocPage = {
     'prompt library',
   ],
   sections: [
-    {
-      id: 'before-you-start',
-      title: 'Before you start',
-      blocks: [
-        {
-          type: 'p',
-          md: 'Every prompt below assumes your client is connected - see [Connect a client](/docs/connect). Paste one into Claude, Cursor, ChatGPT, or any other connected client and it calls the matching `memory_*` tool for you; you never name a tool yourself.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          md: 'Notes are addressed by path, like `projects/acme/decisions.md`. Name the path when you know it, and let the agent search when you do not. Search is literal keyword matching, so one distinctive keyword beats a full sentence - see the [MCP tools](/docs/mcp-tools) reference for the exact contracts.',
-        },
-      ],
-    },
+    everydaySection,
     {
       id: 'save',
       title: 'Save knowledge as you work',
@@ -197,40 +184,6 @@ export const promptExamplesDoc: DocPage = {
         },
       ],
     },
-    {
-      id: 'standing',
-      title: 'Standing instructions',
-      blocks: [
-        {
-          type: 'p',
-          md: 'A prompt you paste every day belongs in the agent instructions instead. Drop this into a `CLAUDE.md`, a rules file, or a system prompt, and the agent checks memory before answering and saves what is worth keeping without being asked.',
-        },
-        {
-          type: 'code',
-          language: 'markdown',
-          code: [
-            '## Memory',
-            '',
-            'You have Agentage Memory connected over MCP: `memory_search`, `memory_read`,',
-            '`memory_write`, `memory_edit`, `memory_list`, `memory_delete`.',
-            '',
-            '- Before answering anything about this project, search memory for the project',
-            '  name and read the top hits. Say what you found before you start.',
-            '- When we settle a decision, a convention, or a gotcha, save it: append to the',
-            '  note that already covers the topic, or create one under `projects/<name>/`.',
-            '- Prefer editing an existing note over writing a second note on the same topic.',
-            '- Keep entries short and dated. Notes are markdown, addressed by path.',
-            '- Never write secrets, tokens, or credentials to memory.',
-          ].join('\n'),
-          caption:
-            'Paste into your agent instructions once; it applies to every session after that.',
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          md: 'The memory tools only fire when a request is about your notes. Everyday questions - facts, maths, writing - are answered normally, without touching your memory.',
-        },
-      ],
-    },
+    standingSection,
   ],
 };

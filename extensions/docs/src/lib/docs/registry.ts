@@ -10,18 +10,21 @@ import { promptExamplesDoc } from './content/prompt-examples.js';
 import { restApiDoc } from './content/rest-api.js';
 import { troubleshootDoc } from './content/troubleshoot.js';
 
-// The order of the live registry; the overview has the slug ''.
-export const PAGES: DocPage[] = [
+/** Every guide, also one with `audience: 'admin'`, in the order of the menu; the overview has the slug ''. */
+export const GUIDES: DocPage[] = [
   overviewDoc,
-  mcpServerDoc,
+  ...clientDocs,
+  connectDoc,
   mcpsDoc,
   connectorsDoc,
-  connectDoc,
-  ...clientDocs,
   promptExamplesDoc,
-  restApiDoc,
-  mcpToolsDoc,
   troubleshootDoc,
+  mcpToolsDoc,
+  restApiDoc,
+  mcpServerDoc,
 ];
+
+/** The public pages: llms.txt, the sitemap, the mirrors and the manifest have only these. */
+export const PAGES: DocPage[] = GUIDES.filter((p) => p.audience !== 'admin');
 
 export const getDoc = (slug: string): DocPage | undefined => PAGES.find((p) => p.slug === slug);

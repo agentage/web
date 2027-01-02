@@ -1,168 +1,57 @@
-import type { DocBlock, DocNavItem, DocPage } from '../types.js';
-import {
-  CHATGPT_CONNECTORS_URL,
-  CLAUDE_ADD_URL,
-  CLAUDE_CODE_COMMAND,
-  CLAUDE_CODE_MCP_JSON,
-  CURSOR_ADD_URL,
-  CURSOR_MCP_JSON,
-  MCP_ENDPOINT_URL as ENDPOINT,
-  VSCODE_ADD_URL,
-} from '../constants.js';
+import type { DocBlock, DocCard, DocNavItem, DocPage, DocSection } from '../types.js';
+import { CHECK_ASK, CHECK_SAVE } from '../constants.js';
+import { CLIENTS } from './client-defs.js';
+import type { ClientDef } from './client-parts.js';
 
-// One entry per MCP client. Each becomes its own doc page nested under
-// "Connect a client" in the sidebar. Setup copy mirrors the canonical
-// CLIENT_GUIDES in agentage/landing .../lib/mcp-docs.ts.
-interface ClientDef {
-  /** URL slug + nav order. */
-  slug: string;
-  /** Sidebar label (kept short). */
-  nav: string;
-  /** Page H1. */
-  title: string;
-  lede: string;
-  /** Markdown setup instructions (fallback when setupBlocks is unset). */
-  setup: string;
-  /** Rich setup blocks (e.g. config-variant tabs) - overrides `setup`. */
-  setupBlocks?: DocBlock[];
-}
+/** What is left to do after the button, then the other ways. */
+export const stepsOf = ({ steps, ways }: ClientDef): DocBlock[] => {
+  const [first, ...more] = ways;
+  const after: DocBlock = { type: 'p', md: steps };
+  if (!first) return [after];
+  if (!more.length)
+    return [after, { type: 'p', md: `If the button does not work, do this:\n\n${first.md}` }];
+  return [after, { type: 'p', md: 'Other ways to connect:' }, { type: 'clienttabs', tabs: ways }];
+};
 
-const CLIENTS: ClientDef[] = [
-  {
-    slug: 'claude-code',
-    nav: 'Claude Code',
-    title: 'Claude Code',
-    lede: 'Add the agentage server from the terminal, then sign in with OAuth.',
-    setup: `Run:
+const text = (code: string): DocBlock => ({ type: 'code', language: 'text', code });
 
-\`\`\`bash
-${CLAUDE_CODE_COMMAND}
-\`\`\`
+const checkSection = ({ checkNote }: ClientDef): DocSection => ({
+  id: 'check',
+  title: 'Check that it works',
+  blocks: [
+    ...(checkNote ? [{ type: 'p' as const, md: checkNote }] : []),
+    { type: 'p', md: 'Save something:' },
+    text(CHECK_SAVE),
+    { type: 'p', md: 'Then open a **new** chat and ask for it:' },
+    text(CHECK_ASK),
+  ],
+});
 
-Then run \`/mcp\` and complete the OAuth sign-in. A connector you add in [Claude.ai](https://claude.ai) also syncs here automatically.`,
-    setupBlocks: [
-      {
-        type: 'tabs',
-        tabs: [
-          {
-            label: 'Command',
-            language: 'bash',
-            code: CLAUDE_CODE_COMMAND,
-            caption: 'Run in your terminal, then run /mcp to complete the OAuth sign-in.',
-          },
-          {
-            label: 'Config file',
-            language: 'json',
-            code: CLAUDE_CODE_MCP_JSON,
-            caption: 'Project-scoped .mcp.json in the repo root - shared with your team.',
-          },
-        ],
-      },
-      {
-        type: 'p',
-        md: 'Then run `/mcp` and complete the OAuth sign-in. A connector you add in [Claude.ai](https://claude.ai) also syncs here automatically.',
-      },
-    ],
-  },
-  {
-    slug: 'claude',
-    nav: 'Claude',
-    title: 'Claude (Desktop & claude.ai)',
-    lede: 'Add Agentage Memory as a custom connector in Claude Desktop or claude.ai.',
-    setup: `**One-click:** [Add to Claude](${CLAUDE_ADD_URL}) - opens with the server prefilled; review, confirm, and sign in when Claude asks. Allow it on the consent page.
-
-**Manual:** Settings → Connectors → Add custom connector, paste \`${ENDPOINT}\`.`,
-  },
-  {
-    slug: 'vs-code',
-    nav: 'VS Code',
-    title: 'VS Code',
-    lede: 'Install the agentage server in VS Code with one click or a small config file.',
-    setup: `**One-click:** [Install in VS Code](${VSCODE_ADD_URL})
-
-**Manual:** add the server to \`.vscode/mcp.json\` (or run the \`MCP: Add Server\` command):
-
-\`\`\`json
-{
-  "servers": {
-    "agentage": {
-      "type": "http",
-      "url": "${ENDPOINT}"
-    }
-  }
-}
-\`\`\`
-
-VS Code opens the browser for the OAuth sign-in on first use.`,
-  },
-  {
-    slug: 'cursor',
-    nav: 'Cursor',
-    title: 'Cursor',
-    lede: 'Add the agentage server to Cursor with a deeplink or its MCP config.',
-    setup: `**One-click:** [Add to Cursor](${CURSOR_ADD_URL}), then sign in when prompted.
-
-**Manual:** add the server to \`~/.cursor/mcp.json\`:
-
-\`\`\`json
-${CURSOR_MCP_JSON}
-\`\`\``,
-  },
-  {
-    slug: 'chatgpt',
-    nav: 'ChatGPT',
-    title: 'ChatGPT',
-    lede: 'Add Agentage Memory as a custom connector (paid plans, Developer Mode).',
-    setup: `Open [Settings → Apps & Connectors](${CHATGPT_CONNECTORS_URL}) → Advanced settings → enable Developer Mode → Create (paid plans, not Free; ChatGPT has no one-click link, so add it by hand).
-
-Paste \`${ENDPOINT}\`, sign in when ChatGPT asks, and allow it on the consent page.`,
-  },
-  {
-    slug: 'grok',
-    nav: 'Grok',
-    title: 'Grok',
-    lede: 'Add Agentage Memory to Grok by pasting the MCP server URL.',
-    setup: `In Grok, add a custom MCP server and paste the endpoint URL:
-
-\`\`\`text
-${ENDPOINT}
-\`\`\`
-
-Grok opens the browser for the OAuth sign-in on first use - no API key.`,
-  },
-];
-
-const clientHref = (slug: string): string => `/docs/${slug}`;
+const NEXT_SECTION: DocSection = {
+  id: 'whats-next',
+  title: 'What is next',
+  blocks: [
+    {
+      type: 'p',
+      md: '- [Prompt examples](/docs/prompt-examples): what to ask, and how to make your AI use the memory by itself.\n- [Troubleshoot](/docs/troubleshoot): what to do when the tools are missing.',
+    },
+  ],
+};
 
 export const clientDocs: DocPage[] = CLIENTS.map((c) => ({
   slug: c.slug,
   title: c.title,
   lede: c.lede,
+  action: c.action,
   keywords: [c.nav, `${c.nav} MCP`, `connect ${c.nav}`, `${c.nav} memory`, `${c.nav} MCP server`],
-  sections: [
-    {
-      id: 'setup',
-      title: 'Setup',
-      blocks: c.setupBlocks ?? [{ type: 'p', md: c.setup }],
-    },
-    {
-      id: 'whats-next',
-      title: 'What you get',
-      blocks: [
-        {
-          type: 'callout',
-          variant: 'info',
-          md: `Once connected, ${c.title} can search, read, and write your memory through the six \`memory_*\` tools - see the [MCP server](/docs/mcp-server) page for the full tool list and limits. After you allow an OAuth sign-in on the consent page, the client gets every source that is on, but no [connector](/docs/connectors). A client that asks only for Memory gets Memory. See [Connect a client](/docs/connect).`,
-        },
-      ],
-    },
-  ],
+  sections: [{ id: 'setup', title: 'Steps', blocks: stepsOf(c) }, checkSection(c), NEXT_SECTION],
 }));
 
-/** Sidebar leaves nested under the "Connect a client" item. */
+/** The rows of the clients in the menu. */
 export const clientNavItems: DocNavItem[] = CLIENTS.map((c) => ({ label: c.nav, slug: c.slug }));
 
-/** Markdown list of client links, for the MCP server hub page. */
-export const clientLinksMd: string = CLIENTS.map(
-  (c) => `- [${c.title}](${clientHref(c.slug)})`
-).join('\n');
+/** A card for each client page, and the last one for any other client. */
+export const clientCards: DocCard[] = [
+  ...CLIENTS.map(({ nav, slug, note }) => ({ title: nav, slug, note })),
+  { title: 'Other clients', slug: 'connect', note: 'Use the address' },
+];

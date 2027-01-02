@@ -1,18 +1,18 @@
 import type { DocPage } from '../types.js';
 import {
-  MCP_AUTH_ORIGIN,
+  GENERIC_MCP_JSON,
+  GENERIC_TOKEN_MCP_JSON,
   MCP_ENDPOINT_URL as ENDPOINT,
   MCP_LEGACY_NOTE,
-  MCPS_URL,
+  SIGN_IN_STEP,
+  TOKENS_URL,
 } from '../constants.js';
-import { clientLinksMd } from './clients.js';
 
-// Generic "connect any MCP client / agent" guide - vendor-neutral, for clients
-// without a dedicated page. Endpoint + auth facts come from lib/mcp-docs.
+// The guide for a client with no page of its own.
 export const connectDoc: DocPage = {
   slug: 'connect',
-  title: 'Connect any MCP client',
-  lede: 'One address for all your agentage MCP tools. Make a token in the MCPs app, or sign in with OAuth.',
+  title: 'Other clients',
+  lede: 'Connect any client that speaks MCP. You need one address and one sign-in in the browser.',
   keywords: [
     'connect MCP client',
     'add MCP server',
@@ -24,106 +24,39 @@ export const connectDoc: DocPage = {
   sections: [
     {
       id: 'basics',
-      title: 'What you need',
+      title: 'The address',
       blocks: [
-        {
-          type: 'p',
-          md: 'Any client that speaks the **Model Context Protocol** over **Streamable HTTP** can connect to one address:',
-        },
         { type: 'code', language: 'text', code: ENDPOINT },
         {
           type: 'p',
-          md: `A token for All sources gives your client the tools of every source that is on for you. A token with picked sources opens only those. Today the sources are **Memory** and **Market**, and you can add [connectors](/docs/connectors). The [MCPs app](${MCPS_URL}) has the address, your tokens and a client config. See [MCPs](/docs/mcps).`,
+          md: `Add it to your client as a new MCP server over **Streamable HTTP**. ${SIGN_IN_STEP}`,
         },
-        { type: 'p', md: MCP_LEGACY_NOTE },
+        {
+          type: 'p',
+          md: 'Many clients take a JSON config. The top key is `mcpServers` in most clients and `servers` in VS Code:',
+        },
+        { type: 'code', language: 'json', code: GENERIC_MCP_JSON },
       ],
     },
     {
       id: 'steps',
-      title: 'Connect with the MCPs app',
-      blocks: [
-        {
-          type: 'steps',
-          steps: [
-            {
-              title: 'Open the MCPs app',
-              body: `Open [MCPs](${MCPS_URL}?tab=connect), sign in and go to the **Connect** tab.`,
-            },
-            {
-              title: 'Pick your client and make a token',
-              body: 'The page shows the token once, inside a config that is ready to copy.',
-            },
-            {
-              title: 'Add the config to your client',
-              body: 'Save it in your user settings. Do not commit a file that holds a token.',
-            },
-            {
-              title: 'Verify',
-              body: 'Ask the agent to write a note and read it back (`memory_write` then `memory_read`). The same account in every client shares one memory.',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'config',
-      title: 'Generic config',
+      title: 'If your client cannot sign in',
       blocks: [
         {
           type: 'p',
-          md: 'Most clients accept a JSON MCP config. The top-level key is `mcpServers` for most clients and `servers` for VS Code:',
+          md: `Use a token. Make one with **read and write** access on the [Tokens tab](${TOKENS_URL}); with **read** access, your AI cannot save notes. The tab shows the token once. Put it in the config in place of \`YOUR_TOKEN\`:`,
         },
-        {
-          type: 'code',
-          language: 'json',
-          code: `{
-  "mcpServers": {
-    "agentage": {
-      "type": "http",
-      "url": "${ENDPOINT}",
-      "headers": {
-        "Authorization": "Bearer YOUR_TOKEN"
-      }
-    }
-  }
-}`,
-        },
-      ],
-    },
-    {
-      id: 'oauth',
-      title: 'Sign in with OAuth',
-      blocks: [
-        {
-          type: 'p',
-          md: `A client can also sign in by itself. Add the address with no token. The client registers itself (OAuth 2.1 with PKCE and dynamic client registration) and opens a browser to **${MCP_AUTH_ORIGIN}**. Sign in there and allow the client on the consent page.`,
-        },
-        {
-          type: 'callout',
-          variant: 'info',
-          title: 'What a sign-in gets',
-          md: 'After you allow it, the client gets every source that is on, but no [connector](/docs/connectors), and stays signed in. A client that asks only for Memory gets Memory.',
-        },
-      ],
-    },
-    {
-      id: 'known-clients',
-      title: 'One-click for known clients',
-      blocks: [
-        {
-          type: 'p',
-          md: `Using one of these? The dedicated page has a one-click install plus the exact config:\n\n${clientLinksMd}`,
-        },
+        { type: 'code', language: 'json', code: GENERIC_TOKEN_MCP_JSON },
+        { type: 'p', md: 'Do not commit a file that holds a token.' },
       ],
     },
     {
       id: 'tools',
-      title: 'Tools & limits',
+      title: 'More about the address',
       blocks: [
         {
-          type: 'callout',
-          variant: 'info',
-          md: 'Memory gives every client the same six `memory_*` tools (search / read / list / write / edit / delete). See the [MCP server](/docs/mcp-server) page for the full tool reference and limitations.',
+          type: 'p',
+          md: `- The most used apps have their own page. Pick one on the [overview](/docs).\n- [MCPs](/docs/mcps): choose which tools your clients get, and make tokens.\n- [Connectors](/docs/connectors): add MCP servers of other companies with your own key.\n- [MCP server](/docs/mcp-server): how the sign-in works.\n- [MCP tools](/docs/mcp-tools): the contract of each memory tool, and the limits.\n- [Troubleshoot](/docs/troubleshoot): what to check when a client does not connect.\n\n${MCP_LEGACY_NOTE}`,
         },
       ],
     },

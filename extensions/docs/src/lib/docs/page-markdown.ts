@@ -1,11 +1,14 @@
-// Serialize a DocPage's block tree to clean, self-contained markdown - the source
-// for the per-page .md mirrors (agents fetch these). Pure and origin-free so it
-// stays statically generatable and easy to unit-test; internal links stay relative.
-
+// One page as markdown: the source of the .md mirrors that agents read.
+import { DOCS_ORIGIN } from './constants.js';
+import { DIAGRAM_TEXTS } from './diagram-texts.js';
+import { withMirrorLinks } from './doc-urls.js';
+import { hintsOf } from './tool-contracts.js';
 import type {
   ClientTab,
   CodeTab,
+  DocAction,
   DocBlock,
+  DocCard,
   DocPage,
   DocSection,
   Endpoint,
@@ -37,19 +40,21 @@ const blockquote = (md: string): string =>
     .map((l) => (l ? `> ${l}` : '>'))
     .join(NL);
 
-function tabsMd(tabs: CodeTab[]): string {
-  return tabs
-    .map((t) => {
-      const parts = [`**${t.label}**`, fence(t.code, t.language)];
-      if (t.caption) parts.push(`_${t.caption}_`);
-      return parts.join(NL + NL);
-    })
+/** The tabs of a page are alternatives: each one gets a letter, and a single one needs no label. */
+const optionsMd = (tabs: ClientTab[]): string =>
+  tabs
+    .map(({ label, md }, i) =>
+      tabs.length > 1 ? `**Option ${String.fromCharCode(65 + i)}: ${label}**${NL}${NL}${md}` : md
+    )
     .join(NL + NL);
-}
 
-function clientTabsMd(tabs: ClientTab[]): string {
-  return tabs.map((t) => `**${t.label}**${NL}${NL}${t.md}`).join(NL + NL);
-}
+const tabsMd = (tabs: CodeTab[]): string =>
+  optionsMd(
+    tabs.map(({ label, code, language, caption }) => ({
+      label,
+      md: `${fence(code, language)}${caption ? `${NL}${NL}_${caption}_` : ''}`,
+    }))
+  );
 
 function stepsMd(steps: Step[]): string {
   return steps
@@ -96,8 +101,9 @@ const endpointsMd = (groups: EndpointGroup[]): string =>
     .join(NL + NL);
 
 function toolMd(t: ToolContract): string {
-  const parts = [`#### \`${t.name}\``, t.summary, t.description];
-  if (t.behavior) parts.push(`_${t.behavior}_`);
+  const parts = [`#### \`${t.name}\``, t.summary, hintsOf(t), t.description];
+  if (t.behavior) parts.push(t.behavior);
+  parts.push(`When to use: ${t.when}`, `Errors: ${t.errors}`);
   if (t.args.length) {
     parts.push(
       table(
@@ -114,6 +120,15 @@ function toolMd(t: ToolContract): string {
 const toolsMd = (groups: ToolGroup[]): string =>
   groups.map((g) => `### ${g.group}${NL}${NL}${g.items.map(toolMd).join(NL + NL)}`).join(NL + NL);
 
+/** The button of a page as text: the full address of its link, or its command. */
+export const actionMd = (a: DocAction): string =>
+  a.type === 'link'
+    ? `**${a.label}:** ${a.href}`
+    : `The command:${NL}${NL}${fence(a.command, 'bash')}`;
+
+const cardsMd = (cards: DocCard[]): string =>
+  cards.map((c) => `- [${c.title}](/docs/${c.slug}): ${c.note}`).join(NL);
+
 function blockMd(block: DocBlock): string {
   switch (block.type) {
     case 'p':
@@ -125,7 +140,9 @@ function blockMd(block: DocBlock): string {
     case 'tabs':
       return tabsMd(block.tabs);
     case 'clienttabs':
-      return clientTabsMd(block.tabs);
+      return optionsMd(block.tabs);
+    case 'cards':
+      return cardsMd(block.cards);
     case 'callout':
       return blockquote(block.title ? `**${block.title}**${NL}${NL}${block.md}` : block.md);
     case 'steps':
@@ -135,14 +152,20 @@ function blockMd(block: DocBlock): string {
     case 'tools':
       return toolsMd(block.groups);
     case 'diagram':
-      return '_[Diagram omitted in the Markdown export - see the HTML page.]_';
+      return DIAGRAM_TEXTS[block.name ?? 'memory-map'];
   }
 }
 
-const sectionMd = (s: DocSection): string =>
-  `## ${s.title}${NL}${NL}${s.blocks.map(blockMd).join(NL + NL)}`;
+export const blocksMd = (blocks: DocBlock[]): string => blocks.map(blockMd).join(NL + NL);
 
-export function pageMarkdown(page: DocPage): string {
-  const body = page.sections.map(sectionMd).join(NL + NL);
-  return `# ${page.title}${NL}${NL}${page.lede}${NL}${NL}${body}${NL}`;
+export const sectionMd = (s: DocSection): string => `## ${s.title}${NL}${NL}${blocksMd(s.blocks)}`;
+
+export function pageMarkdown(page: DocPage, origin: string = DOCS_ORIGIN): string {
+  const parts = [
+    `# ${page.title}`,
+    page.lede,
+    ...(page.action ? [actionMd(page.action)] : []),
+    ...page.sections.map(sectionMd),
+  ];
+  return withMirrorLinks(`${parts.join(NL + NL)}${NL}`, origin);
 }

@@ -1,0 +1,14 @@
+{
+  "tools": [
+    {
+      "description": "Log rows, newest first; order \"asc\" reads oldest first (one request in time order).\nFilters: kind (http, mcp, job, span, error, log, event, host, container), level, extension, part,\nhost, apphost (an app host name), route, status, sub, agcid, ok, name (event or container name), q (text in msg, or a…",
+      "name": "logs_query",
+      "scope": "logs:admin"
+    },
+    {
+      "description": "Groups of one kind with its fixed measures, busiest first.\nkind: http, mcp (calls failed requests availability p50 p90 p95 p99 users firstSeen lastSeen agcid;\nunder=<ms> adds the share at or under it), job (runs failed p50 p90 p95 lastSeen), span (count p50 p90 p95 p99),\nerror (count firstSeen last…",
+      "name": "logs_aggregate",
+      "scope": "logs:admin"
+    }
+  ]
+}

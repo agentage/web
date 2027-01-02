@@ -1,5 +1,6 @@
 import { startTestServer, type TestServer } from '@agentage/extension';
 import { afterEach, describe, expect, it } from 'vitest';
+import { mirrorOf } from '../lib/docs/doc-urls.js';
 import { PAGES } from '../lib/docs/registry.js';
 import { create } from './index.js';
 
@@ -37,11 +38,12 @@ describe('the docs api', () => {
     expect((await get('/docs.md')).body).toMatch(/^# Agentage Memory - Docs/);
   });
 
-  it('serves one page as markdown for each slug but the overview', async () => {
+  it('serves one page as markdown for each slug, the overview as `overview`', async () => {
     const { res, body } = await get('/md/mcp-server');
     expect(res.headers.get('content-type')).toContain('text/markdown');
     expect(body).toMatch(/^# MCP server/);
-    expect(PAGES.filter((p) => p.slug !== '')).toHaveLength(14);
+    expect((await get('/md/overview')).body).toMatch(/^# Agentage Memory\n/);
+    expect(PAGES).toHaveLength(17);
   });
 
   it('an unknown page is 404', async () => {
@@ -55,11 +57,11 @@ describe('the docs api', () => {
     expect(body).toContain('Sitemap: https://agentage.io/sitemap.xml');
   });
 
-  it('serves the sitemap of the docs pages as xml, 15 addresses in the old host form', async () => {
+  it('serves the sitemap of the docs pages as xml, 17 addresses in the old host form', async () => {
     const { res, body } = await get('/sitemap.xml');
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toContain('application/xml');
-    expect(body.match(/<loc>/g)).toHaveLength(15);
+    expect(body.match(/<loc>/g)).toHaveLength(17);
     expect(body).toContain('<loc>https://docs.agentage.io</loc>');
     expect(body).toContain('<loc>https://docs.agentage.io/mcp-server</loc>');
     expect(body).not.toContain('agentage.io/blog');
@@ -80,7 +82,7 @@ describe('the root routes of the old docs host', () => {
 
   it('every page mirror answers at /<slug>.md and /docs/<slug>.md like its twin', async () => {
     const server = await start();
-    for (const { slug } of PAGES.filter((p) => p.slug !== '')) {
+    for (const slug of PAGES.map((p) => mirrorOf(p.slug))) {
       const twin = await server.fetch(`/api/docs/md/${slug}`);
       const body = await twin.text();
       for (const path of [`/${slug}.md`, `/docs/${slug}.md`]) {

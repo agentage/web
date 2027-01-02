@@ -1,6 +1,11 @@
 import type { DocPage } from '../types.js';
-import { MCP_AUTH_ORIGIN, MEMORY_CAP, REST_API_BASE_URL, TOKENS_URL } from '../constants.js';
-import { API_ENDPOINTS } from '../api-endpoints.js';
+import { MCP_AUTH_ORIGIN, MEMORY_CAP_NOTE, REST_API_BASE_URL, TOKENS_URL } from '../constants.js';
+import { API_ENDPOINTS, SCRIPT_ENDPOINTS } from '../api-endpoints.js';
+
+const LIST_MEMORIES = API_ENDPOINTS.flatMap((g) => g.items).find(
+  (e) => `${e.method} ${e.path}` === 'GET /memories'
+);
+const FIRST_CALL = `export AGENTAGE_TOKEN="YOUR_TOKEN"\n${LIST_MEMORIES?.curl ?? ''}`;
 
 // The REST reference: the routes come from the contract through api-endpoints.ts.
 export const restApiDoc: DocPage = {
@@ -31,12 +36,21 @@ export const restApiDoc: DocPage = {
       id: 'authentication',
       title: 'Authentication',
       blocks: [
-        { type: 'p', md: 'Send a token as a bearer header on every call:' },
-        { type: 'code', language: 'text', code: 'Authorization: Bearer <token>' },
+        {
+          type: 'p',
+          md: `Make a token on the [Tokens tab](${TOKENS_URL}). Put it in place of \`YOUR_TOKEN\` and list your memories:`,
+        },
+        { type: 'code', language: 'bash', code: FIRST_CALL },
+        { type: 'p', md: 'The answer looks like this. A new account has one memory, `default`:' },
+        { type: 'code', language: 'json', code: LIST_MEMORIES?.success.body ?? '' },
+        {
+          type: 'p',
+          md: 'Every call sends the token in the header `Authorization: Bearer <token>`. There are two kinds of token:',
+        },
         {
           type: 'p',
           md: [
-            `- **Personal token** - for scripts. Sign in, open the [Tokens tab](${TOKENS_URL}) of the MCPs app, make a token and copy it: it is shown once. It lives 1, 30, 90 or 365 days, and you can revoke it at any time.`,
+            `- **Personal token** - for scripts. Copy it when you make it: the Tokens tab shows it once. It lives 1, 30, 90 or 365 days, and you can revoke it at any time.`,
             `- **OAuth 2.1 token** - for apps. It is the token an MCP client gets at sign-in (PKCE, sign-in at ${MCP_AUTH_ORIGIN}).`,
           ].join('\n'),
         },
@@ -52,9 +66,9 @@ export const restApiDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: 'Click a row for its parameters, an example, the answer and the errors.',
+          md: 'Each route has its parameters, an example, the answer and the errors.',
         },
-        { type: 'endpoints', groups: API_ENDPOINTS },
+        { type: 'endpoints', groups: SCRIPT_ENDPOINTS },
       ],
     },
     {
@@ -83,7 +97,7 @@ export const restApiDoc: DocPage = {
             '- `NOT_FOUND` (404) - no such memory or note, or it is not yours.',
             '- `CONFLICT` (409) - a limit or another write is in the way. A more exact code, such as `PENDING`, can stand in its place.',
             '- `PAYLOAD_TOO_LARGE` (413) - the request or the answer is over a size limit.',
-            '- `RATE_LIMITED` (429) - too many calls.',
+            '- `RATE_LIMITED` (429) - too many sign-in checks or token requests. The other 429 is in plain text, see **Limits** below.',
             '- `INTERNAL` (500) - our mistake.',
             '- `UNAVAILABLE` (503) - try again after the seconds in `Retry-After`. A write with this answer was not saved.',
           ].join('\n'),
@@ -97,9 +111,9 @@ export const restApiDoc: DocPage = {
         {
           type: 'p',
           md: [
-            `- An account holds up to ${MEMORY_CAP} memories.`,
+            `- ${MEMORY_CAP_NOTE}`,
             '- A request body is at most 1 MB.',
-            '- Calls are limited for each client address. Over the limit the answer is 429 in plain text, with `Retry-After` in seconds.',
+            '- Calls are limited for each client address. Too many calls give a 429 in plain text. Too many sign-in checks or token requests give a 429 in the JSON error form, with the code `RATE_LIMITED`. Wait for the seconds in `Retry-After`, when the answer has it.',
             '- Two writes to one note do not lock each other: the last one stays. Use `PATCH` with `str_replace` or `append` to keep the text of others.',
           ].join('\n'),
         },

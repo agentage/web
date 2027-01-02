@@ -4,8 +4,9 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createTestRecord, TestHost } from '@agentage/extension/app/test-host';
 import App from './app/index.js';
-import { REST_API_BASE_URL } from './lib/docs/constants.js';
-import { PAGES } from './lib/docs/registry.js';
+import { MCP_ENDPOINT } from './lib/docs/constants.js';
+import { CLIENTS } from './lib/docs/content/client-defs.js';
+import { GUIDES } from './lib/docs/registry.js';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -35,22 +36,19 @@ describe('the docs app', () => {
     expect(record.pageLinks ?? []).toEqual([]);
     expect(el.querySelector('h1')?.textContent).toBe('Agentage Memory');
     expect(el.querySelector('section#why h2')?.textContent).toBe('Why it is different');
-    expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
-    const map = el.querySelector('svg[role="img"]');
+    const map = el.querySelector('[role="img"]');
     expect(map?.getAttribute('aria-label') ?? '').not.toBe('');
-    for (const door of ['MCP server', 'REST API', 'Sync']) {
-      expect(map?.textContent).toContain(door);
-    }
-    expect(map?.textContent).toContain(REST_API_BASE_URL.replace('https://', ''));
+    for (const text of [...CLIENTS.map((c) => c.nav), 'One address', MCP_ENDPOINT, 'Your memory'])
+      expect(map?.textContent).toContain(text);
     const headings = [...el.querySelectorAll('section h2')].map((h) => h.textContent);
-    expect(headings).toEqual(['What it is', 'Why it is different', 'How it fits together']);
+    expect(headings).toEqual(['Connect your AI', 'Why it is different', 'How it fits together']);
   });
 
   it('sets the title, the description and the canonical of the open page, replaced on navigation', async () => {
     await mount('');
     expect(document.title).toBe('Docs - Agentage Memory');
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-      'One memory. Every AI. Owned by you. A shared markdown memory that all of your AI tools read and write through a single MCP endpoint.'
+      GUIDES[0]?.lede
     );
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://docs.agentage.io'
@@ -62,16 +60,16 @@ describe('the docs app', () => {
     expect(document.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
     expect(
       document.head.querySelector('meta[name="description"]')?.getAttribute('content')
-    ).toContain('One cloud endpoint');
+    ).toContain('One address for every AI client');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://docs.agentage.io/mcp-server'
     );
   });
 
-  it.each(PAGES.map((p) => [p.slug, p.title]))('/docs/%s shows "%s"', async (slug, title) => {
+  it.each(GUIDES.map((p) => [p.slug, p.title]))('/docs/%s shows "%s"', async (slug, title) => {
     const { el } = await mount(slug);
     expect(el.querySelector('h1')?.textContent).toBe(title);
-    for (const s of PAGES.find((p) => p.slug === slug)?.sections ?? []) {
+    for (const s of GUIDES.find((p) => p.slug === slug)?.sections ?? []) {
       expect(el.querySelector(`section#${s.id} h2`)?.textContent).toBe(s.title);
     }
   });
@@ -84,26 +82,25 @@ describe('the docs app', () => {
     expect(other.el.textContent).toContain('No such page');
   });
 
-  it('renders a rich page: tool rows, tabs, code, callout, diagram and breadcrumb', async () => {
+  it('renders a rich page: tabs, code, callout, diagram and breadcrumb', async () => {
     const { el } = await mount('mcp-server');
-    expect(el.querySelectorAll('svg[role="img"]').length).toBe(1);
-    const flow = el.querySelector('svg[role="img"]');
+    const flow = el.querySelector('[role="img"]');
     expect(flow?.getAttribute('aria-label') ?? '').not.toBe('');
-    expect(flow?.textContent).toContain('OAuth');
-    expect(el.textContent).toContain('memory_search');
-    expect(el.textContent).toContain('Auth: OAuth 2.1, or a personal token');
+    expect(flow?.textContent).toContain('click Allow');
     expect(el.querySelector('nav[aria-label="Breadcrumb"]')?.textContent).toContain('Docs');
     act(() => root?.unmount());
     const client = await mount('claude-code');
-    expect(client.el.querySelector('[role="tab"]')?.textContent).toBe('Command');
-    expect(client.el.textContent).toContain('claude mcp add --transport http agentage https://');
+    expect(client.el.querySelector('[role="tab"]')?.textContent).toBe('With a token');
+    expect(client.el.textContent).toContain(
+      'claude mcp add --transport http --scope user agentage https://'
+    );
   });
 
   it('an internal link navigates inside the shell; an external one opens a new tab', async () => {
     const { el, record } = await mount('');
-    const internal = el.querySelector<HTMLAnchorElement>('a[href="/docs/mcp-server"]');
+    const internal = el.querySelector<HTMLAnchorElement>('a[href="/docs/chatgpt"]');
     await act(async () => internal?.click());
-    expect(record.pages).toEqual(['mcp-server']);
+    expect(record.pages).toEqual(['chatgpt']);
     act(() => root?.unmount());
     const page = await mount('claude-code');
     const external = page.el.querySelector<HTMLAnchorElement>('a[href^="https://"]');
@@ -118,11 +115,11 @@ describe('the docs app', () => {
     );
     act(() => root?.unmount());
     const cursor = await mount('cursor');
-    expect(cursor.el.querySelector('a[href^="cursor://"]')?.textContent).toBe('Add to Cursor');
+    expect(cursor.el.querySelector('a[href^="cursor://"]')?.textContent).toBe('Add to Grok Build');
   });
 
   it('shows the previous and next page at the end', async () => {
-    const { el, record } = await mount('connect');
+    const { el, record } = await mount('claude');
     const next = [...el.querySelectorAll('button')].find((b) => b.textContent === 'Claude Code');
     await act(async () => next?.click());
     expect(record.pages).toEqual(['claude-code']);
@@ -135,8 +132,8 @@ describe('the docs app', () => {
     ]);
   });
 
-  it('the MCP server page draws a row for each of the six tools', async () => {
-    const { el } = await mount('mcp-server');
+  it('the MCP tools page draws a row for each of the six tools', async () => {
+    const { el } = await mount('mcp-tools');
     for (const tool of ['search', 'read', 'write', 'edit', 'list', 'delete']) {
       expect(el.textContent).toContain(`memory_${tool}`);
     }

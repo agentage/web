@@ -65,7 +65,7 @@ export interface Endpoint {
 }
 
 export interface EndpointGroup {
-  /** Group heading, e.g. "Vaults", "Notes", "Search & export". */
+  /** Group heading, e.g. "Memories", "Notes", "Search & export". */
   group: string;
   items: Endpoint[];
 }
@@ -94,6 +94,12 @@ export interface ToolContract {
   description: string;
   /** One-line behavior note, shown when it clarifies a non-obvious contract. */
   behavior?: string;
+  when: string;
+  errors: string;
+  /** The scope the token needs, e.g. `memory:read`. */
+  scope: string;
+  readOnly: boolean;
+  destructive: boolean;
   args: ToolArg[];
   /** Example input JSON. */
   input: string;
@@ -107,11 +113,24 @@ export interface ToolGroup {
   items: ToolContract[];
 }
 
+/** The one main button of a page: it opens a link, or it copies a command. */
+export type DocAction = { label: string } & (
+  { type: 'link'; href: string } | { type: 'copy'; command: string }
+);
+
+export interface DocCard {
+  title: string;
+  /** Slug of the page that the card opens. */
+  slug: string;
+  note: string;
+}
+
 export type DocBlock =
   | { type: 'p'; md: string }
   | { type: 'code'; code: string; language?: string; caption?: string }
   | { type: 'tabs'; tabs: CodeTab[] }
   | { type: 'clienttabs'; tabs: ClientTab[] }
+  | { type: 'cards'; cards: DocCard[] }
   | { type: 'callout'; variant: CalloutVariant; title?: string; md: string }
   | { type: 'steps'; steps: Step[] }
   | { type: 'endpoints'; groups: EndpointGroup[] }
@@ -132,9 +151,13 @@ export interface DocPage {
   title: string;
   /** One-line intro under the H1. */
   lede: string;
+  /** The button under the intro. */
+  action?: DocAction;
   /** Page-specific SEO keywords (merged with the shared docs keywords). */
   keywords?: string[];
   sections: DocSection[];
+  /** 'admin' hides the page from every public output; only an admin with the switch on opens it. */
+  audience?: 'admin';
 }
 
 export interface DocNavItem {

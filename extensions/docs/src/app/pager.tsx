@@ -21,7 +21,7 @@ const Link = ({
         <button
           type="button"
           data-card-activator
-          className="font-semibold outline-none [text-align:inherit] after:absolute after:inset-0"
+          className="cursor-pointer font-semibold outline-none [text-align:inherit] after:absolute after:inset-0"
           onClick={() => go(e.slug)}
         >
           {e.label}

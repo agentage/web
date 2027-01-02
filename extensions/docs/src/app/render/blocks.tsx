@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { McpAuthFlow } from '../diagrams/auth-flow.js';
 import { MemoryMap } from '../diagrams/memory-map.js';
 import type { CalloutVariant, DocBlock } from '../../lib/docs/types.js';
+import { CardGrid } from './card-grid.js';
 import { DocMarkdown } from './doc-markdown.js';
 import { EndpointList, ToolList } from './rows.js';
 
@@ -24,7 +25,7 @@ type TabPane = { label: string; body: ReactNode };
 
 const TabSet = ({ panes }: { panes: TabPane[] }) => (
   <Tabs defaultValue={panes[0]?.label}>
-    <TabsList>
+    <TabsList wrap>
       {panes.map((p) => (
         <TabsTrigger key={p.label} value={p.label}>
           {p.label}
@@ -66,7 +67,7 @@ export const BlockView = ({ block, go }: { block: DocBlock; go: Go }) => {
     case 'code':
       return (
         <figure className="m-0">
-          <CodeBlock code={block.code} language={block.language} />
+          <CodeBlock code={block.code} language={block.language} wrap={block.language === 'text'} />
           {block.caption && <Caption>{block.caption}</Caption>}
         </figure>
       );
@@ -93,6 +94,8 @@ export const BlockView = ({ block, go }: { block: DocBlock; go: Go }) => {
           }))}
         />
       );
+    case 'cards':
+      return <CardGrid cards={block.cards} go={go} />;
     case 'callout':
       return (
         <Alert role="note" variant={CALLOUT[block.variant]} title={block.title}>

@@ -1,5 +1,5 @@
 import { DOCS_ORIGIN } from './constants.js';
-import { docUrl } from './markdown.js';
+import { docUrl } from './doc-urls.js';
 import endpoints from './endpoints.json' with { type: 'json' };
 import type { DocPage } from './types.js';
 
@@ -68,7 +68,7 @@ Disallow: /dashboard/
 Sitemap: ${endpoints.sitemap}
 `;
 
-/** The docs sitemap: the 14 docs pages in the platform form. The site pages and the blog
+/** The docs sitemap: the docs pages in the platform form. The site pages and the blog
  * entries of the live file belong to the root extension. No lastmod: the live file stamps
  * it per request, and a static mirror must not carry a false last-modified. */
 export const sitemapXml = (pages: DocPage[]): string => {

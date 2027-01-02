@@ -1,9 +1,9 @@
-import { pageMeta } from '../lib/docs/page-meta.js';
+import { pageMeta, type PageHead } from '../lib/docs/page-meta.js';
 
 /** Writes the head of the open docs page: the title, one description meta, one canonical
  * link. Existing elements are updated in place, so navigation replaces and never appends. */
-export const applyPageMeta = (slug: string): void => {
-  const { title, description, canonical } = pageMeta(slug);
+export const applyPageMeta = (page: PageHead): void => {
+  const { title, description, canonical } = pageMeta(page);
   document.title = title;
   const head = document.head;
   const describe =

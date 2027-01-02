@@ -5,6 +5,7 @@ import {
   MCP_ENDPOINT_URL,
   MCP_AUTH_ORIGIN,
   MCPS_URL,
+  SWITCH_NOTE,
 } from '../constants.js';
 
 // Symptom-first troubleshooting. Deliberately generic: clients word their errors
@@ -28,7 +29,7 @@ export const troubleshootDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: `- **The endpoint** - \`${MCP_ENDPOINT_URL}\`, over Streamable HTTP. A trailing path typo is the most common cause of a client that never connects.\n- **The account** - one memory belongs to one account. Signing in with a different identity (a different email, or a social login you also have an account under) opens a different, empty memory.\n- **The client version** - remote MCP servers with OAuth are recent in most clients. If a client cannot add an HTTP server at all, update it first.`,
+          md: `1. **Restart the app.** Many apps load their servers only when they start.\n2. **Check that agentage is on** in the list of connectors or MCP servers of your app.\n3. **Sign in with the same account** in every app. Another email opens another, empty memory.\n\nIf that does not help, check the address: \`${MCP_ENDPOINT_URL}\`, over Streamable HTTP. If your app cannot add an HTTP server, update the app.`,
         },
       ],
     },
@@ -46,7 +47,7 @@ export const troubleshootDoc: DocPage = {
             '- **Restart the client** after any change to its MCP config. This fixes most "the server is there but the tools are not" cases.',
             "- **Check the server is enabled** in the client's MCP server list, and that it reports a connected state rather than an error.",
             '- **Check the transport** - the server is HTTP, not a local command. A config with a `command` entry instead of a `url` will never connect.',
-            `- **A source or a tool is switched off** - look at the [Sources tab](${MCPS_URL}?tab=sources). A tool that is off is not in the list.`,
+            `- **A source or a tool is switched off** - look at the [Sources tab](${MCPS_URL}?tab=sources). A tool that is off is not in the list of your client. ${SWITCH_NOTE}`,
             '- **Agent mode** - some clients only expose tools to an agent or agent-mode chat, not to a plain chat.',
           ].join('\n'),
         },
@@ -111,7 +112,7 @@ export const troubleshootDoc: DocPage = {
       blocks: [
         {
           type: 'p',
-          md: `Check what the client itself reports - most clients have an MCP log or output panel that shows the connection error verbatim, which is far more useful than a generic "cannot connect". Then compare your setup against [Connect a client](/docs/connect) and the [MCP server](/docs/mcp-server) reference.`,
+          md: `Check what the client itself reports - most clients have an MCP log or output panel that shows the connection error verbatim, which is far more useful than a generic "cannot connect". Then compare your setup against the page of your client, or [Other clients](/docs/connect), and the [MCP server](/docs/mcp-server) reference.`,
         },
         {
           type: 'callout',

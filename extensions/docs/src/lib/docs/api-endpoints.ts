@@ -1,7 +1,8 @@
 // The REST routes, built from the contract file: never type a route, a scope or a parameter here.
 import { REST_API_BASE_URL } from './constants.js';
 import contract from './contracts/openapi.json' with { type: 'json' };
-import { ENDPOINT_TEXTS, PARAM_TEXTS, type EndpointText } from './endpoint-texts.js';
+import { PARAM_TEXTS, type EndpointText } from './endpoint-text-parts.js';
+import { ENDPOINT_TEXTS } from './endpoint-texts.js';
 import type { Endpoint, EndpointArg, EndpointError, EndpointGroup, HttpMethod } from './types.js';
 
 interface Schema {
@@ -26,7 +27,6 @@ const MEANINGS: Record<string, string> = {
   FORBIDDEN: 'the token may not make this call',
   NOT_FOUND: 'no such memory, note, image or token',
 };
-const SAMPLES: Record<string, string> = { memory: 'work', path: 'work%2Fplan.md' };
 
 const typeOf = (s: Schema, at: string, required: boolean): string =>
   [s.enum ? s.enum.join(' | ') : (s.type ?? 'any'), at, ...(required ? ['required'] : [])].join(
@@ -36,7 +36,7 @@ const typeOf = (s: Schema, at: string, required: boolean): string =>
 const paramsOf = (op: Operation, text: EndpointText): EndpointArg[] => {
   const describe = (name: string) => {
     const description = text.params?.[name] ?? PARAM_TEXTS[name];
-    if (!description) throw new Error(`endpoint-texts.ts has no text for the parameter ${name}`);
+    if (!description) throw new Error(`no text for the parameter ${name}`);
     return description;
   };
   const body = op.requestBody?.content['application/json']?.schema;
@@ -65,9 +65,10 @@ const successOf = (op: Operation) =>
   Object.entries(op.responses).find(([status]) => status.startsWith('2'))!;
 
 const curlOf = (method: string, path: string, op: Operation, { sample = {} }: EndpointText) => {
-  const filled = path.replace(/\{(\w+)\}/g, (_, name: string) =>
-    name === 'path' && sample.path ? sample.path : (SAMPLES[name] ?? name)
-  );
+  // A new account has the memory `default`; only the example that deletes names another one.
+  const memory = `${method} ${path}` === 'DELETE /memories/{memory}' ? 'work' : 'default';
+  const samples: Record<string, string> = { memory, path: sample.path ?? 'work%2Fplan.md' };
+  const filled = path.replace(/\{(\w+)\}/g, (_, name: string) => samples[name] ?? name);
   const isFile = !successOf(op)[1].content?.['application/json'];
   return [
     `curl -s${method === 'GET' ? '' : ` -X ${method}`} -H "Authorization: Bearer $AGENTAGE_TOKEN"`,
@@ -120,6 +121,9 @@ export const API_ENDPOINTS: EndpointGroup[] = [...new Set(ENDPOINTS.map(groupOf)
   group,
   items: ENDPOINTS.filter((e) => groupOf(e) === group),
 }));
+
+/** The groups that a script can call; the page leaves out the routes of the signed-in app. */
+export const SCRIPT_ENDPOINTS = API_ENDPOINTS.filter((g) => g.items.every((e) => e.curl));
 
 // A route with no curl example refuses the tokens of a script.
 export const REST_ROUTES: ReadonlyArray<readonly [string, string]> = ENDPOINTS.map((e) => [
