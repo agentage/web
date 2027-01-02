@@ -1,0 +1,2442 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/catalog/ping": {
+      "get": {
+        "summary": "Answer pong",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "msg": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "msg"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/mcps": {
+      "get": {
+        "operationId": "listServers",
+        "summary": "List catalog servers",
+        "description": "Paginated, filterable, sortable server list. All filters AND-combine.",
+        "tags": [
+          "Catalog"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Type"
+          },
+          {
+            "$ref": "#/components/parameters/Category"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          },
+          {
+            "$ref": "#/components/parameters/License"
+          },
+          {
+            "$ref": "#/components/parameters/Sort"
+          },
+          {
+            "$ref": "#/components/parameters/View"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of servers plus pagination meta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: a query param failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/mcps?type=npm&category=Security&sort=stars&limit=24\""
+      }
+    },
+    "/api/catalog/mcps/{slug}": {
+      "get": {
+        "operationId": "getServer",
+        "summary": "Get one server",
+        "description": "Single server detail, merging its README and captured tools when present.",
+        "tags": [
+          "Catalog"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The server detail.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerDetailResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: unknown slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/mcps/example-server\""
+      }
+    },
+    "/api/catalog/search": {
+      "get": {
+        "operationId": "searchServers",
+        "summary": "Full-text search",
+        "description": "Relevance-ranked search over the catalog. sort is ignored (textScore wins).",
+        "tags": [
+          "Search"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Q"
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Type"
+          },
+          {
+            "$ref": "#/components/parameters/Category"
+          },
+          {
+            "$ref": "#/components/parameters/Language"
+          },
+          {
+            "$ref": "#/components/parameters/License"
+          },
+          {
+            "$ref": "#/components/parameters/View"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching servers plus pagination and the echoed query.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: an empty q or a bad param.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/search?q=weather&type=npm&limit=10\""
+      }
+    },
+    "/api/catalog/v0.1/servers": {
+      "get": {
+        "operationId": "listRegistryServers",
+        "summary": "Registry-compatible server list",
+        "description": "Official MCP-registry-compatible read alias (subregistry pattern). Returns the { servers: [{ server, _meta }], metadata } envelope - NOT the house { success, data, meta } shape - so registry clients consume it directly. Each entry carries our enrichment under _meta[\"io.agentage.catalog/v0\"]. Cursor-paginated; supports updated_since + substring search. Only the latest version is stored, so version is accepted for compatibility and ignored. See https://modelcontextprotocol.io/registry/registry-aggregators.",
+        "tags": [
+          "Registry"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Opaque pagination cursor from a prior page metadata.nextCursor; pass it back verbatim.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max servers per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "required": false,
+            "description": "RFC 3339 date-time; return only servers updated at or after it.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring match on the server name.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "Accepted for registry compatibility (use \"latest\"); only the latest version is stored, so any value returns latest.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of servers in the registry envelope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistryListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: a bad limit/updated_since/cursor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/v0.1/servers?limit=50\""
+      }
+    },
+    "/api/catalog/autocomplete": {
+      "get": {
+        "operationId": "autocomplete",
+        "summary": "Typeahead suggestions",
+        "description": "Anchored-prefix, popularity-ranked typeahead over server names.",
+        "tags": [
+          "Search"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Q"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Max suggestions (1-20).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 8
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A lean list of prefix matches.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutocompleteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: an empty q or a bad param.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/autocomplete?q=weat&limit=8\""
+      }
+    },
+    "/api/catalog/categories": {
+      "get": {
+        "operationId": "listCategories",
+        "summary": "Category facet counts",
+        "description": "Each AI-taxonomy label with its server count, most-used first.",
+        "tags": [
+          "Facets"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Category counts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryCountsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/categories\""
+      }
+    },
+    "/api/catalog/languages": {
+      "get": {
+        "operationId": "listLanguages",
+        "summary": "Language facet counts",
+        "description": "Each GitHub language with its server count, most-used first.",
+        "tags": [
+          "Facets"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Language counts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacetCountsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/languages\""
+      }
+    },
+    "/api/catalog/licenses": {
+      "get": {
+        "operationId": "listLicenses",
+        "summary": "License facet counts",
+        "description": "Each GitHub license with its server count, most-used first.",
+        "tags": [
+          "Facets"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "License counts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacetCountsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/licenses\""
+      }
+    },
+    "/api/catalog/facets": {
+      "get": {
+        "operationId": "listFacets",
+        "summary": "All facet counts",
+        "description": "Categories, languages, and licenses in one call.",
+        "tags": [
+          "Facets"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "All three facet lists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacetsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/facets\""
+      }
+    },
+    "/api/catalog/slugs": {
+      "get": {
+        "operationId": "listSlugs",
+        "summary": "Slug feed",
+        "description": "Every slug with a lastmod, unpaginated. Feeds the sitemap.",
+        "tags": [
+          "Sitemap"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Every slug plus its lastmod.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlugsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/slugs\""
+      }
+    },
+    "/api/catalog/icons/{slug}": {
+      "get": {
+        "operationId": "getIcon",
+        "summary": "Get a cached server icon",
+        "description": "The cached 128x128 webp icon for a server (registry-provided or owner-avatar source, re-encoded). Immutable per slug: long-cached and exempt from the per-caller rate limit. Returns 404 when no icon is cached.",
+        "tags": [
+          "Catalog"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cached webp icon bytes.",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no cached icon for this slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/icons/example-server\" -o icon.webp"
+      }
+    },
+    "/api/catalog/images/{hash}": {
+      "get": {
+        "operationId": "getImage",
+        "summary": "Get a cached README image",
+        "description": "The stored copy of an image of a README. Immutable: the hash names the source address.",
+        "tags": [
+          "Catalog"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image bytes.",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: no cached image for this hash.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl \"https://api.agentage.io/api/mcp/images/{hash}\" -o image.webp"
+      }
+    },
+    "/api/catalog/favorites": {
+      "get": {
+        "operationId": "listFavorites",
+        "summary": "List favorites",
+        "description": "The pinned servers of the signed-in user, the newest first.",
+        "tags": [
+          "Favorites"
+        ],
+        "security": [
+          {
+            "pat": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The favorites.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritesListResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: missing or invalid bearer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: the token has no scope for this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl -H \"Authorization: Bearer $TOKEN\" \"https://api.agentage.io/api/mcp/favorites\""
+      },
+      "post": {
+        "operationId": "addFavorite",
+        "summary": "Add a favorite",
+        "description": "Pin a server by slug. To pin it again is no error; an unknown slug is a 404.",
+        "tags": [
+          "Favorites"
+        ],
+        "security": [
+          {
+            "pat": [
+              "catalog:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "slug"
+                ],
+                "properties": {
+                  "slug": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The pinned slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlugAckResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_BODY: no slug, or too long.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: missing or invalid bearer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: the token has no scope for this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: unknown slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl -X POST -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"slug\":\"example-server\"}' \"https://api.agentage.io/api/mcp/favorites\""
+      }
+    },
+    "/api/catalog/favorites/{slug}": {
+      "delete": {
+        "operationId": "removeFavorite",
+        "summary": "Remove a favorite",
+        "description": "Unpin a server by slug. A favorite that is not there is no error.",
+        "tags": [
+          "Favorites"
+        ],
+        "security": [
+          {
+            "pat": [
+              "catalog:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The slug.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlugAckResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: missing or invalid bearer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN: the token has no scope for this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-curl": "curl -X DELETE -H \"Authorization: Bearer $TOKEN\" \"https://api.agentage.io/api/mcp/favorites/example-server\""
+      }
+    },
+    "/api/catalog/site": {
+      "get": {
+        "summary": "The home page",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "308": {
+            "description": "the address of the same list with its final form"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/browse": {
+      "get": {
+        "summary": "The list and the search",
+        "security": [],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "license",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "308": {
+            "description": "the address of the same list with its final form"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/connect": {
+      "get": {
+        "summary": "How to connect a client",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/favorites": {
+      "get": {
+        "summary": "The favorites page: the same HTML for all, the script fills it",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/{slug}": {
+      "get": {
+        "summary": "The page of one server",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/{slug}/{rest}": {
+      "get": {
+        "summary": "The not found page of a deeper address",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/icon.svg": {
+      "get": {
+        "summary": "The icon",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/icon.png": {
+      "get": {
+        "summary": "The small icon",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/apple-icon.png": {
+      "get": {
+        "summary": "The large icon",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/manifest.webmanifest": {
+      "get": {
+        "summary": "The web app manifest",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "application/manifest+json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/sitemap.xml": {
+      "get": {
+        "summary": "The list of the sitemap files",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/sitemap/{file}": {
+      "get": {
+        "summary": "One sitemap file",
+        "security": [],
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/opengraph-image": {
+      "get": {
+        "summary": "The preview picture of the catalog",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/connect/opengraph-image": {
+      "get": {
+        "summary": "The preview picture of the connect page",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/{slug}/opengraph-image": {
+      "get": {
+        "summary": "The preview picture of one server",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/assets/{file}": {
+      "get": {
+        "summary": "A style or script file of the build",
+        "security": [],
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "text/css": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/javascript": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/api/cards": {
+      "get": {
+        "summary": "The cards of the named servers, as HTML",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the cards",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/api/icons/{slug}": {
+      "get": {
+        "summary": "The stored icon of one server",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/api/images/{hash}": {
+      "get": {
+        "summary": "A stored picture of a README",
+        "security": [],
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the picture",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/{slug}/{rest}/{more}": {
+      "get": {
+        "summary": "The not found page of a deeper address",
+        "security": [],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "more",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not in the catalog"
+          }
+        }
+      }
+    },
+    "/api/catalog/site/docs/api": {
+      "get": {
+        "summary": "The API reference",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/robots.txt": {
+      "get": {
+        "summary": "The rules for crawlers",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog/site/llms.txt": {
+      "get": {
+        "summary": "The text for language models",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "the file",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "info": {
+    "title": "catalog",
+    "version": "2027.102.1"
+  },
+  "components": {
+    "securitySchemes": {
+      "pat": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "required": false,
+        "description": "Page number, 1-based.",
+        "schema": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Items per page (1-100).",
+        "schema": {
+          "default": 24,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "Type": {
+        "name": "type",
+        "in": "query",
+        "required": false,
+        "description": "Filter by package registry type; \"remote\" means the server has a hosted endpoint. An unknown value is a 400.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "npm",
+              "pypi",
+              "oci",
+              "mcpb",
+              "nuget",
+              "remote"
+            ]
+          }
+        }
+      },
+      "Category": {
+        "name": "category",
+        "in": "query",
+        "required": false,
+        "description": "Filter by AI-taxonomy label, exactly as listed by /api/categories. An unknown value is a 400 naming that endpoint.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Development & Coding",
+              "Data & Databases",
+              "Search & Web",
+              "AI & Machine Learning",
+              "Productivity & Docs",
+              "Communication & Messaging",
+              "Cloud & DevOps",
+              "Finance & Crypto",
+              "Security",
+              "Media & Design",
+              "Browser & Automation",
+              "Knowledge & Memory",
+              "Commerce & Marketing",
+              "Other"
+            ]
+          }
+        }
+      },
+      "Language": {
+        "name": "language",
+        "in": "query",
+        "required": false,
+        "description": "Filter by GitHub language (exact; an unknown value matches nothing, not a 400).",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "License": {
+        "name": "license",
+        "in": "query",
+        "required": false,
+        "description": "Filter by GitHub license name (\"MIT License\") or SPDX id (\"MIT\"); an unknown value matches nothing, not a 400.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "Sort": {
+        "name": "sort",
+        "in": "query",
+        "required": false,
+        "description": "Sort order: popularity desc (default composite rank), name asc, stars/updated/downloads/trending desc (trending = stars gained this week), with a slug asc tie-break.",
+        "schema": {
+          "default": "popularity",
+          "type": "string",
+          "enum": [
+            "popularity",
+            "name",
+            "stars",
+            "updated",
+            "downloads",
+            "trending"
+          ]
+        }
+      },
+      "View": {
+        "name": "view",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "default": "full",
+          "type": "string",
+          "enum": [
+            "full",
+            "card"
+          ]
+        }
+      },
+      "Slug": {
+        "name": "slug",
+        "in": "path",
+        "required": true,
+        "description": "Catalog server slug.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "Q": {
+        "name": "q",
+        "in": "query",
+        "required": false,
+        "description": "Search query, 1-100 chars (trimmed). With no q the list is empty.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              },
+              "agcid": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              "details": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "type": "string"
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  }
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "agcid"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "Pagination": {
+        "type": "object",
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages",
+          "hasMore"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "totalPages": {
+            "type": "integer"
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CatalogPackage": {
+        "type": "object",
+        "required": [
+          "registryType",
+          "identifier"
+        ],
+        "properties": {
+          "registryType": {
+            "type": "string",
+            "example": "npm"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogRemote": {
+        "type": "object",
+        "required": [
+          "type",
+          "url"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "streamable-http"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "CatalogGithub": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "stars": {
+            "type": "integer"
+          }
+        }
+      },
+      "CatalogTool": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "ReadmeContent": {
+        "type": "object",
+        "required": [
+          "content",
+          "path",
+          "size",
+          "sha"
+        ],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "sha": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogServer": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "description",
+          "version",
+          "status",
+          "isOfficial",
+          "crawledAt",
+          "packages",
+          "remotes"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "example": "active"
+          },
+          "repositoryUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The publisher's site from the registry record (verbatim)."
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogPackage"
+            }
+          },
+          "remotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogRemote"
+            }
+          },
+          "isOfficial": {
+            "type": "boolean"
+          },
+          "crawledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "github": {
+            "$ref": "#/components/schemas/CatalogGithub"
+          },
+          "toolCount": {
+            "type": "integer"
+          },
+          "trending7d": {
+            "type": "integer",
+            "description": "GitHub stars gained over the rolling ~1-week window (0 when insufficient history)."
+          },
+          "favoritesCount": {
+            "type": "integer",
+            "description": "Coarse anonymous count of users who favorited this server (counts only, no identity); 0 default."
+          },
+          "matchScore": {
+            "type": "number",
+            "description": "Text relevance for the current /api/search query the ranking is based on (search responses only; rounded to 2 decimals)."
+          }
+        }
+      },
+      "CatalogServerDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CatalogServer"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "readme": {
+                "$ref": "#/components/schemas/ReadmeContent"
+              },
+              "tools": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CatalogTool"
+                }
+              },
+              "toolsSource": {
+                "type": "string",
+                "description": "The address of the live tool list, or \"repo:\" and a path."
+              },
+              "images": {
+                "type": "object",
+                "description": "The source address of a README image to its hash for /images/{hash}.",
+                "properties": {
+                  "map": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ServerListResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogServer"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "pagination"
+            ],
+            "properties": {
+              "pagination": {
+                "$ref": "#/components/schemas/Pagination"
+              }
+            }
+          }
+        }
+      },
+      "ServerDetailResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/CatalogServerDetail"
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogServer"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "pagination",
+              "search"
+            ],
+            "properties": {
+              "pagination": {
+                "$ref": "#/components/schemas/Pagination"
+              },
+              "search": {
+                "type": "object",
+                "required": [
+                  "query"
+                ],
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "CategoryCount": {
+        "type": "object",
+        "required": [
+          "name",
+          "count"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "FacetCount": {
+        "type": "object",
+        "required": [
+          "name",
+          "count"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "FacetsData": {
+        "type": "object",
+        "required": [
+          "categories",
+          "languages",
+          "licenses"
+        ],
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryCount"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetCount"
+            }
+          },
+          "licenses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetCount"
+            }
+          }
+        }
+      },
+      "SlugEntry": {
+        "type": "object",
+        "required": [
+          "slug",
+          "updatedAt"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AutocompleteItem": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "title",
+          "description"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "AutocompleteResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AutocompleteItem"
+            }
+          }
+        }
+      },
+      "CategoryCountsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryCount"
+            }
+          }
+        }
+      },
+      "FacetCountsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetCount"
+            }
+          }
+        }
+      },
+      "FacetsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/FacetsData"
+          }
+        }
+      },
+      "SlugsResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SlugEntry"
+            }
+          }
+        }
+      },
+      "FavoritesListResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogServer"
+            }
+          }
+        }
+      },
+      "SlugAckResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "slug"
+            ],
+            "properties": {
+              "slug": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "CatalogHealth": {
+        "type": "object",
+        "required": [
+          "live",
+          "checkedAt"
+        ],
+        "properties": {
+          "live": {
+            "type": "boolean"
+          },
+          "authRequired": {
+            "type": "boolean"
+          },
+          "toolCount": {
+            "type": "integer"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RegistryServerRecord": {
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "version",
+          "status",
+          "packages",
+          "remotes"
+        ],
+        "description": "The retained subset of the upstream server.json record (reconstructed, not byte-exact).",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "io.github.owner/example"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "example": "active"
+          },
+          "repository": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "source": {
+                "type": "string",
+                "example": "github"
+              },
+              "subfolder": {
+                "type": "string"
+              }
+            }
+          },
+          "websiteUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogPackage"
+            }
+          },
+          "remotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogRemote"
+            }
+          }
+        }
+      },
+      "TrustGrades": {
+        "type": "object",
+        "required": [
+          "license",
+          "maintenance",
+          "quality"
+        ],
+        "properties": {
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              null
+            ]
+          },
+          "maintenance": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              null
+            ]
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "untested"
+            ]
+          }
+        }
+      },
+      "CatalogMeta": {
+        "type": "object",
+        "required": [
+          "slug",
+          "grades"
+        ],
+        "description": "Agentage catalog extension block, keyed under _meta['io.agentage.catalog/v0'].",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "grades": {
+            "$ref": "#/components/schemas/TrustGrades"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "toolCount": {
+            "type": "integer"
+          },
+          "health": {
+            "$ref": "#/components/schemas/CatalogHealth"
+          },
+          "downloads": {
+            "type": "integer",
+            "description": "npm downloads in the last month."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Our human detail page for this server."
+          }
+        }
+      },
+      "RegistryEntry": {
+        "type": "object",
+        "required": [
+          "server",
+          "_meta"
+        ],
+        "properties": {
+          "server": {
+            "$ref": "#/components/schemas/RegistryServerRecord"
+          },
+          "_meta": {
+            "type": "object",
+            "required": [
+              "io.agentage.catalog/v0"
+            ],
+            "properties": {
+              "io.agentage.catalog/v0": {
+                "$ref": "#/components/schemas/CatalogMeta"
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "RegistryMetadata": {
+        "type": "object",
+        "required": [
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Number of servers in this page."
+          },
+          "nextCursor": {
+            "type": "string",
+            "description": "Opaque cursor for the next page; absent on the last page."
+          }
+        }
+      },
+      "RegistryListResponse": {
+        "type": "object",
+        "required": [
+          "servers",
+          "metadata"
+        ],
+        "properties": {
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistryEntry"
+            }
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/RegistryMetadata"
+          }
+        }
+      }
+    }
+  }
+}

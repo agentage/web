@@ -1,49 +1,17 @@
+import { UPDATED, type EndpointText } from './endpoint-text-parts.js';
+import { TOKEN_ENDPOINT_TEXTS } from './token-endpoint-texts.js';
+
 // The prose and the examples of each REST route. Method, path, scope, parameters, types and the
 // base status codes come from the contract (api-endpoints.ts). `result` is an example of `data`.
-export interface EndpointText {
-  group: string;
-  /** Replaces the summary of the contract when that one speaks to developers of the extension. */
-  summary?: string;
-  description: string;
-  /** Texts for parameters of this route only; the shared ones are in PARAM_TEXTS. */
-  params?: Record<string, string>;
-  /** The curl example: a path sample that is not the shared one, a query, a JSON body. */
-  sample?: { path?: string; query?: string; body?: object };
-  /** Only the signed-in app may call the route, so it has no curl example. */
-  appOnly?: true;
-  result?: object;
-  errors?: readonly (readonly [status: string, code: string, meaning: string])[];
-}
-
-const UPDATED = '2026-12-20T09:30:00+00:00';
 const REV = '3f1c9a0e8b2d4c5e6f708192a3b4c5d6e7f80912';
 const NOTE = { path: 'work/plan.md', title: 'plan', updated: UPDATED };
-const MEMORY = { name: 'work', files: 12, folders: 3, sizeBytes: 48211, updated: UPDATED };
-const TOKEN = {
-  id: 'tok_0123456789abcdef0123',
-  label: 'Backup script',
-  scopes: ['memory:read'],
-  createdAt: UPDATED,
-  expiresAt: '2027-03-20T09:30:00+00:00',
-};
+const MEMORY = { name: 'default', files: 12, folders: 3, sizeBytes: 48211, updated: UPDATED };
 const WRITTEN = { path: 'work/plan.md', rev: REV, updated: UPDATED };
-const APP_ONLY = 'Only the signed-in app can call this route. A personal token gets 403.';
 const WRITE_ERRORS = [
   ['409', 'CONFLICT', 'the change conflicts with another write: read the note, then write again'],
   ['409', 'PENDING', 'the change is kept and saved with the next write: do not send it again'],
   ['413', 'PAYLOAD_TOO_LARGE', 'the request is over 1 MB, or your memories are over their size'],
 ] as const;
-
-export const PARAM_TEXTS: Record<string, string> = {
-  memory: 'The name of the memory. Your first memory is `default`.',
-  path: 'The path in the memory as one URL-encoded segment: `work/plan.md` is `work%2Fplan.md`.',
-  id: 'The id of the token.',
-  folder: 'Only this folder, with no leading slash. Omit it for the whole memory.',
-  depth: 'Folder levels to show: 1 or 2. The default is 2, and a higher value counts as 2.',
-  tags: 'Tags split by commas. A note must have all of them.',
-  cursor: 'The `nextCursor` of the previous answer, unchanged.',
-  body: 'The markdown body, with no frontmatter.',
-};
 
 export const ENDPOINT_TEXTS: Record<string, EndpointText> = {
   'GET /memories': {
@@ -147,6 +115,31 @@ export const ENDPOINT_TEXTS: Record<string, EndpointText> = {
     result: { path: 'work/plan.md', deleted: true },
     errors: WRITE_ERRORS.slice(0, 2),
   },
+  'GET /memories/{memory}/graph': {
+    group: 'Notes',
+    description:
+      'The notes, tags and attachments of a memory as `nodes`, and what connects them as `links`. The limit is 5000 nodes, and the notes come first. `truncated` is true when something is left out.',
+    result: {
+      nodes: [
+        { id: 'work/plan.md', label: 'plan', group: 'work', kind: 'note' },
+        { id: 'work/stack.md', label: 'stack', group: 'work', kind: 'note' },
+      ],
+      links: [{ source: 'work/plan.md', target: 'work/stack.md' }],
+      truncated: false,
+    },
+  },
+  'GET /memories/{memory}/links': {
+    group: 'Notes',
+    description:
+      'The links of one note: `out` has what the note names, and `in` has the notes that name it. `truncated` is true when the memory is over the limits of the graph, so links can be missing.',
+    params: { path: 'The path of the note, for example `work/plan.md`.' },
+    sample: { query: 'path=work%2Fplan.md' },
+    result: {
+      out: [{ id: 'work/stack.md', label: 'stack', group: 'work', kind: 'note' }],
+      in: [],
+      truncated: false,
+    },
+  },
   'GET /memories/{memory}/files': {
     group: 'Files and images',
     description:
@@ -202,41 +195,5 @@ export const ENDPOINT_TEXTS: Record<string, EndpointText> = {
       ttl: 3600,
     },
   },
-  'GET /tokens': {
-    group: 'Tokens',
-    description: `Lists your personal tokens with their first and last call. ${APP_ONLY}`,
-    appOnly: true,
-    result: { tokens: [{ ...TOKEN, firstCall: UPDATED, lastCall: UPDATED }] },
-  },
-  'POST /tokens': {
-    group: 'Tokens',
-    description: `Makes a personal token. The answer shows it once. ${APP_ONLY}`,
-    params: {
-      label: 'A name for the token, 1-64 characters.',
-      scope: 'What the token may do. `memory:write` also reads.',
-      days: 'How many days the token lives: 1, 30, 90 or 365.',
-    },
-    appOnly: true,
-    result: { ...TOKEN, token: '<the token>' },
-    errors: [
-      ['409', 'CONFLICT_ACTIVE', 'too many active tokens: revoke one'],
-      [
-        '409',
-        'CONFLICT_TOTAL',
-        'too many tokens before their end date: the message says when one ends',
-      ],
-    ],
-  },
-  'GET /tokens/calls': {
-    group: 'Tokens',
-    description: `The first and last call of each token, by id. ${APP_ONLY}`,
-    appOnly: true,
-    result: { calls: [{ id: TOKEN.id, firstCall: UPDATED, lastCall: UPDATED }] },
-  },
-  'DELETE /tokens/{id}': {
-    group: 'Tokens',
-    description: `Ends a token. ${APP_ONLY}`,
-    appOnly: true,
-    result: { id: TOKEN.id, revoked: true },
-  },
+  ...TOKEN_ENDPOINT_TEXTS,
 };

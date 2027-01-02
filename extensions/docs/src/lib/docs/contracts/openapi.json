@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "memory",
-    "version": "0.2.0"
+    "version": "2027.102.2"
   },
   "components": {
     "securitySchemes": {
@@ -48,7 +48,10 @@
                           "type": "string"
                         }
                       },
-                      "required": ["field", "message"],
+                      "required": [
+                        "field",
+                        "message"
+                      ],
                       "additionalProperties": false
                     }
                   },
@@ -62,11 +65,18 @@
                 ]
               }
             },
-            "required": ["code", "message", "agcid"],
+            "required": [
+              "code",
+              "message",
+              "agcid"
+            ],
             "additionalProperties": false
           }
         },
-        "required": ["success", "error"],
+        "required": [
+          "success",
+          "error"
+        ],
         "additionalProperties": false
       }
     }
@@ -77,7 +87,9 @@
         "summary": "List your memories",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "responses": {
@@ -94,7 +106,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -125,7 +140,9 @@
         "summary": "Create a memory",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "requestBody": {
@@ -140,7 +157,9 @@
                     "pattern": "^[A-Za-z0-9_-]{1,64}$"
                   }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               }
             }
           }
@@ -159,7 +178,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -202,7 +224,9 @@
         "summary": "Export every memory as markdown in one zip (limits and answers: the README \"API\" section)",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "responses": {
@@ -245,7 +269,9 @@
         "summary": "Describe one memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -272,7 +298,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -323,7 +352,9 @@
         "summary": "Delete a memory (kept as a tombstone)",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "parameters": [
@@ -350,7 +381,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -403,7 +437,9 @@
         "summary": "List the notes of a memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -474,7 +510,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -527,7 +566,9 @@
         "summary": "Search the notes of a memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -597,7 +638,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -650,7 +694,9 @@
         "summary": "Read one note in full",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -686,7 +732,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -737,7 +786,9 @@
         "summary": "Write one note (create or replace)",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "parameters": [
@@ -777,7 +828,9 @@
                     "additionalProperties": {}
                   }
                 },
-                "required": ["body"]
+                "required": [
+                  "body"
+                ]
               }
             }
           }
@@ -796,7 +849,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -847,7 +903,9 @@
         "summary": "Edit one note in place",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "parameters": [
@@ -879,7 +937,11 @@
                   "mode": {
                     "default": "replace",
                     "type": "string",
-                    "enum": ["replace", "append", "str_replace"]
+                    "enum": [
+                      "replace",
+                      "append",
+                      "str_replace"
+                    ]
                   },
                   "body": {
                     "type": "string"
@@ -916,7 +978,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -967,7 +1032,9 @@
         "summary": "Delete one note (soft, kept in history)",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "parameters": [
@@ -1003,7 +1070,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1056,7 +1126,9 @@
         "summary": "Read one image file of a memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -1106,11 +1178,19 @@
                           "type": "string"
                         }
                       },
-                      "required": ["path", "type", "size", "data"],
+                      "required": [
+                        "path",
+                        "type",
+                        "size",
+                        "data"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1163,7 +1243,9 @@
         "summary": "List every file of a memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -1208,7 +1290,10 @@
                     },
                     "data": {}
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1261,7 +1346,9 @@
         "summary": "Read one file of a memory",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -1328,7 +1415,11 @@
                         },
                         "encoding": {
                           "type": "string",
-                          "enum": ["utf8", "base64", "none"]
+                          "enum": [
+                            "utf8",
+                            "base64",
+                            "none"
+                          ]
                         },
                         "content": {
                           "type": "string"
@@ -1352,7 +1443,333 @@
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory/memories/{memory}/graph": {
+      "get": {
+        "summary": "The graph of the links and tags of a memory",
+        "security": [
+          {
+            "pat": [
+              "memory:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "memory",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "nodes": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "group": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "note",
+                                  "tag",
+                                  "attachment",
+                                  "unresolved"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "group",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "links": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "source": {
+                                "type": "string"
+                              },
+                              "target": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "source",
+                              "target"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "truncated": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "nodes",
+                        "links",
+                        "truncated"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory/memories/{memory}/links": {
+      "get": {
+        "summary": "The links of one note, out and in",
+        "security": [
+          {
+            "pat": [
+              "memory:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "memory",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "the envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "out": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "group": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "note",
+                                  "tag",
+                                  "attachment",
+                                  "unresolved"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "group",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "in": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              },
+                              "group": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "note",
+                                  "tag",
+                                  "attachment",
+                                  "unresolved"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "label",
+                              "group",
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "truncated": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "out",
+                        "in",
+                        "truncated"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1405,7 +1822,9 @@
         "summary": "Render a mermaid diagram as svg",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "requestBody": {
@@ -1421,7 +1840,9 @@
                     "maxLength": 5000
                   }
                 },
-                "required": ["source"]
+                "required": [
+                  "source"
+                ]
               }
             }
           }
@@ -1442,17 +1863,25 @@
                       "type": "object",
                       "properties": {
                         "svg": {
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "error": {
                           "type": "string"
                         }
                       },
-                      "required": ["svg"],
+                      "required": [
+                        "svg"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1495,7 +1924,9 @@
         "summary": "Where your vaults sync (the old sync host resolution)",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "parameters": [
@@ -1532,7 +1963,12 @@
                       "type": "number"
                     }
                   },
-                  "required": ["git_endpoint", "region", "vaults", "ttl"],
+                  "required": [
+                    "git_endpoint",
+                    "region",
+                    "vaults",
+                    "ttl"
+                  ],
                   "additionalProperties": false
                 }
               }
@@ -1576,7 +2012,9 @@
         "summary": "List your memory tokens",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "responses": {
@@ -1614,16 +2052,28 @@
                               },
                               "createdAt": {
                                 "default": null,
-                                "type": ["string", "null"]
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "expiresAt": {
-                                "type": ["string", "null"]
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "firstCall": {
-                                "type": ["string", "null"]
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               },
                               "lastCall": {
-                                "type": ["string", "null"]
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
                               }
                             },
                             "required": [
@@ -1639,11 +2089,16 @@
                           }
                         }
                       },
-                      "required": ["tokens"],
+                      "required": [
+                        "tokens"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1674,7 +2129,9 @@
         "summary": "Make a memory token, shown once",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "requestBody": {
@@ -1691,14 +2148,25 @@
                   },
                   "scope": {
                     "type": "string",
-                    "enum": ["memory:read", "memory:write"]
+                    "enum": [
+                      "memory:read",
+                      "memory:write"
+                    ]
                   },
                   "days": {
                     "type": "number",
-                    "enum": [1, 30, 90, 365]
+                    "enum": [
+                      1,
+                      30,
+                      90,
+                      365
+                    ]
                   }
                 },
-                "required": ["label", "scope"]
+                "required": [
+                  "label",
+                  "scope"
+                ]
               }
             }
           }
@@ -1733,20 +2201,36 @@
                         },
                         "createdAt": {
                           "default": null,
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "expiresAt": {
-                          "type": ["string", "null"]
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "token": {
                           "type": "string"
                         }
                       },
-                      "required": ["id", "label", "scopes", "createdAt", "expiresAt", "token"],
+                      "required": [
+                        "id",
+                        "label",
+                        "scopes",
+                        "createdAt",
+                        "expiresAt",
+                        "token"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1789,7 +2273,9 @@
         "summary": "The first and last call of your memory tokens",
         "security": [
           {
-            "pat": ["memory:read"]
+            "pat": [
+              "memory:read"
+            ]
           }
         ],
         "responses": {
@@ -1822,16 +2308,25 @@
                                 "type": "string"
                               }
                             },
-                            "required": ["id", "firstCall", "lastCall"],
+                            "required": [
+                              "id",
+                              "firstCall",
+                              "lastCall"
+                            ],
                             "additionalProperties": false
                           }
                         }
                       },
-                      "required": ["calls"],
+                      "required": [
+                        "calls"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }
@@ -1864,7 +2359,9 @@
         "summary": "Revoke a memory token",
         "security": [
           {
-            "pat": ["memory:write"]
+            "pat": [
+              "memory:write"
+            ]
           }
         ],
         "parameters": [
@@ -1901,11 +2398,17 @@
                           "const": true
                         }
                       },
-                      "required": ["id", "revoked"],
+                      "required": [
+                        "id",
+                        "revoked"
+                      ],
                       "additionalProperties": false
                     }
                   },
-                  "required": ["success", "data"]
+                  "required": [
+                    "success",
+                    "data"
+                  ]
                 }
               }
             }

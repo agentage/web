@@ -1,0 +1,93 @@
+[
+  {
+    "id": "memory",
+    "host": "platform.agentage.io",
+    "label": "Memory",
+    "admin": false,
+    "text": "Notes and memories of the signed-in account."
+  },
+  {
+    "id": "mcps",
+    "host": "platform.agentage.io",
+    "label": "MCPs",
+    "admin": false,
+    "text": "Sources, connectors, custom servers and client tokens behind the one MCP address."
+  },
+  {
+    "id": "marketplace",
+    "host": "platform.agentage.io",
+    "label": "Marketplace",
+    "admin": false,
+    "text": "The listed extensions, their versions and where they run."
+  },
+  {
+    "id": "catalog",
+    "host": "catalog.agentage.io",
+    "label": "Catalog",
+    "admin": false,
+    "text": "The public directory of MCP servers."
+  },
+  {
+    "id": "platform",
+    "host": "core.agentage.io",
+    "label": "Account",
+    "admin": false,
+    "text": "Machines, installations and preferences of an account."
+  },
+  {
+    "id": "market",
+    "host": "core.agentage.io",
+    "label": "Market",
+    "admin": false,
+    "text": "The registry of extensions."
+  },
+  {
+    "id": "cloud",
+    "host": "core.agentage.io",
+    "label": "Cloud",
+    "admin": true,
+    "text": "The state of the estate, its changes and the version pins."
+  },
+  {
+    "id": "logs",
+    "host": "core.agentage.io",
+    "label": "Logs",
+    "admin": true,
+    "text": "Log events, grouped measures and usage by day."
+  },
+  {
+    "id": "users",
+    "host": "admin.agentage.io",
+    "label": "Users",
+    "admin": true,
+    "text": "Accounts, roles and client tokens."
+  },
+  {
+    "id": "logs-admin",
+    "host": "admin.agentage.io",
+    "label": "Logs admin",
+    "admin": true,
+    "text": "Log lines and facets for the Logs page."
+  },
+  {
+    "id": "marketplace-admin",
+    "host": "admin.agentage.io",
+    "label": "Marketplace admin",
+    "admin": true,
+    "text": "The listed extensions as the admin app reads them."
+  },
+  {
+    "id": "infrastructure",
+    "host": "admin.agentage.io",
+    "label": "Infrastructure",
+    "admin": true,
+    "text": "Host samples, usage, app hosts and deploy history."
+  },
+  {
+    "id": "agentage-code-factory",
+    "host": "admin.agentage.io",
+    "label": "Code factory",
+    "admin": true,
+    "text": "Pull request reviews and task builds of the code factory."
+  }
+]
