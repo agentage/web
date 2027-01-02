@@ -131,12 +131,12 @@
     "verify": "npm run type-check && npm run lint && npm run format:check && npm run test:coverage && npm run build"
   },
   "dependencies": {
-    "@agentage/extension": "0.30.29"
+    "@agentage/extension": "0.30.30"
   },
   "devDependencies": {
-    "@agentage/cli": "0.86.4",
-    "@agentage/components": "0.33.0",
-    "@agentage/widget": "^0.7.3",
+    "@agentage/cli": "0.86.6",
+    "@agentage/components": "0.34.0",
+    "@agentage/widget": "^0.7.4",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
