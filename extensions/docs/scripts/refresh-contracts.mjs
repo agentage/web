@@ -1,5 +1,5 @@
 // Copies the public contracts of reference/sources.json from the live hosts; --check writes nothing.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const DOCS = new URL('../src/lib/docs/', import.meta.url);
 const OUT = new URL('contracts/', DOCS);
@@ -86,10 +86,13 @@ const hosts = new Map((await Promise.all(docs)).map((doc, i) => [names[i], doc])
 const files = Object.assign({}, ...(await Promise.all(SOURCES.map((s) => filesFor(s, hosts)))));
 const textOf = (name) => `${JSON.stringify(files[name], null, 2)}\n`;
 const changed = Object.keys(files).filter((name) => current(name) !== textOf(name));
+const copies = readdirSync(OUT, { recursive: true }).filter((name) => name.endsWith('.json'));
+const gone = copies.filter((name) => name !== 'settings.json' && !(name in files));
+if (gone.length) console.log(`no longer on a live host: ${gone.join(', ')}`);
 
 if (process.argv.includes('--check')) {
   console.log(changed.length ? `differs from live: ${changed.join(', ')}` : 'same as live');
-  process.exitCode = changed.length ? 1 : 0;
+  process.exitCode = changed.length || gone.length ? 1 : 0;
 } else {
   for (const name of changed) {
     mkdirSync(new URL('.', new URL(name, OUT)), { recursive: true });
